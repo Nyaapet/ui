@@ -66,7 +66,7 @@ export function pendingModalProps(pending: boolean) {
 }
 
 // 直接卸载的弹层不会走 rc-dialog 的关闭动画和回焦逻辑。
-// 等本次 React 提交移除弹层后再检查，避免抢走调用方指定或上层弹窗的焦点。
+// 父层的焦点管理可能先把焦点落到容器本身。若已落到具体控件，尊重该选择。
 function useUnmountFocus(
   open: boolean | undefined,
   enabled: boolean,
@@ -78,7 +78,13 @@ function useUnmountFocus(
     if (!(trigger instanceof HTMLElement) || trigger === document.body) return;
     return () => {
       queueMicrotask(() => {
-        if (trigger.isConnected && document.activeElement === document.body) {
+        if (!trigger.isConnected) return;
+        const doc = trigger.ownerDocument;
+        const active = doc.activeElement;
+        if (
+          active === doc.body ||
+          (active && active === trigger.closest('[role="dialog"]'))
+        ) {
           trigger.focus({ preventScroll: true });
         }
       });

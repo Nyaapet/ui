@@ -249,3 +249,39 @@ it.each(["footer", "extra", "title", "titleNote"] as const)(
     });
   },
 );
+
+it.each(["容器", "其他操作"] as const)(
+  "子弹窗卸载时父层先聚焦%s，回焦到合适的位置",
+  async (mode) => {
+    const scene = (open: boolean) => (
+      <div role="dialog" aria-label="父层" tabIndex={-1}>
+        <button>触发</button>
+        <button>其他操作</button>
+        {open && (
+          <Modal open title="子层">
+            <input aria-label="输入" />
+          </Modal>
+        )}
+      </div>
+    );
+    const view = render(scene(false));
+    const opener = screen.getByText("触发");
+    const other = screen.getByText("其他操作");
+    const parent = screen.getByRole("dialog", { name: "父层" });
+    opener.focus();
+    view.rerender(scene(true));
+    screen.getByLabelText("输入").focus();
+    const recenter = vi.spyOn(opener, "focus");
+    view.rerender(scene(false));
+    // 还原父层在本次提交后、子层的微任务回焦前接管焦点的顺序。
+    (mode === "容器" ? parent : other).focus();
+    await Promise.resolve();
+    if (mode === "容器") {
+      expect(opener).toHaveFocus();
+      expect(recenter).toHaveBeenCalledWith({ preventScroll: true });
+    } else {
+      expect(other).toHaveFocus();
+      expect(recenter).not.toHaveBeenCalled();
+    }
+  },
+);
