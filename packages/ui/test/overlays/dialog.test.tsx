@@ -22,6 +22,34 @@ it("抽屉在标题旁展示作用范围，完成与关闭共用一次退出回�
   expect(close).toHaveBeenCalledOnce();
 });
 
+it("Modal 默认居中，Drawer 默认使用全高侧栏布局", () => {
+  render(
+    <>
+      <Modal open title="居中窗口">
+        内容
+      </Modal>
+      <Drawer open title="全高侧栏">
+        内容
+      </Drawer>
+    </>,
+  );
+  expect(document.querySelector(".ny-ui-modal-centered")).not.toBeNull();
+  expect(document.querySelector(".ny-ui-drawer-fill")).not.toBeNull();
+});
+
+it("没有 Theme 宿主时也锁定并恢复页面滚动", async () => {
+  const view = render(
+    <Modal open title="页面锁定">
+      内容
+    </Modal>,
+  );
+  await waitFor(() =>
+    expect(getComputedStyle(document.body).overflowY).toBe("hidden"),
+  );
+  view.unmount();
+  expect(getComputedStyle(document.body).overflowY).not.toBe("hidden");
+});
+
 it("自定义操作可接管抽屉退出，取消不会触发完成或底部保存", () => {
   const close = vi.fn();
   const cancel = vi.fn();

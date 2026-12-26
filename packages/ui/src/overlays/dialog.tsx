@@ -99,8 +99,12 @@ function useThemeScrollLock(
   locked: boolean,
 ) {
   useLayoutEffect(() => {
-    if (!host || !locked) return;
-    const doc = host.ownerDocument;
+    const target =
+      host === null
+        ? null
+        : (host ?? (typeof document === "undefined" ? null : document.body));
+    if (!target || !locked) return;
+    const doc = target.ownerDocument;
     const style = doc.createElement("style");
     style.textContent = "html body { overflow-y: hidden }";
     doc.head.appendChild(style);
@@ -117,7 +121,7 @@ export function Modal({
   okButtonProps,
   cancelButtonProps,
   confirmLoading,
-  centered,
+  centered = true,
   mask = true,
   maskClosable,
   closable = true,
@@ -239,7 +243,7 @@ export interface DrawerProps {
   afterOpenChange?: (open: boolean) => void;
   placement?: "left" | "right" | "bottom" | "top";
   size?: number | string;
-  /** 左右抽屉默认随内容增高。需要内部独立滚动的工作区可占满可用高度。 */
+  /** 左右抽屉默认占满可用高度。关闭 fillHeight 可恢复随内容增高。 */
   fillHeight?: boolean;
   destroyOnHidden?: boolean;
   closable?: DialogProps["closable"];
@@ -271,7 +275,7 @@ export function Drawer({
   afterOpenChange,
   placement = "right",
   size = 480,
-  fillHeight = false,
+  fillHeight = true,
   destroyOnHidden,
   closable = true,
   closeText,

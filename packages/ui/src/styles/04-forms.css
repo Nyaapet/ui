@@ -339,6 +339,11 @@ textarea.ny-ui-input {
   outline: var(--ny-ui-focus-ring);
   outline-offset: var(--ny-ui-control-focus-offset);
 }
+.ny-ui-picker-open {
+  border-color: var(--ny-ui-color-primary);
+  outline: var(--ny-ui-focus-ring);
+  outline-offset: var(--ny-ui-control-focus-offset);
+}
 .ny-ui-input-affix-wrapper > .ny-ui-input:focus {
   outline: none;
 }
