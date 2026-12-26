@@ -72,56 +72,58 @@ export function CatalogExample({
   const { Example, source } = demo;
   return (
     <>
-      <section className="example-frame">
-        <div className="preview-tools">
-          <h2>实时预览</h2>
-          <label title="预览主题色" className="accent-control">
-            <input
-              aria-label="预览主题色"
-              type="color"
-              value={accent}
-              onChange={(event) => change(event.target.value)}
-            />
-          </label>
-          <label>
-            密度{" "}
-            <Select
-              aria-label="预览密度"
-              value={density}
-              options={[
-                { value: "compact", label: "紧凑" },
-                { value: "regular", label: "常规" },
-                { value: "comfortable", label: "宽松" },
-              ]}
-              onChange={(value) => resize(value as typeof density)}
-            />
-          </label>
-          <Button
-            type="button"
-            variant="ghost"
-            className="quiet"
-            aria-label="重置示例"
-            onClick={() => {
-              change("#007aff");
-              resize("regular");
-              reset((r) => r + 1);
-            }}
-          >
-            <RotateCcw size={14} />
-            重置
-          </Button>
-        </div>
-        <Theme
-          className="example-host"
-          mode={mode}
-          density={density}
-          accent={accent}
-        >
-          <div className="example-content">
-            <Example key={revision} />
+      <Theme
+        className="example-theme"
+        mode={mode}
+        density={density}
+        accent={accent}
+      >
+        <section className="example-frame">
+          <div className="preview-tools">
+            <h2>实时预览</h2>
+            <label title="预览主题色" className="accent-control">
+              <input
+                aria-label="预览主题色"
+                type="color"
+                value={accent}
+                onChange={(event) => change(event.target.value)}
+              />
+            </label>
+            <label>
+              密度{" "}
+              <Select
+                aria-label="预览密度"
+                value={density}
+                options={[
+                  { value: "compact", label: "紧凑" },
+                  { value: "regular", label: "常规" },
+                  { value: "comfortable", label: "宽松" },
+                ]}
+                onChange={(value) => resize(value as typeof density)}
+              />
+            </label>
+            <Button
+              type="button"
+              variant="ghost"
+              className="quiet"
+              aria-label="重置示例"
+              onClick={() => {
+                change("#007aff");
+                resize("regular");
+                reset((r) => r + 1);
+              }}
+            >
+              <RotateCcw size={14} />
+              重置
+            </Button>
           </div>
-        </Theme>
-      </section>
+          <div className="example-host">
+            <div className="example-content">
+              <Example key={revision} />
+            </div>
+          </div>
+        </section>
+      </Theme>
       <div className="example-title">
         <h2 className="title">示例代码</h2>
         <a href="#theme">
