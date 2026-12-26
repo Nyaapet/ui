@@ -5,6 +5,7 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { expect, it } from "vitest";
 import { Image, Tabs } from "../../src/display/disclosure.js";
 import { LocaleProvider } from "../../src/locale.js";
@@ -82,4 +83,20 @@ it("胶囊外观只作用于当前 Tabs，切换外观保留选中项和嵌套�
   expect(
     screen.getByRole("tab", { name: "基本信息", selected: true }),
   ).toBeVisible();
+});
+
+it("Tabs 支持方向键切换选中项", async () => {
+  const user = userEvent.setup();
+  render(
+    <Tabs
+      items={[
+        { key: "first", label: "第一项" },
+        { key: "second", label: "第二项" },
+      ]}
+    />,
+  );
+  const first = screen.getByRole("tab", { name: "第一项" });
+  first.focus();
+  await user.keyboard("{ArrowRight}");
+  expect(screen.getByRole("tab", { name: /第二项$/ })).toHaveFocus();
 });

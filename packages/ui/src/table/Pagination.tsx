@@ -1,5 +1,5 @@
 import RcPagination from "@rc-component/pagination";
-import { useId } from "react";
+import { useId, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Select } from "../forms/index.js";
 import type { PaginationProps as RcPaginationProps } from "@rc-component/pagination";
@@ -18,9 +18,16 @@ export function Pagination({
   size,
   className,
   itemRender,
+  current: controlledCurrent,
+  defaultCurrent,
+  onChange,
   ...props
 }: PaginationProps) {
   const sizeChangerId = useId();
+  const [internalCurrent, setInternalCurrent] = useState(
+    controlledCurrent ?? defaultCurrent ?? 1,
+  );
+  const current = controlledCurrent ?? internalCurrent;
   const { t, locale: language } = useTranslation();
   const locale = {
     "zh-Hans": zhCN,
@@ -31,6 +38,12 @@ export function Pagination({
   return (
     <RcPagination
       {...props}
+      defaultCurrent={defaultCurrent}
+      current={current}
+      onChange={(page, pageSize) => {
+        if (controlledCurrent === undefined) setInternalCurrent(page);
+        onChange?.(page, pageSize);
+      }}
       className={[size === "small" && "ny-ui-pagination-small", className]
         .filter(Boolean)
         .join(" ")}
@@ -40,7 +53,7 @@ export function Pagination({
           type === "page" ? (
             <button
               aria-label={t("pagination.page", { page })}
-              aria-current={page === props.current ? "page" : undefined}
+              aria-current={page === current ? "page" : undefined}
               type="button"
               tabIndex={-1}
               disabled={props.disabled}
