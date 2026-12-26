@@ -142,6 +142,7 @@ export function Spin({
     <div
       {...props}
       role={props.role ?? "status"}
+      aria-busy={props["aria-busy"] ?? true}
       className={`ny-ui-spin ny-ui-spin-${size} ${className}`}
     >
       <LoaderCircle aria-hidden="true" className="ny-ui-spinner" />
@@ -183,7 +184,7 @@ export function Alert({
   return (
     <div
       {...props}
-      role={props.role ?? "alert"}
+      role={props.role ?? (type === "error" ? "alert" : "status")}
       className={`ny-ui-alert ny-ui-alert-${type} ${className}`}
     >
       {showIcon && <span className="ny-ui-alert-icon">{icon ?? <Icon />}</span>}

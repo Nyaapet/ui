@@ -150,6 +150,8 @@ function Search({
   size = useControlSize(size);
   const ref = useRef<InputRef>(null);
   const disabled = useFieldDisabled(providedDisabled);
+  const searchLabel =
+    typeof enterButton === "string" ? enterButton : t("controls.search");
   const search = () => {
     if (!disabled && !loading) onSearch?.(ref.current?.input?.value ?? "");
   };
@@ -181,6 +183,7 @@ function Search({
       <button
         type="button"
         className="ny-ui-input-search-button"
+        aria-label={searchLabel}
         disabled={disabled || loading}
         aria-busy={loading || undefined}
         onClick={search}

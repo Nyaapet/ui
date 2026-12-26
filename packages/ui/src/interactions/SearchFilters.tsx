@@ -44,6 +44,7 @@ export function SearchFilters(props: SearchFiltersProps) {
     advancedClassName,
   } = props;
   const id = panelId ?? generatedId;
+  const toggleId = id + "-toggle";
   return (
     <>
       <div className="ny-ui-search-main">
@@ -51,6 +52,7 @@ export function SearchFilters(props: SearchFiltersProps) {
         <div className="ny-ui-search-actions">
           {actions}
           <DisclosureButton
+            id={toggleId}
             icon={<SlidersHorizontalIcon />}
             className="ny-ui-search-toggle"
             controls={id}
@@ -63,6 +65,7 @@ export function SearchFilters(props: SearchFiltersProps) {
       </div>
       <div
         id={id}
+        aria-labelledby={toggleId}
         className={
           "ny-ui-search-advanced" +
           (advancedClassName ? " " + advancedClassName : "")

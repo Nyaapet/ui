@@ -3,6 +3,7 @@ import { expect, it, vi } from "vitest";
 import { Form, Input } from "../../src/forms/index.js";
 import { FilterForm, FilterActions } from "../../src/interactions/index.js";
 import { RetryAlert } from "../../src/display/index.js";
+import { SearchFilters } from "../../src/interactions/SearchFilters.js";
 
 it("筛选按钮提交当前字段，重置只调用外部处理且保留初始值", async () => {
   const finish = vi.fn();
@@ -53,4 +54,19 @@ it("失败提示保留错误原因，重试一次只触发一次回调", () => {
   expect(screen.getByRole("alert")).toHaveTextContent("连接中断");
   fireEvent.click(screen.getByRole("button", { name: "重新读取" }));
   expect(retry).toHaveBeenCalledOnce();
+});
+
+it("高级筛选面板使用展开按钮作为可访问名称来源", () => {
+  render(
+    <SearchFilters
+      expanded={false}
+      onToggle={vi.fn()}
+      advanced={<span>高级条件</span>}
+    >
+      <input aria-label="关键词" />
+    </SearchFilters>,
+  );
+  const toggle = screen.getByRole("button", { name: "更多筛选" });
+  const panel = document.getElementById(toggle.getAttribute("aria-controls")!);
+  expect(panel).toHaveAttribute("aria-labelledby", toggle.id);
 });
