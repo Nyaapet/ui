@@ -290,6 +290,7 @@ export function Progress({
   showInfo = true,
   size,
   className = "",
+  style,
   ...props
 }: Div & {
   percent?: number;
@@ -297,8 +298,13 @@ export function Progress({
   size?: Size | number | [number | string, number];
 }) {
   return (
-    <div {...props} className={`ny-ui-progress ${className}`}>
+    <div
+      {...props}
+      className={`ny-ui-progress ${className}`}
+      style={{ flex: "1 1 auto", minWidth: 0, ...style }}
+    >
       <progress
+        className="ny-ui-progress-bar"
         aria-label={props["aria-label"]}
         max={100}
         value={percent}

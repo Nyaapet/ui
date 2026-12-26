@@ -73,3 +73,35 @@ test("按英文名搜索新控件并打开完整示例", async () => {
     await screen.findByRole("button", { name: "复制代码" }),
   ).toBeInTheDocument();
 });
+
+test("Catalog 预览工具使用库内选择器和按钮", async () => {
+  const user = userEvent.setup();
+  history.replaceState(null, "", "#textinput");
+  render(<App />);
+  const density = await screen.findByRole("combobox", { name: "预览密度" });
+  expect(density).toHaveClass("ny-select");
+  expect(density.tagName).toBe("BUTTON");
+  await user.click(screen.getByRole("button", { name: "重置示例" }));
+  expect(screen.getByRole("button", { name: "重置示例" })).toHaveClass(
+    "ny-button",
+  );
+});
+
+test("Playground 属性控件使用库内 Switch、Slider 和 Select", async () => {
+  const user = userEvent.setup();
+  history.replaceState(null, "", "#theme");
+  render(<App />);
+  const radius = screen.getByRole("slider", { name: /圆角/ });
+  expect(radius.closest(".ny-ui-slider")).not.toBeNull();
+  expect(radius.tagName).not.toBe("INPUT");
+  const density = screen.getByRole("combobox");
+  expect(density).toHaveClass("ny-select");
+  expect(density.tagName).toBe("BUTTON");
+
+  history.replaceState(null, "", "#button");
+  render(<App />);
+  const disabled = await screen.findByRole("switch", { name: "禁用" });
+  expect(disabled).toHaveClass("ny-ui-switch");
+  await user.click(disabled);
+  expect(disabled).toHaveAttribute("data-state", "checked");
+});
