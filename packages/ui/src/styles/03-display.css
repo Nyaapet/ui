@@ -523,10 +523,14 @@ h5.ny-ui-typography {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
-.ny-ui-progress progress {
-  width: 100%;
+.ny-ui-progress-bar {
+  flex: 1 1 auto;
+  min-width: 0;
   height: 6px;
+  width: auto;
   accent-color: var(--ny-ui-color-primary);
 }
 .ny-ui-statistic-title {

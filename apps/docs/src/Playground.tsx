@@ -1,6 +1,14 @@
 import { useState, type ReactNode } from "react";
 import { Check, Eye, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
-import { Button, Input, Select, Theme, type ThemeProps } from "@nyaapet/ui";
+import {
+  Button,
+  Input,
+  Select,
+  Slider,
+  Switch,
+  Theme,
+  type ThemeProps,
+} from "@nyaapet/ui";
 import { Code } from "./Code";
 
 type Kind = "button" | "input" | "select" | "theme";
@@ -85,15 +93,7 @@ function Toggle({
   return (
     <label className="option">
       {label}
-      <button
-        type="button"
-        role="switch"
-        aria-label={label}
-        aria-checked={checked}
-        onClick={() => change(!checked)}
-      >
-        <span />
-      </button>
+      <Switch aria-label={label} checked={checked} onChange={change} />
     </label>
   );
 }
@@ -282,7 +282,9 @@ export function Playground({
           <div className="bar">
             <SlidersHorizontal size={16} />
             <h2>属性</h2>
-            <button
+            <Button
+              type="button"
+              variant="ghost"
               className="quiet"
               aria-label="重置示例"
               title="重置示例"
@@ -294,33 +296,35 @@ export function Playground({
             >
               <RotateCcw size={14} />
               重置
-            </button>
+            </Button>
           </div>
           {kind === "theme" && (
             <>
               <label className="option">
                 圆角
-                <input
-                  type="range"
-                  min="0"
-                  max="22"
+                <Slider
+                  ariaLabelForHandle="圆角"
+                  min={0}
+                  max={22}
                   value={s.radius}
-                  onChange={(e) => update({ radius: Number(e.target.value) })}
+                  onChange={(radius) => update({ radius })}
                 />
                 <output>{s.radius}px</output>
               </label>
               <label className="option">
                 密度
-                <select
+                <Select
+                  aria-label="密度"
                   value={s.density}
-                  onChange={(e) =>
-                    update({ density: e.target.value as Settings["density"] })
+                  options={[
+                    { value: "compact", label: "紧凑" },
+                    { value: "regular", label: "常规" },
+                    { value: "comfortable", label: "宽松" },
+                  ]}
+                  onChange={(density) =>
+                    update({ density: density as Settings["density"] })
                   }
-                >
-                  <option value="compact">紧凑</option>
-                  <option value="regular">常规</option>
-                  <option value="comfortable">宽松</option>
-                </select>
+                />
               </label>
             </>
           )}

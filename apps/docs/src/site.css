@@ -376,29 +376,6 @@ h1 {
   font-size: 13px;
   min-height: 54px;
 }
-.settings [role="switch"] {
-  width: 34px;
-  height: 20px;
-  border-radius: 20px;
-  background: light-dark(#d3d3d8, #57575c);
-  padding: 2px;
-  transition: background-color 0.16s;
-}
-.settings [role="switch"] span {
-  background: white;
-  width: 16px;
-  height: 16px;
-  display: block;
-  border-radius: 50%;
-  box-shadow: 0 1px 3px #0003;
-  transition: transform 0.16s;
-}
-.settings [aria-checked="true"] {
-  background: var(--accent);
-}
-.settings [aria-checked="true"] span {
-  transform: translateX(14px);
-}
 .colors {
   gap: 7px;
 }
@@ -448,10 +425,17 @@ h1 {
   height: 100%;
   padding: 0;
 }
-.option input[type="range"] {
+.settings .ny-ui-switch {
+  flex: none;
+}
+.settings .ny-ui-slider {
+  flex: 1 1 auto;
   width: 42%;
   margin-left: auto;
-  accent-color: var(--brand);
+}
+.settings .ny-select {
+  width: auto;
+  min-width: 100px;
 }
 .option output {
   min-width: 34px;
@@ -682,12 +666,6 @@ code {
     padding-inline: 6px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .settings [role="switch"],
-  .settings [role="switch"] span {
-    transition: none;
-  }
-}
 .docs-nav {
   scrollbar-width: thin;
   scroll-padding-block-start: 70px;
@@ -746,11 +724,9 @@ code {
 .preview-tools .quiet {
   margin: 0;
 }
-.preview-tools select {
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  padding: 2px 4px;
-  background: var(--canvas);
+.preview-tools .ny-select {
+  width: auto;
+  min-width: 100px;
 }
 .accent-control {
   width: 22px;
