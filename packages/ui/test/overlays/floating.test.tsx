@@ -71,6 +71,15 @@ it("文字节点能作为浮层的实际锚点", async () => {
   expect(await screen.findByText("完整英文名称")).toBeVisible();
 });
 
+it("带标题的 Popover 使用标题作为可访问名称", async () => {
+  render(
+    <Popover open title="图片格式" content="PNG、JPEG 或 WebP">
+      <button>查看格式</button>
+    </Popover>,
+  );
+  expect(await screen.findByRole("group", { name: "图片格式" })).toBeVisible();
+});
+
 it("三种浮层都使用库样式命名空间并挂在局部主题内", async () => {
   render(
     <div className="ny-theme" data-testid="theme">

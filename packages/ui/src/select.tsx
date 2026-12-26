@@ -22,6 +22,7 @@ export interface SelectProps extends Omit<
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
+  onOpenChange?: (open: boolean) => void;
   required?: boolean;
   placeholder?: string;
   form?: string;
@@ -31,6 +32,7 @@ export function Select({
   value,
   defaultValue,
   onChange,
+  onOpenChange,
   required,
   placeholder,
   name,
@@ -68,6 +70,7 @@ export function Select({
             button.current?.closest<HTMLElement>('[role="dialog"],.ny-theme') ??
               null,
           );
+        onOpenChange?.(open);
       }}
       name={name}
       form={form}

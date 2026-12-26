@@ -110,6 +110,24 @@ test("单选菜单沿用局部主题，跳过禁用项，取消时不修改值",
   expect(trigger.textContent).toContain("秋");
 });
 
+test("选择器打开和关闭时通知外部状态", async () => {
+  const user = userEvent.setup();
+  const changes: boolean[] = [];
+  render(
+    <Select
+      aria-label="状态"
+      options={[{ value: "ready", label: "就绪" }]}
+      onOpenChange={(open) => changes.push(open)}
+    />,
+  );
+  const trigger = screen.getByRole("combobox", { name: "状态" });
+  await user.click(trigger);
+  expect(await screen.findByRole("listbox")).toBeVisible();
+  await user.keyboard("{Escape}");
+  await waitFor(() => expect(trigger).toHaveFocus());
+  expect(changes).toEqual([true, false]);
+});
+
 test("主题切换保留输入与焦点，不改变其他区域和全局页面", async () => {
   const view = (mode: "light" | "dark") => (
     <>

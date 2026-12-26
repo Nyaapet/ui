@@ -84,6 +84,7 @@ interface FloatingProps {
 interface SurfaceProps extends FloatingProps {
   kind: "tooltip" | "popover" | "popconfirm" | "dropdown";
   popup: ReactNode;
+  popupAriaLabel?: string;
 }
 function Surface({
   kind,
@@ -102,6 +103,7 @@ function Surface({
   zIndex,
   styles,
   classNames,
+  popupAriaLabel,
 }: SurfaceProps) {
   const { t } = useTranslation();
   const parent = useContext(OverlayLayer);
@@ -232,7 +234,7 @@ function Surface({
                   : undefined
           }
           aria-label={
-            kind === "popconfirm" ? t("controls.confirmAction") : undefined
+            kind === "popconfirm" ? t("controls.confirmAction") : popupAriaLabel
           }
           className={prefix + "-container " + (classNames?.container ?? "")}
           style={styles?.container}
@@ -277,6 +279,7 @@ export function Popover({
     <Surface
       {...props}
       kind="popover"
+      popupAriaLabel={typeof title === "string" ? title : undefined}
       popup={
         <>
           {title && (

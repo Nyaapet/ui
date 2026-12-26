@@ -15,6 +15,7 @@ import "dayjs/locale/en-gb.js";
 import { useTranslation } from "../locale.js";
 import type { Dayjs } from "dayjs";
 import { useFieldDisabled } from "./Form.js";
+import { useState } from "react";
 import {
   CalendarDays,
   ChevronLeft,
@@ -64,16 +65,31 @@ type SingleProps = Omit<
 > & {
   value?: Dayjs | null;
   onChange?: (value: Dayjs | null, dateString: string) => void;
+  onOpenChange?: (open: boolean) => void;
 };
-function Single({ disabled, onChange, ...props }: SingleProps) {
+function Single({
+  disabled,
+  onChange,
+  onOpenChange,
+  className,
+  ...props
+}: SingleProps) {
   const calendar = useCalendarProps();
   const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
   return (
     <Picker<Dayjs>
       {...calendar}
       placeholder={t("controls.date")}
       {...props}
+      className={[className, open && "ny-ui-picker-open"]
+        .filter(Boolean)
+        .join(" ")}
       disabled={useFieldDisabled(disabled)}
+      onOpenChange={(next) => {
+        setOpen(next);
+        onOpenChange?.(next);
+      }}
       onChange={(v, s) => {
         if (!Array.isArray(v))
           onChange?.(v ?? null, Array.isArray(s) ? (s[0] ?? "") : s);
@@ -86,10 +102,18 @@ type RangeProps = Omit<
   "generateConfig" | "locale" | "onChange"
 > & {
   onChange?: (value: [Dayjs, Dayjs] | null, strings: [string, string]) => void;
+  onOpenChange?: (open: boolean) => void;
 };
-function RangePicker({ disabled, onChange, ...props }: RangeProps) {
+function RangePicker({
+  disabled,
+  onChange,
+  onOpenChange,
+  className,
+  ...props
+}: RangeProps) {
   const calendar = useCalendarProps();
   const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
   const off = useFieldDisabled(
     typeof disabled === "boolean" ? disabled : undefined,
   );
@@ -99,7 +123,14 @@ function RangePicker({ disabled, onChange, ...props }: RangeProps) {
       placeholder={[t("controls.dateStart"), t("controls.dateEnd")]}
       separator={<span aria-hidden="true">–</span>}
       {...props}
+      className={[className, open && "ny-ui-picker-open"]
+        .filter(Boolean)
+        .join(" ")}
       disabled={off || disabled}
+      onOpenChange={(next) => {
+        setOpen(next);
+        onOpenChange?.(next);
+      }}
       onChange={(v, s) => {
         if (v === null) onChange?.(null, s);
         else if (v[0]?.isValid() && v[1]?.isValid())
