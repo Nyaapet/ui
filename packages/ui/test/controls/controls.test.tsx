@@ -179,6 +179,17 @@ it("设置行将可见标签与输入框关联，右侧操作不触发输入", a
   expect(action).toHaveBeenCalledTimes(1);
 });
 
+it("设置行的说明文字关联到右侧控件", () => {
+  render(
+    <SettingRow title="名称" description="用于显示">
+      <input aria-label="名称输入" />
+    </SettingRow>,
+  );
+  const field = screen.getByRole("textbox", { name: "名称输入" });
+  const description = screen.getByText("用于显示");
+  expect(field).toHaveAttribute("aria-describedby", description.id);
+});
+
 it("页面内嵌标题可使用二级标题，不增加第二个 h1", () => {
   render(<PageHeader headingLevel={2} title="文件" />);
   expect(screen.getByRole("heading", { name: "文件", level: 2 })).toBeVisible();

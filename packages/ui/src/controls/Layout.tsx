@@ -1,4 +1,12 @@
-import type { CSSProperties, Key, ReactNode, AriaAttributes } from "react";
+import {
+  cloneElement,
+  isValidElement,
+  useId,
+  type AriaAttributes,
+  type CSSProperties,
+  type Key,
+  type ReactNode,
+} from "react";
 
 export function SplitPane({
   aside,
@@ -103,15 +111,29 @@ export function SettingRow({
   action?: ReactNode;
   className?: string;
 }) {
+  const descriptionId = useId();
+  const child = isValidElement<Record<string, unknown>>(children)
+    ? children
+    : null;
+  const control =
+    description && child
+      ? cloneElement(child, {
+          "aria-describedby": [child.props["aria-describedby"], descriptionId]
+            .filter(Boolean)
+            .join(" "),
+        } as Record<string, unknown>)
+      : children;
   return (
     <div className={("ny-ui-setting-row " + className).trim()}>
       <div className="ny-ui-setting-label">
         {htmlFor ? <label htmlFor={htmlFor}>{title}</label> : title}
         {description != null && (
-          <div className="ny-ui-setting-note">{description}</div>
+          <div id={descriptionId} className="ny-ui-setting-note">
+            {description}
+          </div>
         )}
       </div>
-      <div className="ny-ui-setting-value">{children}</div>
+      <div className="ny-ui-setting-value">{control}</div>
       {action != null && <div className="ny-ui-setting-action">{action}</div>}
     </div>
   );
