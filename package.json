@@ -1,0 +1,32 @@
+{
+  "name": "nyaapet-ui-workspace",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build:ui": "pnpm --filter @nyaapet/ui build",
+    "build": "pnpm build:ui && pnpm --filter @nyaapet/docs build",
+    "dev": "pnpm build:ui && pnpm --filter @nyaapet/docs dev",
+    "test": "pnpm build:ui && vitest run",
+    "typecheck": "pnpm build:ui && tsc --noEmit -p tsconfig.check.json",
+    "pack:ui": "pnpm --filter @nyaapet/ui pack --pack-destination artifacts",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.14",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "jsdom": "31.0.1",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.6",
+    "vitest": "4.1.12"
+  }
+}
