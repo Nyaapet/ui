@@ -18,10 +18,14 @@ const read = (path) => tar("-xOzf", archive, "package/" + path);
 const pkg = JSON.parse(read("package.json"));
 assert.equal(pkg.name, "@nyaapet/ui");
 assert.equal(pkg.license, "MIT");
+const styles = pkg.exports["./styles.css"];
+assert.equal(styles.types, "./dist/styles.css.d.ts");
+assert.equal(styles.default, "./dist/styles.css");
 for (const path of [
   pkg.main,
   pkg.types,
-  pkg.exports["./styles.css"],
+  styles.types,
+  styles.default,
   "LICENSE",
   "README.md",
 ]) {
