@@ -1,3 +1,4 @@
+import { useControlsDisabled } from "./context.js";
 import type { ComponentPropsWithRef } from "react";
 
 export interface ButtonProps extends ComponentPropsWithRef<"button"> {
@@ -14,16 +15,31 @@ export function Button({
   ...props
 }: ButtonProps) {
   return (
-    <button
+    <ButtonElement
       {...props}
       className={`ny-button ${className}`}
       type={type}
+      disabled={disabled}
+      loading={loading}
       data-variant={variant}
-      disabled={disabled || loading}
-      aria-busy={loading || props["aria-busy"]}
     >
       {loading && <span aria-hidden="true" className="ny-spinner" />}
       {children}
-    </button>
+    </ButtonElement>
+  );
+}
+
+export function ButtonElement({
+  disabled,
+  loading,
+  ...props
+}: ComponentPropsWithRef<"button"> & { loading?: boolean }) {
+  const inherited = useControlsDisabled();
+  return (
+    <button
+      {...props}
+      disabled={(disabled ?? inherited) || loading}
+      aria-busy={loading || props["aria-busy"]}
+    />
   );
 }

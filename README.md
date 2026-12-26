@@ -1,6 +1,6 @@
 # Nyaapet UI
 
-带有明暗主题和交互示例的 React 19 基础组件库。首个预览版包含按钮、单行输入框、单选菜单和局部主题。组件提供 TypeScript 声明和独立样式，使用方无需配置 Tailwind 或扫描源码。
+带有明暗主题和交互示例的 React 19 基础组件库。文档站提供 95 个独立示例，涵盖基础输入、表单、数据表格、布局、弹层、反馈、文件选择和键盘排序。组件提供 TypeScript 声明和独立样式，使用方无需配置 Tailwind 或扫描源码。
 
 ## 运行文档站
 
@@ -15,7 +15,7 @@ pnpm dev
 
 ## 在项目中使用
 
-当前为源码预览版。先在仓库根目录执行 `pnpm pack:ui`，再在 React 项目中使用 `pnpm add <压缩包路径>` 安装生成的 `artifacts/nyaapet-ui-0.1.0.tgz`。
+当前为源码预览版。先在仓库根目录执行 `pnpm pack:ui`，再在 React 项目中使用 `pnpm add <压缩包路径>` 安装生成的 `artifacts/nyaapet-ui-0.2.0.tgz`。
 
 ```tsx
 import { Button, Theme } from "@nyaapet/ui";
@@ -35,6 +35,22 @@ export default function Example() {
 - `Button` 默认不提交表单。使用 `type="submit"` 提交，`loading` 期间阻止点击。
 - `Input` 支持原生输入事件、受控值和默认值。启用 `allowClear` 后可用 Escape 清空，组词期间保留输入。
 - `Select` 使用 `{ value, label, disabled? }` 选项。每个值必须是唯一的非空字符串。用方向键移动、Enter 选择、Escape 取消。
+
+## 如何选择组件
+
+| 使用场景           | 入口                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------- |
+| 原生文本输入、单选 | `Input`、`Select`                                                                        |
+| 组合输入与多选     | `TextInput.Search`、`TextInput.TextArea`、`InputNumber`、`MultiSelect`、`Cascader.Panel` |
+| 表单与日期         | `Form.Item`、`Form.List`、`DatePicker`、`DatePicker.RangePicker`                         |
+| 选择与调节         | `Checkbox.Group`、`Radio.Group`、`Segmented`、`Switch`、`Slider`、`ColorPicker`          |
+| 表格与导航         | `Table`、`Pagination`、`Tabs`、`Breadcrumb`、`StepNav`                                   |
+| 弹层与消息         | `Modal`、`Drawer`、`Dropdown`、`Popover`、`Tooltip`、`App.useApp()`                      |
+| 排序与文件         | `SortableTabs`、`useSortableRows`、`FilePicker`、`FileDropZone`、`Image`                 |
+
+`MultiSelect` 延续选择菜单的可配置模式。需要多选时设置 `mode="multiple"`。`ConfigProvider` 可以为一组控件设置默认禁用状态。`LocaleProvider` 接受 `zh-Hans`、`zh-Hant`、`en-GB` 或 `en-US`，通过 `overrides` 替换内置提示。文件选择只回传浏览器中的文件对象，上传和存储由使用方负责。
+
+Next.js App Router 可直接使用顶层导出的组件。在访问 `Form.Item` 等子组件、使用钩子或传入回调时，在文件第一行写 `"use client"`。日期值使用 Day.js 对象。示例使用的组件名和 API 见[公共入口](packages/ui/src/index.ts)。
 
 ## 开发与验证
 
@@ -57,4 +73,4 @@ node scripts/check-package.mjs
 
 ## 许可证
 
-[MIT](LICENSE)。选择器使用 Radix UI，文档图标使用 Lucide。
+[MIT](LICENSE)。部分通用控件保留 [ISC 声明](packages/ui/NOTICE)。交互组件使用 Radix UI 和 React Component，图标使用 Lucide。

@@ -1,3 +1,4 @@
+import { useControlsDisabled } from "./context.js";
 import {
   useEffect,
   useImperativeHandle,
@@ -16,6 +17,7 @@ export interface InputProps extends ComponentPropsWithRef<"input"> {
 
 export function Input({
   ref,
+  disabled: disabledProp,
   allowClear = false,
   clearLabel = "清空",
   leadingIcon,
@@ -27,6 +29,8 @@ export function Input({
   onCompositionEnd,
   ...props
 }: InputProps) {
+  const inherited = useControlsDisabled();
+  const disabled = disabledProp ?? inherited;
   const node = useRef<HTMLInputElement>(null);
   const composing = useRef(false);
   useImperativeHandle(ref, () => node.current!, []);
@@ -36,7 +40,7 @@ export function Input({
   const controlled = props.value != null;
   const clearable =
     allowClear &&
-    !props.disabled &&
+    !disabled &&
     !props.readOnly &&
     (controlled ? String(props.value).length > 0 : filled);
 
@@ -76,6 +80,7 @@ export function Input({
       )}
       <input
         {...props}
+        disabled={disabled}
         className={`ny-input ${className}`}
         ref={node}
         onCompositionStart={(event) => {

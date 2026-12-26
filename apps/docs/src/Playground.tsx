@@ -179,6 +179,8 @@ function buildExample(kind: Kind, s: Settings, mode: ThemeProps["mode"]) {
       ? ["<Theme" + config + ">", ...items.map((i) => "  " + i), "</Theme>"]
       : content;
   return [
+    '"use client";',
+    "",
     "import { " + imports + ' } from "@nyaapet/ui";',
     'import "@nyaapet/ui/styles.css";',
     "",
