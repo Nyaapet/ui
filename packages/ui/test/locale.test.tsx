@@ -43,6 +43,27 @@ it("切换每页条数时保留分页回调", async () => {
   expect(changed).toHaveBeenCalledWith(1, 50);
 });
 
+it("非受控分页器为当前页提供 aria-current 并随键盘点击更新", async () => {
+  const user = userEvent.setup();
+  render(<Pagination pageSize={10} total={30} />);
+  const first = screen.getByRole("button", { name: "第 1 页" });
+  expect(first).toHaveAttribute("aria-current", "page");
+  await user.click(screen.getByRole("button", { name: "第 2 页" }));
+  expect(screen.getByRole("button", { name: "第 2 页" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  expect(first).not.toHaveAttribute("aria-current", "page");
+});
+
+it("非受控分页器保留 defaultCurrent", () => {
+  render(<Pagination defaultCurrent={2} pageSize={10} total={30} />);
+  expect(screen.getByRole("button", { name: "第 2 页" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+});
+
 it("等待选项期间离开下拉框，加载完成不会重新展开", async () => {
   const content = (loading: boolean) => (
     <LocaleProvider locale="en-GB">

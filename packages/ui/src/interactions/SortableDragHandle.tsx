@@ -38,6 +38,7 @@ export function SortableDragHandle({
   return (
     <Button
       aria-label={label}
+      aria-keyshortcuts="ArrowUp ArrowDown"
       className="ny-ui-sort-drag-handle"
       disabled={!enabled}
       draggable={enabled}

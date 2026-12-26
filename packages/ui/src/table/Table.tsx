@@ -163,6 +163,7 @@ export function Table<T extends object>({
           <button
             className="ny-ui-table-sort"
             type="button"
+            aria-pressed={sort?.key === key}
             onClick={() => {
               setSort((previous) =>
                 previous?.key !== key
