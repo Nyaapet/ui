@@ -120,7 +120,7 @@ export function Result({
   extra?: ReactNode;
 }) {
   return (
-    <div className="ny-ui-result" data-status={status}>
+    <div className="ny-ui-result" data-status={status} role="status">
       {title && <div className="ny-ui-result-title">{title}</div>}
       {subTitle && <div className="ny-ui-result-subtitle">{subTitle}</div>}
       {extra && <div className="ny-ui-result-extra">{extra}</div>}

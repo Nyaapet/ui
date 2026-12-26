@@ -50,6 +50,18 @@ it("区分拖入和粘贴，仅拦截有文件的事件，禁用后不读取", (
   expect(fireEvent.drop(zone, { dataTransfer: { files } })).toBe(false);
   expect(changed).toHaveBeenCalledTimes(2);
 });
+
+it("文件拖放区向辅助技术暴露禁用状态", () => {
+  render(
+    <FileDropZone disabled onFiles={vi.fn()} hint="松开添加">
+      内容
+    </FileDropZone>,
+  );
+  expect(document.querySelector(".ny-ui-file-drop")).toHaveAttribute(
+    "aria-disabled",
+    "true",
+  );
+});
 it("播放忙时禁止重复触发，当前状态对键盘可见", () => {
   const play = vi.fn();
   const view = render(<AudioPlayButton label="播放" onPlay={play} />);
