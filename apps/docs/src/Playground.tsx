@@ -278,116 +278,124 @@ export function Playground({
             {feedback}
           </span>
         </div>
-        <section className="settings">
-          <div className="bar">
-            <SlidersHorizontal size={16} />
-            <h2>属性</h2>
-            <Button
-              type="button"
-              variant="ghost"
-              className="quiet"
-              aria-label="重置示例"
-              title="重置示例"
-              onClick={() => {
-                set(defaultState);
-                report("");
-                reset((i) => i + 1);
-              }}
-            >
-              <RotateCcw size={14} />
-              重置
-            </Button>
-          </div>
-          {kind === "theme" && (
-            <>
-              <label className="option">
-                圆角
-                <Slider
-                  ariaLabelForHandle="圆角"
-                  min={0}
-                  max={22}
-                  value={s.radius}
-                  onChange={(radius) => update({ radius })}
-                />
-                <output>{s.radius}px</output>
-              </label>
-              <label className="option">
-                密度
-                <Select
-                  aria-label="密度"
-                  value={s.density}
-                  options={[
-                    { value: "compact", label: "紧凑" },
-                    { value: "regular", label: "常规" },
-                    { value: "comfortable", label: "宽松" },
-                  ]}
-                  onChange={(density) =>
-                    update({ density: density as Settings["density"] })
-                  }
-                />
-              </label>
-            </>
-          )}
-          {kind !== "theme" && (
-            <Toggle
-              label="禁用"
-              checked={s.disabled}
-              change={(disabled) => update({ disabled })}
-            />
-          )}
-          {kind === "button" && (
-            <Toggle
-              label="加载中"
-              checked={s.loading}
-              change={(loading) => update({ loading })}
-            />
-          )}
-          {kind === "input" && (
-            <>
-              <Toggle
-                label="允许清空"
-                checked={s.clear}
-                change={(clear) => update({ clear })}
-              />
-              <Toggle
-                label="前置图标"
-                checked={s.leading}
-                change={(leading) => update({ leading })}
-              />
-              <Toggle
-                label="只读"
-                checked={s.readOnly}
-                change={(readOnly) => update({ readOnly })}
-              />
-            </>
-          )}
-          <div className="option">
-            主题色
-            <div className="colors">
-              {colors.map(([label, color]) => (
-                <button
-                  key={color}
-                  className="swatch"
-                  title={label}
-                  aria-label={label}
-                  aria-pressed={color === s.accent}
-                  style={{ backgroundColor: color }}
-                  onClick={() => update({ accent: color })}
-                >
-                  {color === s.accent && <Check size={13} strokeWidth={3} />}
-                </button>
-              ))}
-              <label className="picker" title="自定义颜色">
-                <input
-                  type="color"
-                  aria-label="自定义颜色"
-                  value={s.accent}
-                  onChange={(e) => update({ accent: e.target.value })}
-                />
-              </label>
+        <Theme
+          className="settings-theme"
+          mode={mode}
+          accent={s.accent}
+          radius={s.radius}
+          density={s.density}
+        >
+          <section className="settings">
+            <div className="bar">
+              <SlidersHorizontal size={16} />
+              <h2>属性</h2>
+              <Button
+                type="button"
+                variant="ghost"
+                className="quiet"
+                aria-label="重置示例"
+                title="重置示例"
+                onClick={() => {
+                  set(defaultState);
+                  report("");
+                  reset((i) => i + 1);
+                }}
+              >
+                <RotateCcw size={14} />
+                重置
+              </Button>
             </div>
-          </div>
-        </section>
+            {kind === "theme" && (
+              <>
+                <label className="option">
+                  圆角
+                  <Slider
+                    ariaLabelForHandle="圆角"
+                    min={0}
+                    max={22}
+                    value={s.radius}
+                    onChange={(radius) => update({ radius })}
+                  />
+                  <output>{s.radius}px</output>
+                </label>
+                <label className="option">
+                  密度
+                  <Select
+                    aria-label="密度"
+                    value={s.density}
+                    options={[
+                      { value: "compact", label: "紧凑" },
+                      { value: "regular", label: "常规" },
+                      { value: "comfortable", label: "宽松" },
+                    ]}
+                    onChange={(density) =>
+                      update({ density: density as Settings["density"] })
+                    }
+                  />
+                </label>
+              </>
+            )}
+            {kind !== "theme" && (
+              <Toggle
+                label="禁用"
+                checked={s.disabled}
+                change={(disabled) => update({ disabled })}
+              />
+            )}
+            {kind === "button" && (
+              <Toggle
+                label="加载中"
+                checked={s.loading}
+                change={(loading) => update({ loading })}
+              />
+            )}
+            {kind === "input" && (
+              <>
+                <Toggle
+                  label="允许清空"
+                  checked={s.clear}
+                  change={(clear) => update({ clear })}
+                />
+                <Toggle
+                  label="前置图标"
+                  checked={s.leading}
+                  change={(leading) => update({ leading })}
+                />
+                <Toggle
+                  label="只读"
+                  checked={s.readOnly}
+                  change={(readOnly) => update({ readOnly })}
+                />
+              </>
+            )}
+            <div className="option">
+              主题色
+              <div className="colors">
+                {colors.map(([label, color]) => (
+                  <button
+                    key={color}
+                    className="swatch"
+                    title={label}
+                    aria-label={label}
+                    aria-pressed={color === s.accent}
+                    style={{ backgroundColor: color }}
+                    onClick={() => update({ accent: color })}
+                  >
+                    {color === s.accent && <Check size={13} strokeWidth={3} />}
+                  </button>
+                ))}
+                <label className="picker" title="自定义颜色">
+                  <input
+                    type="color"
+                    aria-label="自定义颜色"
+                    value={s.accent}
+                    onChange={(e) => update({ accent: e.target.value })}
+                  />
+                </label>
+              </div>
+            </div>
+          </section>
+        </Theme>
       </section>
       <h2 className="title">示例代码</h2>
       <Code text={buildExample(kind, s, mode)} />

@@ -105,3 +105,13 @@ test("Playground 属性控件使用库内 Switch、Slider 和 Select", async () 
   await user.click(disabled);
   expect(disabled).toHaveAttribute("data-state", "checked");
 });
+
+test("Playground 属性面板继承当前 Theme 作用域", async () => {
+  const user = userEvent.setup();
+  history.replaceState(null, "", "#theme");
+  render(<App />);
+  const settings = document.querySelector(".settings");
+  expect(settings?.closest(".ny-theme")).not.toBeNull();
+  await user.click(screen.getByRole("button", { name: "深色" }));
+  expect(settings?.closest(".ny-theme")).toHaveAttribute("data-mode", "dark");
+});
