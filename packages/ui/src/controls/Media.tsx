@@ -89,6 +89,7 @@ export function FileDropZone({
     <div
       className={["ny-ui-file-drop", className].filter(Boolean).join(" ")}
       data-dragging={dragging && !blocked}
+      aria-disabled={blocked || undefined}
       onDragLeave={(e) => {
         if (!(
           e.relatedTarget instanceof Node &&
