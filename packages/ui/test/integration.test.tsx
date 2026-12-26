@@ -237,3 +237,36 @@ test("嵌套弹窗各自释放页面滚动锁，允许关闭锁定或无蒙层",
   unmount();
   expect(locked()).toBe(false);
 });
+
+test.each(["Modal", "Drawer"] as const)(
+  "单选菜单的首次 Escape 不关闭外层 %s",
+  async (kind) => {
+    const user = userEvent.setup();
+    const close = vi.fn();
+    const field = (
+      <Select aria-label="选项" options={[{ value: "a", label: "选项一" }]} />
+    );
+    render(
+      <Theme>
+        {kind === "Modal" ? (
+          <Modal open title="窗口" onCancel={close}>
+            {field}
+          </Modal>
+        ) : (
+          <Drawer open title="抽屉" onClose={close}>
+            {field}
+          </Drawer>
+        )}
+      </Theme>,
+    );
+    const trigger = await screen.findByRole("combobox", { name: "选项" });
+    await user.click(trigger);
+    expect(await screen.findByRole("listbox")).toBeVisible();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(trigger).toHaveFocus());
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(close).not.toHaveBeenCalled();
+    await user.keyboard("{Escape}");
+    expect(close).toHaveBeenCalledTimes(1);
+  },
+);

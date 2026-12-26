@@ -253,9 +253,10 @@ export interface DrawerProps {
   "aria-label"?: string;
 }
 // 关闭后保持表单状态及内容更新，同时允许底层浮层退出键盘事件栈。
-const DrawerContent = createContext<ReactNode>(null);
-function DrawerBody() {
-  return useContext(DrawerContent);
+type DrawerSlots = Record<"heading" | "footer" | "body", ReactNode>;
+const DrawerContent = createContext<DrawerSlots | null>(null);
+function DrawerSlotContent({ slot }: { slot: keyof DrawerSlots }) {
+  return useContext(DrawerContent)?.[slot];
 }
 
 export function Drawer({
@@ -290,8 +291,31 @@ export function Drawer({
   const extent = size === "large" ? 800 : size === "default" ? 480 : size;
   const horizontal = placement === "right" || placement === "left";
   const heading = title ?? label;
+  const header = (
+    <>
+      <div className="ny-ui-drawer-heading">
+        <div
+          className="ny-ui-drawer-heading-main"
+          title={typeof heading === "string" ? heading : undefined}
+        >
+          {heading}
+        </div>
+        {titleNote != null && (
+          <span className="ny-ui-drawer-title-note">{titleNote}</span>
+        )}
+      </div>
+      {extra && (
+        <div
+          className={"ny-ui-drawer-extra " + (classNames?.extra ?? "")}
+          style={styles?.extra}
+        >
+          {extra}
+        </div>
+      )}
+    </>
+  );
   return (
-    <DrawerContent.Provider value={children}>
+    <DrawerContent.Provider value={{ heading: header, body: children, footer }}>
       <OverlayLayer.Provider value={layer}>
         <RcDialog
           getContainer={host ?? undefined}
@@ -345,32 +369,10 @@ export function Drawer({
             wrapper: undefined,
           }}
           styles={{ ...styles, wrapper: undefined, container: styles?.section }}
-          title={
-            <>
-              <div className="ny-ui-drawer-heading">
-                <div
-                  className="ny-ui-drawer-heading-main"
-                  title={typeof heading === "string" ? heading : undefined}
-                >
-                  {heading}
-                </div>
-                {titleNote != null && (
-                  <span className="ny-ui-drawer-title-note">{titleNote}</span>
-                )}
-              </div>
-              {extra && (
-                <div
-                  className={"ny-ui-drawer-extra " + (classNames?.extra ?? "")}
-                  style={styles?.extra}
-                >
-                  {extra}
-                </div>
-              )}
-            </>
-          }
-          footer={footer}
+          title={<DrawerSlotContent slot="heading" />}
+          footer={footer == null ? null : <DrawerSlotContent slot="footer" />}
         >
-          <DrawerBody />
+          <DrawerSlotContent slot="body" />
         </RcDialog>
       </OverlayLayer.Provider>
     </DrawerContent.Provider>

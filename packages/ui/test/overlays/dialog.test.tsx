@@ -223,3 +223,29 @@ it("关闭内层抽屉后，Escape 作用于父对话框，抽屉保留可更新
   ui.rerender(<Dialogs open details={false} />);
   expect(await screen.findByLabelText("草稿")).toHaveValue("用户修改");
 });
+
+it.each(["footer", "extra", "title", "titleNote"] as const)(
+  "隐藏时及时卸载 %s 插槽中已移除的弹层",
+  async (slot) => {
+    const view = (open: boolean) => (
+      <Drawer
+        open={open}
+        {...{
+          [slot]: open ? (
+            <Modal open title="隶属弹窗">
+              <span>编辑内容</span>
+            </Modal>
+          ) : null,
+        }}
+      >
+        正文
+      </Drawer>
+    );
+    const ui = render(view(true));
+    expect(await screen.findByText("编辑内容")).toBeVisible();
+    ui.rerender(view(false));
+    await waitFor(() => expect(screen.queryByText("编辑内容")).toBeNull(), {
+      timeout: 450,
+    });
+  },
+);

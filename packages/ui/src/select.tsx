@@ -96,6 +96,7 @@ export function Select({
       </R.Trigger>
       <R.Portal container={boundary ?? host}>
         <R.Content
+          onEscapeKeyDown={(event) => event.stopPropagation()}
           position="popper"
           sideOffset={5}
           collisionPadding={8}
