@@ -29,6 +29,23 @@ it("选择后清空原生值，允许重选同一个文件", () => {
   expect(changed).toHaveBeenCalledWith([file]);
   expect(input).toHaveValue("");
 });
+
+it("文件选择支持多选且禁用后不回传文件", () => {
+  const changed = vi.fn();
+  const fileA = new File(["a"], "a.txt");
+  const fileB = new File(["b"], "b.txt");
+  const { rerender } = render(
+    <FilePicker multiple aria-label="附件" onFiles={changed} />,
+  );
+  const input = screen.getByLabelText("附件");
+  fireEvent.change(input, { target: { files: [fileA, fileB] } });
+  expect(changed).toHaveBeenCalledWith([fileA, fileB]);
+  rerender(
+    <FilePicker multiple disabled aria-label="附件" onFiles={changed} />,
+  );
+  fireEvent.change(input, { target: { files: [fileA] } });
+  expect(changed).toHaveBeenCalledOnce();
+});
 it("区分拖入和粘贴，仅拦截有文件的事件，禁用后不读取", () => {
   const files = [new File([], "note.txt")];
   const changed = vi.fn();

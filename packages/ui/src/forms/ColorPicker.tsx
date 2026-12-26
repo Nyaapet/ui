@@ -94,7 +94,7 @@ export function ColorPicker({
             style={{ backgroundColor: hex }}
             aria-hidden
           />
-          {showText?.({ toHexString: () => value })}
+          {showText?.({ toHexString: () => hex })}
           <ChevronDown size={14} aria-hidden />
         </Button>
       </PopoverTrigger>
