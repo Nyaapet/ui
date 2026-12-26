@@ -373,3 +373,16 @@ it("颜色弹层支持 HEX 和 RGB，非法输入不写入，Esc 关闭后返回
   expect(screen.getByRole("dialog", { name: "颜色设置" })).toBeVisible();
   expect(opened.mock.calls.map(([open]) => open)).toEqual([true, false]);
 });
+
+it("ColorPicker 的显示文本跟随规范化后的颜色值", () => {
+  render(
+    <ColorPicker
+      aria-label="主题色"
+      value="invalid"
+      showText={(color) => color.toHexString().toUpperCase()}
+    />,
+  );
+  expect(screen.getByRole("button", { name: "主题色" })).toHaveTextContent(
+    "#000000",
+  );
+});

@@ -160,7 +160,7 @@ function MountedPanel({
   useLayoutEffect(() => {
     const previous = document.activeElement;
     const node = panel.current;
-    handle.current?.focus({ preventScroll: true });
+    if (!hidden) handle.current?.focus({ preventScroll: true });
     return () => {
       if (
         previous instanceof HTMLElement &&
@@ -169,7 +169,7 @@ function MountedPanel({
       )
         previous.focus({ preventScroll: true });
     };
-  }, []);
+  }, [hidden]);
   useLayoutEffect(() => {
     const refresh = () => place();
     refresh();

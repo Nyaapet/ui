@@ -210,6 +210,23 @@ test.each(["Modal", "Drawer", "FloatingPanel"] as const)(
   },
 );
 
+test("隐藏的浮窗不抢焦点，展开后焦点进入拖动标题", async () => {
+  const view = (hidden: boolean) => (
+    <>
+      <button>外部入口</button>
+      <FloatingPanel hidden={hidden} title="临时笔记" onClose={() => {}}>
+        内容
+      </FloatingPanel>
+    </>
+  );
+  const ui = render(view(true));
+  const outside = screen.getByRole("button", { name: "外部入口" });
+  outside.focus();
+  expect(outside).toHaveFocus();
+  ui.rerender(view(false));
+  expect(screen.getByRole("button", { name: "拖动临时笔记" })).toHaveFocus();
+});
+
 test("嵌套弹窗各自释放页面滚动锁，允许关闭锁定或无蒙层", async () => {
   const locked = () => getComputedStyle(document.body).overflowY === "hidden";
   const view = (open: boolean, mask: boolean, scrollLock: boolean) => (
