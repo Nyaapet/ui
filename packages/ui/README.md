@@ -24,7 +24,11 @@ export function Example() {
 }
 ```
 
-在 Next.js 中，请在客户端组件内绑定事件。每个项目只需引入一次样式。
+在 Next.js 中，绑定事件、调用钩子或访问 `Form.Item`、`DatePicker.RangePicker` 等子组件时，请使用客户端组件。每个项目只需引入一次样式。
 按钮默认 `type="button"`，提交表单请显式设置 `type="submit"`。单选项的值必须是非空且唯一的字符串。
 
-[源码和文档](https://github.com/Nyaapet/ui) · MIT
+[源码和文档](https://github.com/Nyaapet/ui) · MIT · [复用声明](NOTICE)
+
+## 更多控件
+
+表单使用 `Form`、`TextInput` 和 `DatePicker`。多选下拉使用 `MultiSelect` 并设置 `mode="multiple"`。表格使用 `Table` 和稳定的 `rowKey`。弹层使用 `Modal`、`Drawer` 或 `Popover`。在 `App` 下调用 `App.useApp()`，可让消息和确认框沿用当前上下文。

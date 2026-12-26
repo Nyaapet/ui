@@ -14,7 +14,7 @@ test("搜索后打开输入框示例，切换明暗保留输入，重置示例",
   const search = screen.getByRole("searchbox");
   await user.type(search, "input");
   expect(screen.queryByRole("link", { name: /Button/ })).toBeNull();
-  await user.click(screen.getByRole("link", { name: /Input/ }));
+  await user.click(screen.getByRole("link", { name: "Input 输入框" }));
   await waitFor(() => expect(location.hash).toBe("#input"));
   const input = await screen.findByRole("textbox", { name: "文件名" });
   await user.type(input, "项目");
@@ -45,7 +45,7 @@ test("无结果时仍可用键盘清除搜索，切换到主题页", async () =>
   fireEvent.change(search, { target: { value: "zzz" } });
   expect(screen.queryByText("没有匹配的文档")).toBeTruthy();
   fireEvent.keyDown(search, { key: "Escape" });
-  expect(screen.getByRole("link", { name: /Select/ })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Select 选择器" })).toBeTruthy();
   fireEvent.click(screen.getByRole("link", { name: "主题定制" }));
   expect(await screen.findByRole("heading", { name: "主题定制" })).toBeTruthy();
 });
@@ -59,4 +59,17 @@ test("前置图标示例只需组件库即可使用", async () => {
   const text = await navigator.clipboard.readText();
   expect(text).toContain("leadingIcon=");
   expect(text).not.toContain("lucide-react");
+});
+
+test("按英文名搜索新控件并打开完整示例", async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.type(screen.getByRole("searchbox"), "datepicker");
+  await user.click(screen.getByRole("link", { name: /DatePicker/ }));
+  expect(
+    await screen.findByRole("heading", { name: /DatePicker/ }),
+  ).toBeInTheDocument();
+  expect(
+    await screen.findByRole("button", { name: "复制代码" }),
+  ).toBeInTheDocument();
 });

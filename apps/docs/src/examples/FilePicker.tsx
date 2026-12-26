@@ -1,0 +1,19 @@
+import { Button, FilePicker, Space } from "@nyaapet/ui";
+import { useRef, useState } from "react";
+export default function Example() {
+  const input = useRef<HTMLInputElement>(null);
+  const [name, set] = useState("");
+  return (
+    <Space wrap>
+      <FilePicker
+        ref={input}
+        aria-label="选择文档"
+        onFiles={([file]) => set(file?.name ?? "")}
+      />
+      <Button type="button" onClick={() => input.current?.click()}>
+        选择文件
+      </Button>
+      {name && <span role="status">{name}</span>}
+    </Space>
+  );
+}

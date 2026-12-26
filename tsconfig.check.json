@@ -6,5 +6,10 @@
     "resolveJsonModule": true,
     "types": ["vite/client"]
   },
-  "include": ["packages/ui/src", "packages/ui/test", "apps/docs/src"]
+  "include": [
+    "packages/ui/src",
+    "packages/ui/test",
+    "apps/docs/src",
+    "test-setup.ts"
+  ]
 }

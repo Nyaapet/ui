@@ -1,5 +1,12 @@
 # 更新记录
 
+## 0.2.0 预览版
+
+- 新增表单、选择、日期、表格、反馈、弹层、布局、文件与排序等控件。保留 `Button`、`Input`、`Select` 和 `Theme` 的原入口。
+- 新增 `ConfigProvider` 和 `LocaleProvider`。支持局部禁用、尺寸设置和多语言提示。
+- 浏览器使用 ESM，Node.js 使用独立服务端入口。样式仍通过 `@nyaapet/ui/styles.css` 引入。
+- 文档站新增 92 个示例，支持按名称检索、局部调整密度、选择主题色和复制完整代码。
+
 ## 0.1.0 预览版
 
 - 新增 `Button`、`Input`、`Select`，支持键盘操作、表单交互和 TypeScript。

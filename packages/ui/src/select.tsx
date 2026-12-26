@@ -1,5 +1,12 @@
+import { useControlsDisabled } from "./context.js";
 import * as R from "@radix-ui/react-select";
-import { useContext, useState, type ComponentPropsWithRef } from "react";
+import {
+  useContext,
+  useState,
+  useRef,
+  useImperativeHandle,
+  type ComponentPropsWithRef,
+} from "react";
 import { ThemeHost } from "./theme.js";
 
 export interface SelectOption {
@@ -30,9 +37,14 @@ export function Select({
   form,
   disabled,
   className = "",
+  ref,
   ...trigger
 }: SelectProps) {
+  const inherited = useControlsDisabled();
   const host = useContext(ThemeHost);
+  const button = useRef<HTMLButtonElement>(null);
+  useImperativeHandle(ref, () => button.current!, []);
+  const [boundary, setBoundary] = useState<HTMLElement | null>(null);
   const [initialValue] = useState(value ?? defaultValue ?? "");
   const [localValue, setLocalValue] = useState(initialValue);
   const current = value ?? localValue;
@@ -50,12 +62,19 @@ export function Select({
     <R.Root
       value={selected?.value ?? ""}
       onValueChange={change}
+      onOpenChange={(open) => {
+        if (open)
+          setBoundary(
+            button.current?.closest<HTMLElement>('[role="dialog"],.ny-theme') ??
+              null,
+          );
+      }}
       name={name}
       form={form}
       required={required}
-      disabled={disabled}
+      disabled={disabled ?? inherited}
     >
-      <R.Trigger {...trigger} className={`ny-select ${className}`}>
+      <R.Trigger {...trigger} ref={button} className={`ny-select ${className}`}>
         <R.Value placeholder={placeholder}>{selected?.label}</R.Value>
         <R.Icon asChild>
           <svg
@@ -75,7 +94,7 @@ export function Select({
           </svg>
         </R.Icon>
       </R.Trigger>
-      <R.Portal container={host}>
+      <R.Portal container={boundary ?? host}>
         <R.Content
           position="popper"
           sideOffset={5}

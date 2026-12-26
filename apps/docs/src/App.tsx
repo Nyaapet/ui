@@ -18,7 +18,8 @@ import pkg from "@nyaapet/ui/package.json";
 import { Playground } from "./Playground";
 import { Code } from "./Code";
 
-const pages = [
+import { examples, CatalogExample } from "./Catalog";
+const startingPages = [
   {
     id: "start",
     name: "快速开始",
@@ -62,6 +63,8 @@ const pages = [
     description: "从一组选项中选择一项，支持方向键导航和键入查找。",
   },
 ] as const;
+const pages = [...startingPages, ...examples];
+const groups = [...new Set(pages.map((p) => p.group))];
 const modes = [
   ["light", "浅色", Sun],
   ["dark", "深色", Moon],
@@ -69,7 +72,7 @@ const modes = [
 ] as const;
 type Mode = (typeof modes)[number][0];
 function currentPage() {
-  return pages.find((p) => p.id === location.hash.slice(1)) ?? pages[3];
+  return pages.find((p) => p.id === location.hash.slice(1)) ?? startingPages[3];
 }
 function readMode(): Mode {
   try {
@@ -86,6 +89,16 @@ export function App() {
   const [mode, setMode] = useState<Mode>(readMode);
   const [open, toggle] = useState(false);
   const field = useRef<HTMLInputElement>(null);
+  const selected = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    if (query) return;
+    const link = selected.current;
+    if (!link) return;
+    const rect = link.getBoundingClientRect();
+    if (rect.top < 132 || rect.bottom > window.innerHeight)
+      link.scrollIntoView({ block: "center" });
+  }, [page, query, open]);
+
   useEffect(() => {
     function sync() {
       setPage(currentPage());
@@ -119,7 +132,9 @@ export function App() {
     }
   }, [mode]);
   const filtered = pages.filter((p) =>
-    (p.name + p.id).toLowerCase().includes(query.trim().toLowerCase()),
+    (p.name + p.id + p.group)
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
   );
   return (
     <div className="site" data-open={open}>
@@ -181,53 +196,60 @@ export function App() {
           aria-label="关闭导航"
         />
       )}
-      <nav aria-label="目录">
-        <div className="search">
-          <Search size={16} />
-          <input
-            ref={field}
-            type="search"
-            aria-label="搜索文档"
-            placeholder="搜索文档"
-            value={query}
-            onChange={(e) => search(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.nativeEvent.isComposing) return;
-              if (e.key === "Escape" && query) {
-                e.preventDefault();
-                search("");
-              }
-              if (e.key === "Enter" && filtered[0]) {
-                location.hash = filtered[0].id;
-                search("");
-                toggle(false);
-              }
-            }}
-          />
-          {!query && (
-            <kbd>{/Mac/.test(navigator.platform) ? "⌘" : "Ctrl"} K</kbd>
-          )}
+      <nav className="docs-nav" aria-label="目录">
+        <div className="search-wrap">
+          <div className="search">
+            <Search size={16} />
+            <input
+              ref={field}
+              type="search"
+              aria-label="搜索文档"
+              placeholder="搜索文档"
+              value={query}
+              onChange={(e) => search(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.nativeEvent.isComposing) return;
+                if (e.key === "Escape" && query) {
+                  e.preventDefault();
+                  search("");
+                }
+                if (e.key === "Enter" && filtered[0]) {
+                  location.hash = filtered[0].id;
+                  search("");
+                  toggle(false);
+                }
+              }}
+            />
+            {!query && (
+              <kbd>{/Mac/.test(navigator.platform) ? "⌘" : "Ctrl"} K</kbd>
+            )}
+          </div>
         </div>
-        {["使用指南", "基础组件"].map((group) => {
+        {groups.map((group) => {
           const matches = filtered.filter((p) => p.group === group);
           return (
             matches.length > 0 && (
               <section key={group}>
                 <h2>{group}</h2>
-                {matches.map(({ name, id, icon: Icon }) => (
-                  <a
-                    href={"#" + id}
-                    key={id}
-                    aria-current={id === page.id ? "page" : undefined}
-                    onClick={() => {
-                      search("");
-                      toggle(false);
-                    }}
-                  >
-                    <Icon size={17} />
-                    {name}
-                  </a>
-                ))}
+                {matches.map((item) => {
+                  const { name, id } = item;
+                  const Icon = "icon" in item ? item.icon : null;
+                  return (
+                    <a
+                      ref={id === page.id ? selected : undefined}
+                      href={"#" + id}
+                      key={id}
+                      aria-current={id === page.id ? "page" : undefined}
+                      onClick={() => {
+                        search("");
+                        toggle(false);
+                      }}
+                    >
+                      {Icon && <Icon size={17} />}
+                      {name}
+                    </a>
+                  );
+                })}
               </section>
             )
           );
@@ -242,13 +264,30 @@ export function App() {
         <article>
           <h1>{page.name}</h1>
           <p className="intro">{page.description}</p>
-          {page.id === "start" ? (
+          {"component" in page ? (
+            <CatalogExample
+              key={page.id}
+              component={page.component}
+              mode={mode}
+            />
+          ) : page.id === "start" ? (
             <GettingStarted />
           ) : page.id === "history" ? (
             <section className="guide">
               <h2>
                 v{pkg.version} <small>预览版</small>
               </h2>
+              <ul>
+                <li>
+                  新增表单、表格、弹层、反馈、媒体和排序等组件，提供{" "}
+                  {examples.length} 个独立示例。
+                </li>
+                <li>
+                  可通过 ConfigProvider 统一控件状态，LocaleProvider
+                  定制通用文案。
+                </li>
+              </ul>
+              <h2>v0.1.0</h2>
               <ul>
                 <li>新增 Button、Input 和 Select 三个基础组件。</li>
                 <li>
