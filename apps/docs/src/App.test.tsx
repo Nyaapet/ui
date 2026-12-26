@@ -115,3 +115,14 @@ test("Playground 属性面板继承当前 Theme 作用域", async () => {
   await user.click(screen.getByRole("button", { name: "深色" }));
   expect(settings?.closest(".ny-theme")).toHaveAttribute("data-mode", "dark");
 });
+
+test("Catalog 预览工具继承示例 Theme 作用域", async () => {
+  const user = userEvent.setup();
+  history.replaceState(null, "", "#textinput");
+  render(<App />);
+  const frame = await screen.findByText("实时预览");
+  const theme = frame.closest(".example-frame")?.closest(".ny-theme");
+  expect(theme).not.toBeNull();
+  await user.click(screen.getByRole("button", { name: "深色" }));
+  expect(theme).toHaveAttribute("data-mode", "dark");
+});
