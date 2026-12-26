@@ -1,5 +1,5 @@
 import * as R from "@radix-ui/react-select";
-import { useContext, type ComponentPropsWithRef } from "react";
+import { useContext, useState, type ComponentPropsWithRef } from "react";
 import { ThemeHost } from "./theme.js";
 
 export interface SelectOption {
@@ -33,18 +33,25 @@ export function Select({
   ...trigger
 }: SelectProps) {
   const host = useContext(ThemeHost);
+  const [localValue, setLocalValue] = useState(defaultValue ?? "");
+  const current = value ?? localValue;
+  // 原生表单与可见标签共用匹配结果，选项失效时避免浏览器默认提交第一项。
+  const selected = options.find((option) => option.value === current);
+  function change(next: string) {
+    if (value === undefined) setLocalValue(next);
+    onChange?.(next);
+  }
   return (
     <R.Root
-      value={value}
-      defaultValue={defaultValue}
-      onValueChange={onChange}
+      value={selected?.value ?? ""}
+      onValueChange={change}
       name={name}
       form={form}
       required={required}
       disabled={disabled}
     >
       <R.Trigger {...trigger} className={`ny-select ${className}`}>
-        <R.Value placeholder={placeholder} />
+        <R.Value placeholder={placeholder}>{selected?.label}</R.Value>
         <R.Icon asChild>
           <svg
             aria-hidden="true"

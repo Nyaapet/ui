@@ -42,12 +42,12 @@ export function Input({
 
   useEffect(() => {
     const form = node.current?.form;
-    if (!form || controlled || !allowClear) return;
+    if (!form || controlled) return;
     const reset = () =>
       queueMicrotask(() => setFilled(Boolean(node.current?.value)));
     form.addEventListener("reset", reset);
     return () => form.removeEventListener("reset", reset);
-  }, [controlled, props.form, allowClear]);
+  }, [controlled, props.form]);
 
   function clear() {
     const field = node.current;
@@ -101,7 +101,7 @@ export function Input({
           clear();
         }}
         onChange={(event) => {
-          if (!controlled && allowClear) setFilled(Boolean(event.target.value));
+          if (!controlled) setFilled(Boolean(event.target.value));
           onChange?.(event);
         }}
       />

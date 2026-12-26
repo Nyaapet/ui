@@ -116,7 +116,16 @@ function buildExample(kind: Kind, s: Settings, mode: ThemeProps["mode"]) {
       '  aria-label="文件名"',
       '  placeholder="输入文件名"',
       ...(s.clear ? ["  allowClear"] : []),
-      ...(s.leading ? ["  leadingIcon={<Search size={16} />}"] : []),
+      ...(s.leading
+        ? [
+            "  leadingIcon={",
+            '    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">',
+            '      <circle cx="6.5" cy="6.5" r="5" />',
+            '      <path d="m10 10 4 4" strokeLinecap="round" />',
+            "    </svg>",
+            "  }",
+          ]
+        : []),
       ...(s.readOnly ? ["  readOnly"] : []),
       ...(s.disabled ? ["  disabled"] : []),
       "/>",
@@ -171,9 +180,6 @@ function buildExample(kind: Kind, s: Settings, mode: ThemeProps["mode"]) {
       : content;
   return [
     "import { " + imports + ' } from "@nyaapet/ui";',
-    ...(kind === "input" && s.leading
-      ? ['import { Search } from "lucide-react";']
-      : []),
     'import "@nyaapet/ui/styles.css";',
     "",
     "export default function Example() {",

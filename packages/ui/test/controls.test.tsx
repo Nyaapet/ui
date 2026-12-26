@@ -130,3 +130,76 @@ test("主题切换保留输入与焦点，不改变其他区域和全局页面",
   expect(field.value).toBe("test");
   expect(document.body.hasAttribute("data-mode")).toBe(false);
 });
+
+test("重新允许清空时尊重非受控输入和表单重置后的实际值", async () => {
+  const user = userEvent.setup();
+  const view = (allow: boolean) => (
+    <form>
+      <Input allowClear={allow} />
+      <button type="reset">重置</button>
+    </form>
+  );
+  const { rerender } = render(view(false));
+  const field = screen.getByRole("textbox") as HTMLInputElement;
+  await user.type(field, "abc");
+  rerender(view(true));
+  expect(screen.queryByRole("button", { name: "清空" })).not.toBeNull();
+  await user.keyboard("{Escape}");
+  expect(field.value).toBe("");
+  await user.type(field, "xyz");
+  rerender(view(false));
+  await user.click(screen.getByText("重置"));
+  rerender(view(true));
+  expect(screen.queryByRole("button", { name: "清空" })).toBeNull();
+});
+
+test("非受控菜单没有初始选项时，原生表单重置返回空字符串", async () => {
+  const user = userEvent.setup();
+  const change = vi.fn();
+  render(
+    <form>
+      <Select
+        name="season"
+        aria-label="季节"
+        options={options}
+        onChange={change}
+      />
+      <button type="reset">重置</button>
+    </form>,
+  );
+  await user.click(screen.getByRole("combobox", { name: "季节" }));
+  await user.click(await screen.findByRole("option", { name: "春" }));
+  expect(change).toHaveBeenCalledWith("spring");
+  await user.click(screen.getByText("重置"));
+  await waitFor(() => expect(change).toHaveBeenLastCalledWith(""));
+});
+
+test.each([true, false])(
+  "移除当前选项后不提交其他项，必填校验失败，受控 = %s",
+  async (controlled) => {
+    const view = (items: typeof options) => (
+      <form aria-label="选项">
+        <Select
+          name="season"
+          required
+          aria-label="季节"
+          {...(controlled ? { value: "fall" } : { defaultValue: "fall" })}
+          options={items}
+        />
+      </form>
+    );
+    const { rerender } = render(view(options));
+    const form = screen.getByRole("form") as HTMLFormElement;
+    await waitFor(() => expect(new FormData(form).get("season")).toBe("fall"));
+    rerender(view(options.slice(0, 1)));
+    expect(screen.getByRole("combobox", { name: "季节" }).textContent).toBe("");
+    expect(new FormData(form).get("season")).toBe("");
+    expect(form.checkValidity()).toBe(false);
+  },
+);
+
+test("服务端输出包含已选择的文本", async () => {
+  const { renderToString } = await import("react-dom/server");
+  const html = renderToString(<Select options={options} defaultValue="fall" />);
+  expect(html.split("</button>")[0]).toContain("秋");
+});

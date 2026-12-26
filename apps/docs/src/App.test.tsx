@@ -49,3 +49,14 @@ test("无结果时仍可用键盘清除搜索，切换到主题页", async () =>
   fireEvent.click(screen.getByRole("link", { name: "主题定制" }));
   expect(await screen.findByRole("heading", { name: "主题定制" })).toBeTruthy();
 });
+
+test("前置图标示例只需组件库即可使用", async () => {
+  history.replaceState(null, "", "#input");
+  const user = userEvent.setup();
+  render(<App />);
+  await user.click(screen.getByRole("switch", { name: "前置图标" }));
+  await user.click(screen.getByRole("button", { name: "复制代码" }));
+  const text = await navigator.clipboard.readText();
+  expect(text).toContain("leadingIcon=");
+  expect(text).not.toContain("lucide-react");
+});
