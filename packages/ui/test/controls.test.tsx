@@ -203,3 +203,35 @@ test("服务端输出包含已选择的文本", async () => {
   const html = renderToString(<Select options={options} defaultValue="fall" />);
   expect(html.split("</button>")[0]).toContain("秋");
 });
+
+test.each([{ initial: [] }, { initial: options.slice(0, 1) }])(
+  "晚到的选项恢复原始默认值，重置后显示与提交一致，初始列表 %#",
+  async ({ initial }) => {
+    const user = userEvent.setup();
+    const change = vi.fn();
+    const view = (items: typeof options) => (
+      <form aria-label="表单">
+        <Select
+          name="season"
+          aria-label="季节"
+          defaultValue="fall"
+          options={items}
+          onChange={change}
+        />
+        <button type="reset">重置</button>
+      </form>
+    );
+    const { rerender } = render(view(initial));
+    const form = screen.getByRole("form") as HTMLFormElement;
+    rerender(view(options));
+    const trigger = screen.getByRole("combobox", { name: "季节" });
+    await waitFor(() => expect(new FormData(form).get("season")).toBe("fall"));
+    await user.click(trigger);
+    await user.click(await screen.findByRole("option", { name: "春" }));
+    expect(new FormData(form).get("season")).toBe("spring");
+    await user.click(screen.getByText("重置"));
+    expect(trigger.textContent).toBe("秋");
+    expect(change).toHaveBeenLastCalledWith("fall");
+    expect(new FormData(form).get("season")).toBe("fall");
+  },
+);

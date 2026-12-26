@@ -33,13 +33,18 @@ export function Select({
   ...trigger
 }: SelectProps) {
   const host = useContext(ThemeHost);
-  const [localValue, setLocalValue] = useState(defaultValue ?? "");
+  const [initialValue] = useState(value ?? defaultValue ?? "");
+  const [localValue, setLocalValue] = useState(initialValue);
   const current = value ?? localValue;
   // 原生表单与可见标签共用匹配结果，选项失效时避免浏览器默认提交第一项。
   const selected = options.find((option) => option.value === current);
   function change(next: string) {
-    if (value === undefined) setLocalValue(next);
-    onChange?.(next);
+    // 空串是 Radix 在初次挂载尚无匹配项时记录的重置值。
+    // 此时以当前选项重新匹配原始默认值，避免异步加载后重置丢失选择。
+    const target = next || initialValue;
+    const valid = options.some((item) => item.value === target) ? target : "";
+    if (value === undefined) setLocalValue(valid);
+    onChange?.(valid);
   }
   return (
     <R.Root
