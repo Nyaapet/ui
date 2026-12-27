@@ -8,6 +8,7 @@ import {
   type ComponentPropsWithRef,
   type CSSProperties,
   type ReactNode,
+  type Ref,
 } from "react";
 import {
   CircleAlert,
@@ -42,94 +43,98 @@ export interface ButtonProps extends Omit<
   rel?: string;
   referrerPolicy?: AnchorHTMLAttributes<HTMLAnchorElement>["referrerPolicy"];
 }
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  function Button(
-    {
-      type = "default",
-      htmlType = "button",
-      size,
-      color,
-      variant,
-      danger,
-      loading,
-      block,
-      ghost,
-      icon,
-      iconPlacement = "start",
-      shape,
-      classNames,
-      href,
-      disabled,
-      className = "",
-      children,
-      ...props
-    },
-    ref,
-  ) {
-    const inherited = useControlsDisabled();
-    size = useControlSize(size) ?? "middle";
-    const off = loading || (disabled ?? inherited);
-    const glyph = loading ? (
-      <LoaderCircle aria-hidden="true" className="ny-ui-spinner" />
-    ) : (
-      icon
-    );
-    const cls = [
-      classNames?.root,
-      shape && `ny-ui-btn-${shape}`,
-      `ny-ui-btn ny-ui-btn-${type} ny-ui-btn-${size === "small" ? "sm" : size === "large" ? "lg" : "middle"}`,
-      variant && `ny-ui-btn-${variant}`,
-      (danger || color === "danger") && "ny-ui-btn-dangerous",
-      block && "ny-ui-btn-block",
-      ghost && "ny-ui-btn-ghost",
-      loading && "ny-ui-btn-loading",
-      !children && "ny-ui-btn-icon-only",
-      className,
-    ]
-      .filter(Boolean)
-      .join(" ");
-    const content = (
-      <>
-        {iconPlacement === "start" && glyph && (
-          <span className="ny-ui-btn-icon">{glyph}</span>
-        )}
-        {typeof children === "string" ? <span>{children}</span> : children}
-        {iconPlacement === "end" && glyph && (
-          <span className="ny-ui-btn-icon">{glyph}</span>
-        )}
-      </>
-    );
-    if (href)
-      return (
-        <a
-          {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}
-          href={off ? undefined : href}
-          aria-disabled={off || undefined}
-          tabIndex={off ? -1 : props.tabIndex}
-          className={cls}
-          onClick={
-            off
-              ? (e) => e.preventDefault()
-              : (props.onClick as AnchorHTMLAttributes<HTMLAnchorElement>["onClick"])
-          }
-        >
-          {content}
-        </a>
-      );
+export const Button = forwardRef<
+  HTMLButtonElement | HTMLAnchorElement,
+  ButtonProps
+>(function Button(
+  {
+    type = "default",
+    htmlType = "button",
+    size,
+    color,
+    variant,
+    danger,
+    loading,
+    block,
+    ghost,
+    icon,
+    iconPlacement = "start",
+    shape,
+    classNames,
+    href,
+    disabled,
+    className = "",
+    children,
+    ...props
+  },
+  ref,
+) {
+  const inherited = useControlsDisabled();
+  size = useControlSize(size) ?? "middle";
+  const off = loading || (disabled ?? inherited);
+  const glyph = loading ? (
+    <LoaderCircle aria-hidden="true" className="ny-ui-spinner" />
+  ) : (
+    icon
+  );
+  const cls = [
+    classNames?.root,
+    shape && `ny-ui-btn-${shape}`,
+    `ny-ui-btn ny-ui-btn-${type} ny-ui-btn-${size === "small" ? "sm" : size === "large" ? "lg" : "middle"}`,
+    variant && `ny-ui-btn-${variant}`,
+    (danger || color === "danger") && "ny-ui-btn-dangerous",
+    block && "ny-ui-btn-block",
+    ghost && "ny-ui-btn-ghost",
+    loading && "ny-ui-btn-loading",
+    !children && "ny-ui-btn-icon-only",
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const content = (
+    <>
+      {iconPlacement === "start" && glyph && (
+        <span className="ny-ui-btn-icon">{glyph}</span>
+      )}
+      {typeof children === "string" ? <span>{children}</span> : children}
+      {iconPlacement === "end" && glyph && (
+        <span className="ny-ui-btn-icon">{glyph}</span>
+      )}
+    </>
+  );
+  if (href)
     return (
-      <ButtonElement
-        {...props}
-        ref={ref}
-        type={htmlType}
+      <a
+        {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}
+        ref={ref as Ref<HTMLAnchorElement>}
+        href={off ? undefined : href}
+        role={props.role ?? "link"}
+        aria-disabled={off || undefined}
+        aria-busy={loading || props["aria-busy"] || undefined}
+        tabIndex={off ? -1 : props.tabIndex}
         className={cls}
-        disabled={disabled}
-        loading={loading}
+        onClick={
+          off
+            ? (e) => e.preventDefault()
+            : (props.onClick as AnchorHTMLAttributes<HTMLAnchorElement>["onClick"])
+        }
       >
         {content}
-      </ButtonElement>
+      </a>
     );
-  },
-);
+  return (
+    <ButtonElement
+      {...props}
+      ref={ref as Ref<HTMLButtonElement>}
+      type={htmlType}
+      className={cls}
+      disabled={disabled}
+      loading={loading}
+    >
+      {content}
+    </ButtonElement>
+  );
+});
 
 type Div = ComponentPropsWithRef<"div">;
 export function Spin({

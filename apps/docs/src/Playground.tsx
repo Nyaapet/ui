@@ -24,6 +24,7 @@ const options = [
   { value: "date", label: "按日期" },
   { value: "size", label: "按大小" },
 ];
+const longButtonLabel = "这是一个用于验证窄屏换行和触控区域的超长按钮文案示例";
 const defaultState = {
   disabled: false,
   loading: false,
@@ -110,6 +111,11 @@ function buildExample(kind: Kind, s: Settings, mode: ThemeProps["mode"]) {
       '<Button variant="primary"' + attrs + ">主要按钮</Button>",
       "<Button" + attrs + ">默认按钮</Button>",
       '<Button variant="ghost"' + attrs + ">文字按钮</Button>",
+      '<Button className="sample-long-button"' +
+        attrs +
+        ">" +
+        longButtonLabel +
+        "</Button>",
     ],
     input: [
       "<Input",
@@ -243,17 +249,30 @@ export function Playground({
           </>
         );
       case "button":
-        return variants.map(([variant, name]) => (
-          <Button
-            key={name}
-            variant={variant}
-            disabled={s.disabled}
-            loading={s.loading}
-            onClick={() => report("已点击" + name)}
-          >
-            {name}
-          </Button>
-        ));
+        return (
+          <>
+            {variants.map(([variant, name]) => (
+              <Button
+                key={name}
+                variant={variant}
+                disabled={s.disabled}
+                loading={s.loading}
+                onClick={() => report("已点击" + name)}
+              >
+                {name}
+              </Button>
+            ))}
+            <Button
+              className="sample-long-button"
+              data-testid="button-long-label"
+              disabled={s.disabled}
+              loading={s.loading}
+              onClick={() => report("已点击" + longButtonLabel)}
+            >
+              {longButtonLabel}
+            </Button>
+          </>
+        );
     }
   }
   return (

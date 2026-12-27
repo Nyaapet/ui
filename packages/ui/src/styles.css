@@ -106,7 +106,8 @@
     transition:
       background-color 0.14s,
       box-shadow 0.14s,
-      border-color 0.14s;
+      border-color 0.14s,
+      transform 0.14s;
     margin: 0;
   }
   .ny-button,
@@ -130,10 +131,16 @@
     font: inherit;
   }
   .ny-button {
+    min-height: max(var(--ny-height), 44px);
+    min-width: min(44px, 100%);
+    max-width: 100%;
+    touch-action: manipulation;
     font-weight: 500;
     box-shadow: var(--ny-shadow);
     padding-inline: 14px;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
   }
   .ny-button[data-variant="primary"] {
     background: var(--ny-fill);
@@ -146,12 +153,29 @@
     box-shadow: none;
     border-color: transparent;
   }
+  .ny-button[data-loading] {
+    position: relative;
+  }
+  .ny-button[data-loading] .ny-spinner {
+    position: absolute;
+    inset-inline-start: 14px;
+    top: 50%;
+    flex: 0 0 auto;
+    transform: translateY(-50%);
+  }
+  .ny-button[data-loading] .ny-button-label {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+  }
   .ny-button:enabled:hover,
   .ny-select:enabled:hover {
     box-shadow: inset 0 0 0 100vmax var(--ny-hover);
   }
   .ny-button:enabled:active {
     filter: brightness(0.9);
+    transform: translateY(1px);
   }
   .ny-button:focus-visible,
   .ny-select:focus-visible,

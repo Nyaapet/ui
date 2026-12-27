@@ -12,17 +12,17 @@
 }
 
 .ny-ui-space-compact > .ny-ui-btn-icon-only {
-  min-width: var(--ny-ui-control-height);
+  min-width: max(var(--ny-ui-control-height), 44px);
   flex-shrink: 0;
   aspect-ratio: auto;
 }
 
 .ny-ui-space-compact > .ny-ui-btn-icon-only.ny-ui-btn-sm {
-  min-width: var(--ny-ui-control-height-sm);
+  min-width: max(var(--ny-ui-control-height-sm), 44px);
 }
 
 .ny-ui-space-compact > .ny-ui-btn-icon-only.ny-ui-btn-lg {
-  min-width: var(--ny-ui-control-height-lg);
+  min-width: max(var(--ny-ui-control-height-lg), 44px);
 }
 
 .ny-ui-space-compact > :is([data-ny-ui-compact-item], .ny-input-wrap) {

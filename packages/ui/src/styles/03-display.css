@@ -10,18 +10,24 @@
     var(--ny-ui-font-family);
 }
 .ny-ui-btn {
-  min-height: var(--ny-ui-control-height);
+  min-height: max(var(--ny-ui-control-height), 44px);
+  min-width: min(44px, 100%);
+  max-width: 100%;
+  touch-action: manipulation;
   padding: var(--ny-ui-space-1) var(--ny-ui-space-3);
   border: 1px solid var(--ny-ui-color-border);
   border-radius: var(--ny-ui-border-radius);
   background: var(--ny-ui-color-bg-container);
   color: var(--ny-ui-color-text);
   text-decoration: none;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
   transition:
     background-color var(--ny-ui-motion-duration) var(--ny-ui-motion-easing),
     border-color var(--ny-ui-motion-duration) var(--ny-ui-motion-easing),
-    color var(--ny-ui-motion-duration) var(--ny-ui-motion-easing);
+    color var(--ny-ui-motion-duration) var(--ny-ui-motion-easing),
+    transform var(--ny-ui-motion-duration) var(--ny-ui-motion-easing);
 }
 .ny-ui-btn-primary {
   background: var(--ny-ui-color-primary);
@@ -59,6 +65,10 @@
   background: var(--ny-ui-color-primary-active);
   border-color: var(--ny-ui-color-primary-active);
 }
+.ny-ui-btn:active:not(:disabled, [aria-disabled="true"]) {
+  filter: brightness(0.94);
+  transform: translateY(1px);
+}
 .ny-ui-btn-link:hover:not(:disabled, [aria-disabled="true"]) {
   background: transparent;
   color: var(--ny-ui-color-primary-ink-hover);
@@ -79,12 +89,12 @@
   color: var(--ny-ui-color-text-light-solid);
 }
 .ny-ui-btn-sm {
-  min-height: var(--ny-ui-control-height-sm);
+  min-height: max(var(--ny-ui-control-height-sm), 44px);
   padding: 2px 7px;
   font-size: var(--ny-ui-font-size-compact);
 }
 .ny-ui-btn-lg {
-  min-height: var(--ny-ui-control-height-lg);
+  min-height: max(var(--ny-ui-control-height-lg), 44px);
   padding: 6px var(--ny-ui-space-4);
   font-size: var(--ny-ui-font-size);
 }

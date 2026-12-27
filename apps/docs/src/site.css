@@ -297,6 +297,7 @@ h1 {
 .demo {
   position: relative;
   display: grid;
+  min-width: 0;
   min-height: 240px;
   align-items: center;
   justify-items: center;
@@ -327,6 +328,7 @@ h1 {
 }
 .sample {
   width: 100%;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -336,6 +338,9 @@ h1 {
 .sample-input,
 .sample-select {
   max-width: 284px;
+}
+.sample-long-button {
+  width: min(100%, 280px);
 }
 .sample-theme {
   max-width: 375px;
@@ -367,7 +372,7 @@ h1 {
   font-size: 12px;
   font-weight: 450;
   color: var(--muted);
-  min-height: 28px;
+  min-height: 44px;
 }
 .option {
   border-top: 1px solid var(--line);
