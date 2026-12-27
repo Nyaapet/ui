@@ -1,8 +1,17 @@
 import { useControlsDisabled } from "./context.js";
+import { ShadcnButton } from "./primitives/shadcn-button.js";
 import type { ComponentPropsWithRef } from "react";
 
 export interface ButtonProps extends ComponentPropsWithRef<"button"> {
-  variant?: "default" | "primary" | "ghost";
+  variant?:
+    | "default"
+    | "primary"
+    | "destructive"
+    | "outline"
+    | "secondary"
+    | "ghost"
+    | "link";
+  size?: "default" | "sm" | "lg" | "icon";
   loading?: boolean;
 }
 export function Button({
@@ -11,18 +20,21 @@ export function Button({
   disabled,
   loading = false,
   className = "",
+  size = "default",
   children,
   ...props
 }: ButtonProps) {
+  const inherited = useControlsDisabled();
   return (
-    <ButtonElement
+    <ShadcnButton
       {...props}
-      className={`ny-button ${className}`}
+      className={className}
       type={type}
-      disabled={disabled}
-      loading={loading}
+      disabled={(disabled ?? inherited) || loading}
+      aria-busy={loading || props["aria-busy"]}
       data-loading={loading || undefined}
-      data-variant={variant}
+      variant={variant}
+      size={size}
     >
       {loading && <span aria-hidden="true" className="ny-spinner" />}
       {loading && children != null ? (
@@ -30,7 +42,7 @@ export function Button({
       ) : (
         children
       )}
-    </ButtonElement>
+    </ShadcnButton>
   );
 }
 
