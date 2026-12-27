@@ -126,3 +126,9 @@ test("Catalog 预览工具继承示例 Theme 作用域", async () => {
   await user.click(screen.getByRole("button", { name: "深色" }));
   expect(theme).toHaveAttribute("data-mode", "dark");
 });
+
+test("FloatingPanel 示例默认展示可见浮窗", async () => {
+  history.replaceState(null, "", "#floatingpanel");
+  render(<App />);
+  expect(await screen.findByRole("dialog", { name: "临时笔记" })).toBeVisible();
+});
