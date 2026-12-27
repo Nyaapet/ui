@@ -40,10 +40,12 @@ test("基础 Button loading 会阻止点击并暴露忙碌状态", async () => {
   expect(onClick).not.toHaveBeenCalled();
   expect(button).toBeDisabled();
   expect(button).toHaveAttribute("aria-busy", "true");
+  expect(button).toHaveAttribute("data-loading", "true");
   expect(button.querySelector(".ny-spinner")).toHaveAttribute(
     "aria-hidden",
     "true",
   );
+  expect(button.querySelector(".ny-button-label")).toHaveTextContent("保存");
 });
 
 test("基础 Button 的三种 variant 保持可区分的状态标记并支持键盘焦点", async () => {

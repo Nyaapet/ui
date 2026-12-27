@@ -52,6 +52,18 @@ test("两套 Button 都有 pressed 状态，增强版各尺寸保持 44px 触控
   );
 });
 
+test("loading Button 的 spinner 不挤压多行文案", () => {
+  expect(baseStyles).toMatch(
+    /\.ny-button\[data-loading\]\s*\{[\s\S]*?position: relative;/,
+  );
+  expect(baseStyles).toMatch(
+    /\.ny-button\[data-loading\] \.ny-spinner\s*\{[\s\S]*?position: absolute;[\s\S]*?inset-inline-start: 14px;[\s\S]*?top: 50%;[\s\S]*?transform: translateY\(-50%\);/,
+  );
+  expect(baseStyles).toMatch(
+    /\.ny-button\[data-loading\] \.ny-button-label\s*\{[\s\S]*?display: block;[\s\S]*?width: 100%;[\s\S]*?text-align: center;/,
+  );
+});
+
 test("docs Button 预览容器允许窄屏收缩，局部按钮覆盖保持 44px", () => {
   expect(docsStyles).toMatch(
     /\.demo\s*\{[\s\S]*?min-width: 0;[\s\S]*?min-height: 240px;/,

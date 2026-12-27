@@ -21,10 +21,15 @@ export function Button({
       type={type}
       disabled={disabled}
       loading={loading}
+      data-loading={loading || undefined}
       data-variant={variant}
     >
       {loading && <span aria-hidden="true" className="ny-spinner" />}
-      {children}
+      {loading && children != null ? (
+        <span className="ny-button-label">{children}</span>
+      ) : (
+        children
+      )}
     </ButtonElement>
   );
 }
