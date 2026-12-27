@@ -100,3 +100,22 @@ it("Tabs 支持方向键切换选中项", async () => {
   await user.keyboard("{ArrowRight}");
   expect(screen.getByRole("tab", { name: /第二项$/ })).toHaveFocus();
 });
+
+it("Tabs 支持 Home 和 End 跳转并跳过禁用项", async () => {
+  const user = userEvent.setup();
+  render(
+    <Tabs
+      items={[
+        { key: "first", label: "第一项" },
+        { key: "middle", label: "禁用项", disabled: true },
+        { key: "last", label: "最后一项" },
+      ]}
+    />,
+  );
+  const first = screen.getByRole("tab", { name: "第一项" });
+  first.focus();
+  await user.keyboard("{End}");
+  expect(screen.getByRole("tab", { name: "最后一项" })).toHaveFocus();
+  await user.keyboard("{Home}");
+  expect(first).toHaveFocus();
+});

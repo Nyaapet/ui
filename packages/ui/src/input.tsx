@@ -1,4 +1,5 @@
 import { useControlsDisabled } from "./context.js";
+import { Primitive } from "@radix-ui/react-primitive";
 import {
   useEffect,
   useImperativeHandle,
@@ -78,7 +79,7 @@ export function Input({
           {leadingIcon}
         </span>
       )}
-      <input
+      <Primitive.input
         {...props}
         disabled={disabled}
         className={`ny-input ${className}`}
@@ -111,7 +112,7 @@ export function Input({
         }}
       />
       {clearable && (
-        <button
+        <Primitive.button
           className="ny-clear"
           type="button"
           aria-label={clearLabel}
@@ -132,7 +133,7 @@ export function Input({
               strokeWidth="1.6"
             />
           </svg>
-        </button>
+        </Primitive.button>
       )}
     </span>
   );

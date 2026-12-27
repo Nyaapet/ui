@@ -120,6 +120,15 @@
     justify-content: center;
     user-select: none;
   }
+  .ny-option,
+  .ny-ui-menu button,
+  .ny-ui-cascader-menu-item {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
   .ny-button {
     font-weight: 500;
     box-shadow: var(--ny-shadow);
@@ -146,10 +155,18 @@
   }
   .ny-button:focus-visible,
   .ny-select:focus-visible,
-  .ny-clear:focus-visible,
-  .ny-input:focus {
+  .ny-clear:focus-visible {
     outline: 2px solid var(--ny-ink);
     outline-offset: 2px;
+  }
+  .ny-input:focus {
+    border-color: var(--ny-ink);
+    outline: none;
+    box-shadow: 0 0 0 1px var(--ny-ink);
+  }
+  .ny-input:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--ny-ink) 26%, transparent);
+    outline-offset: 1px;
   }
   .ny-input[aria-invalid="true"],
   .ny-select[aria-invalid="true"] {

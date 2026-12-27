@@ -1,23 +1,12 @@
-import Trigger, {
-  type ActionType,
-  type AlignType,
-  type TriggerRef,
-  type BuildInPlacements,
-} from "@rc-component/trigger";
 import { useTranslation } from "../locale.js";
-import RcMenu, {
-  type MenuProps as HeadlessMenuProps,
-} from "@rc-component/menu";
-import {
-  placements as menuPlacements,
-  placementsRtl as menuPlacementsRtl,
-} from "@rc-component/menu/lib/placements.js";
+import { createPortal } from "react-dom";
 import {
   cloneElement,
   isValidElement,
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   type ButtonHTMLAttributes,
@@ -30,6 +19,186 @@ import { OverlayLayer } from "./dialog.js";
 import { useControlsDisabled } from "../context.js";
 import { Button } from "../display/index.js";
 import type { ComponentProps } from "react";
+
+type ActionType = "hover" | "focus" | "click";
+type AlignType = Record<string, unknown>;
+type TriggerRef = {
+  nativeElement: HTMLElement | null;
+  popupElement: HTMLElement | null;
+};
+type BuildInPlacements = Record<string, unknown>;
+
+function LocalTrigger({
+  children,
+  popup,
+  popupVisible,
+  onOpenChange,
+  action = "hover",
+  disabled,
+  afterOpenChange,
+  popupClassName,
+  popupStyle,
+  zIndex,
+  prefixCls,
+  placement,
+  getPopupContainer,
+  arrow,
+  triggerRef,
+}: {
+  children: ReactElement<React.HTMLAttributes<HTMLElement>>;
+  popup: ReactNode;
+  popupVisible: boolean;
+  onOpenChange: (open: boolean) => void;
+  action?: ActionType | ActionType[];
+  disabled?: boolean;
+  afterOpenChange?: (open: boolean) => void;
+  popupClassName?: string;
+  popupStyle?: CSSProperties;
+  zIndex?: number;
+  prefixCls?: string;
+  placement?: Side;
+  getPopupContainer?: (trigger: HTMLElement) => HTMLElement;
+  arrow?: boolean;
+  triggerRef: React.MutableRefObject<TriggerRef | null>;
+}) {
+  const nodeRef = useRef<HTMLElement | null>(null);
+  const popupRef = useRef<HTMLDivElement | null>(null);
+  const [position, setPosition] = useState({ top: 0, left: 0 });
+  const [anchorElement, setAnchorElement] = useState<HTMLElement | null>(null);
+  const closeTimer = useRef<number | null>(null);
+  const actions = Array.isArray(action) ? action : [action];
+  const arrowStyle: CSSProperties = placement?.startsWith("bottom")
+    ? { top: -4, left: "50%", marginInlineStart: -4 }
+    : placement?.startsWith("left")
+      ? { right: -4, top: "50%", marginBlockStart: -4 }
+      : placement?.startsWith("right")
+        ? { left: -4, top: "50%", marginBlockStart: -4 }
+        : { bottom: -4, left: "50%", marginInlineStart: -4 };
+  const childProps = children.props;
+  const cancelClose = () => {
+    if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  };
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimer.current = window.setTimeout(() => onOpenChange(false), 120);
+  };
+  const updatePosition = () => {
+    const trigger = nodeRef.current;
+    const popup = popupRef.current;
+    if (!trigger || !popup) return;
+    const rect = trigger.getBoundingClientRect();
+    const popupRect = popup.getBoundingClientRect();
+    const side = placement ?? "top";
+    let top = rect.top - popupRect.height - 8;
+    let left = rect.left + (rect.width - popupRect.width) / 2;
+    if (side.startsWith("bottom")) top = rect.bottom + 8;
+    if (side.startsWith("left")) {
+      top = rect.top + (rect.height - popupRect.height) / 2;
+      left = rect.left - popupRect.width - 8;
+    }
+    if (side.startsWith("right")) {
+      top = rect.top + (rect.height - popupRect.height) / 2;
+      left = rect.right + 8;
+    }
+    if (side.endsWith("Left")) left = rect.left;
+    if (side.endsWith("Right")) left = rect.right - popupRect.width;
+    setPosition({
+      top: Math.max(
+        8,
+        Math.min(top, window.innerHeight - popupRect.height - 8),
+      ),
+      left: Math.max(
+        8,
+        Math.min(left, window.innerWidth - popupRect.width - 8),
+      ),
+    });
+  };
+  useLayoutEffect(() => {
+    if (!popupVisible) return;
+    const frame = requestAnimationFrame(updatePosition);
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [popupVisible, placement]);
+  useEffect(() => {
+    triggerRef.current = {
+      nativeElement: nodeRef.current,
+      popupElement: popupRef.current,
+    };
+    afterOpenChange?.(popupVisible);
+  }, [afterOpenChange, popupVisible, triggerRef]);
+  const setRef = (node: HTMLElement | null) => {
+    nodeRef.current = node;
+    setAnchorElement(node);
+    triggerRef.current = {
+      nativeElement: node,
+      popupElement: popupRef.current,
+    };
+  };
+  const merged = {
+    ref: setRef,
+    onClick: (event: React.MouseEvent<HTMLElement>) => {
+      childProps.onClick?.(event);
+      if (!disabled && actions.includes("click") && !event.defaultPrevented)
+        onOpenChange(!popupVisible);
+    },
+    onMouseEnter: (event: React.MouseEvent<HTMLElement>) => {
+      childProps.onMouseEnter?.(event);
+      if (!disabled && actions.includes("hover")) {
+        cancelClose();
+        onOpenChange(true);
+      }
+    },
+    onMouseLeave: (event: React.MouseEvent<HTMLElement>) => {
+      childProps.onMouseLeave?.(event);
+      if (!disabled && actions.includes("hover")) scheduleClose();
+    },
+    onFocus: (event: React.FocusEvent<HTMLElement>) => {
+      childProps.onFocus?.(event);
+      if (!disabled && actions.includes("focus")) onOpenChange(true);
+    },
+    onBlur: (event: React.FocusEvent<HTMLElement>) => {
+      childProps.onBlur?.(event);
+      if (!disabled && actions.includes("focus")) onOpenChange(false);
+    },
+  };
+  return (
+    <>
+      {cloneElement(children, merged)}
+      {popupVisible &&
+        createPortal(
+          <div
+            ref={popupRef}
+            className={[prefixCls, popupClassName].filter(Boolean).join(" ")}
+            style={{
+              position: "fixed",
+              top: position.top,
+              left: position.left,
+              zIndex,
+              ...popupStyle,
+            }}
+            onMouseEnter={actions.includes("hover") ? cancelClose : undefined}
+            onMouseLeave={actions.includes("hover") ? scheduleClose : undefined}
+          >
+            {arrow && (
+              <span
+                className={`${prefixCls}-arrow`}
+                style={arrowStyle}
+                aria-hidden="true"
+              />
+            )}
+            {popup}
+          </div>,
+          getPopupContainer?.(anchorElement ?? document.body) ?? document.body,
+        )}
+    </>
+  );
+}
 
 type Side =
   | "top"
@@ -95,6 +264,7 @@ function Surface({
   trigger = "hover",
   placement = "top",
   align,
+  arrow = false,
   disabled,
   fresh,
   destroyOnHidden,
@@ -192,26 +362,21 @@ function Surface({
         },
   );
   return (
-    <Trigger
-      ref={triggerRef}
+    <LocalTrigger
+      triggerRef={triggerRef}
       afterOpenChange={(visible) => {
         if (visible && keyboardMenu.current) focusMenu();
         keyboardMenu.current = false;
       }}
-      prefixCls={prefix}
       action={disabled ? [] : trigger}
       disabled={disabled}
       popupVisible={active}
       onOpenChange={setOpen}
-      popupPlacement={placement}
-      builtinPlacements={placements}
-      popupAlign={align}
-      autoDestroy={destroyOnHidden ?? kind !== "popover"}
-      fresh={fresh ?? kind !== "popover"}
+      prefixCls={prefix}
+      placement={placement}
       getPopupContainer={getPopupContainer ?? nearestDialog}
+      arrow={arrow}
       zIndex={zIndex ?? parent + 65}
-      mouseEnterDelay={0.1}
-      mouseLeaveDelay={0.1}
       popupStyle={{ ...overlayStyle, ...styles?.root }}
       popupClassName={[
         classNames?.root,
@@ -244,7 +409,7 @@ function Surface({
       }
     >
       {anchor}
-    </Trigger>
+    </LocalTrigger>
   );
 }
 
@@ -406,9 +571,12 @@ export function Popconfirm({
   );
 }
 
-type MenuClick = NonNullable<HeadlessMenuProps["onClick"]>;
+type MenuClick = (event: {
+  key: string;
+  domEvent: React.MouseEvent<HTMLButtonElement>;
+}) => void;
 interface MenuEntry {
-  key: Key;
+  key: string;
   label?: ReactNode;
   icon?: ReactNode;
   disabled?: boolean;
@@ -417,66 +585,219 @@ interface MenuEntry {
   type?: "group" | "item" | "submenu" | "divider";
   onClick?: MenuClick;
 }
-export interface MenuProps extends Omit<HeadlessMenuProps, "items"> {
+export interface MenuProps {
   items?: (MenuEntry | { type: "divider"; key?: Key } | null)[];
+  prefixCls?: string;
+  className?: string;
+  direction?: "ltr" | "rtl";
+  selectable?: boolean;
+  mode?: "vertical" | "horizontal";
+  selectedKeys?: string[];
+  onClick?: MenuClick;
 }
-function menuItems(items: MenuProps["items"]): HeadlessMenuProps["items"] {
-  return items?.map((item) => {
+function renderMenuItems(
+  items: MenuProps["items"],
+  onClick?: MenuClick,
+  selectedKeys: readonly string[] = [],
+): ReactNode {
+  return items?.map((item, index) => {
     if (!item) return null;
-    if (item.type === "divider") return { type: "divider", key: item.key };
-    const label = (
-      <>
+    if (item.type === "divider")
+      return (
+        <li
+          key={String(item.key ?? `divider-${index}`)}
+          role="separator"
+          className="ny-ui-menu-item-divider"
+        />
+      );
+    const children = item.children;
+    if (item.type === "group")
+      return (
+        <li
+          key={String(item.key)}
+          role="group"
+          className="ny-ui-menu-item-group"
+        >
+          <div className="ny-ui-menu-item-group-title">{item.label}</div>
+          <ul>{renderMenuItems(children, onClick, selectedKeys)}</ul>
+        </li>
+      );
+    if (children?.length)
+      return (
+        <MenuSubmenu
+          key={String(item.key)}
+          item={item}
+          selectedKeys={selectedKeys}
+          onClick={onClick}
+        />
+      );
+    const selected = selectedKeys.includes(String(item.key));
+    const firstEnabledIndex = items?.findIndex(
+      (candidate) =>
+        candidate &&
+        candidate.type !== "divider" &&
+        candidate.type !== "group" &&
+        !candidate.disabled,
+    );
+    return (
+      <li
+        key={String(item.key)}
+        className={item.danger ? "ny-ui-menu-danger" : undefined}
+      >
+        <button
+          type="button"
+          role="menuitem"
+          tabIndex={
+            selected || (!selectedKeys.length && index === firstEnabledIndex)
+              ? 0
+              : -1
+          }
+          disabled={item.disabled}
+          aria-disabled={item.disabled || undefined}
+          aria-current={selected ? "page" : undefined}
+          className={selected ? "ny-ui-menu-item-selected" : undefined}
+          onClick={(event) => {
+            if (item.disabled) return;
+            const payload = { key: String(item.key), domEvent: event };
+            item.onClick?.(payload);
+            onClick?.(payload);
+          }}
+        >
+          {item.icon && (
+            <span aria-hidden="true" className="ny-ui-menu-icon">
+              {item.icon}
+            </span>
+          )}
+          <span className="ny-ui-menu-title-content">{item.label}</span>
+        </button>
+        {children && (
+          <ul>{renderMenuItems(children, onClick, selectedKeys)}</ul>
+        )}
+      </li>
+    );
+  });
+}
+function MenuSubmenu({
+  item,
+  selectedKeys,
+  onClick,
+}: {
+  item: MenuEntry;
+  selectedKeys: readonly string[];
+  onClick?: MenuClick;
+}) {
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const submenuRef = useRef<HTMLUListElement>(null);
+  const selected = selectedKeys.includes(String(item.key));
+  useEffect(() => {
+    if (!open) return;
+    window.setTimeout(() =>
+      submenuRef.current
+        ?.querySelector<HTMLButtonElement>(
+          'button[role="menuitem"]:not(:disabled)',
+        )
+        ?.focus(),
+    );
+  }, [open]);
+  return (
+    <li
+      className={`ny-ui-menu-submenu ${item.danger ? "ny-ui-menu-danger" : ""}`}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        role="menuitem"
+        tabIndex={-1}
+        disabled={item.disabled}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-current={selected ? "page" : undefined}
+        className={selected ? "ny-ui-menu-item-selected" : undefined}
+        onKeyDown={(event) => {
+          if (
+            event.key === "ArrowRight" ||
+            event.key === "Enter" ||
+            event.key === " "
+          ) {
+            event.preventDefault();
+            setOpen(true);
+            window.setTimeout(() =>
+              submenuRef.current
+                ?.querySelector<HTMLButtonElement>(
+                  'button[role="menuitem"]:not(:disabled)',
+                )
+                ?.focus(),
+            );
+          } else if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            setOpen(false);
+            buttonRef.current?.focus();
+          }
+        }}
+      >
         {item.icon && (
           <span aria-hidden="true" className="ny-ui-menu-icon">
             {item.icon}
           </span>
         )}
         <span className="ny-ui-menu-title-content">{item.label}</span>
-      </>
-    );
-    const common = {
-      key: item.key,
-      label,
-      disabled: item.disabled,
-      onClick: item.onClick,
-      className: item.danger ? "ny-ui-menu-danger" : undefined,
-    };
-    if (item.type === "group")
-      return { ...common, type: "group", children: menuItems(item.children) };
-    if (item.children)
-      return {
-        ...common,
-        key: String(item.key),
-        children: menuItems(item.children) ?? [],
-      };
-    return common;
-  });
+        <span aria-hidden="true">›</span>
+      </button>
+      <ul
+        ref={submenuRef}
+        role="menu"
+        hidden={!open}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft" || event.key === "Escape") {
+            event.preventDefault();
+            event.stopPropagation();
+            setOpen(false);
+            buttonRef.current?.focus();
+          }
+        }}
+      >
+        {renderMenuItems(item.children, onClick, selectedKeys)}
+      </ul>
+    </li>
+  );
 }
 export function Menu({
   items,
   prefixCls = "ny-ui-menu",
-  direction,
-  builtinPlacements,
-  ...props
+  className,
+  selectedKeys = [],
+  onClick,
 }: MenuProps) {
-  const defaults = direction === "rtl" ? menuPlacementsRtl : menuPlacements;
-  const boundedPlacements = Object.fromEntries(
-    Object.entries(defaults).map(([name, placement]) => [
-      name,
-      {
-        ...placement,
-        overflow: { ...placement.overflow, shiftX: true, shiftY: true },
-      },
-    ]),
-  );
+  const onKeyDown = (event: React.KeyboardEvent<HTMLUListElement>) => {
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+    const items = Array.from(
+      event.currentTarget.querySelectorAll<HTMLButtonElement>(
+        'button[role="menuitem"]:not(:disabled)',
+      ),
+    ).filter((item) => item.closest("ul") === event.currentTarget);
+    if (!items.length) return;
+    event.preventDefault();
+    const current = items.indexOf(document.activeElement as HTMLButtonElement);
+    const next =
+      event.key === "Home"
+        ? 0
+        : event.key === "End"
+          ? items.length - 1
+          : (current + (event.key === "ArrowDown" ? 1 : -1) + items.length) %
+            items.length;
+    items[next]?.focus();
+  };
   return (
-    <RcMenu
-      {...props}
-      direction={direction}
-      builtinPlacements={{ ...boundedPlacements, ...builtinPlacements }}
-      prefixCls={prefixCls}
-      items={menuItems(items)}
-    />
+    <ul
+      role="menu"
+      className={[prefixCls, className].filter(Boolean).join(" ")}
+      onKeyDown={onKeyDown}
+    >
+      {renderMenuItems(items, onClick, selectedKeys)}
+    </ul>
   );
 }
 export function Dropdown({

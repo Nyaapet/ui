@@ -37,6 +37,39 @@ it("Modal 默认居中，Drawer 默认使用全高侧栏布局", () => {
   expect(document.querySelector(".ny-ui-drawer-fill")).not.toBeNull();
 });
 
+it("弹层尺寸应用于面板，定位容器保持全屏", () => {
+  const view = render(
+    <Modal open title="尺寸测试" width={420} height={320}>
+      内容
+    </Modal>,
+  );
+  const wrapper = document.querySelector<HTMLElement>(".ny-ui-modal-wrap");
+  const panel = document.querySelector<HTMLElement>(".ny-ui-modal-container");
+  expect(wrapper?.style.width).toBe("");
+  expect(wrapper?.style.height).toBe("");
+  expect(panel?.style.width).toBe("420px");
+  expect(panel?.style.height).toBe("320px");
+  view.unmount();
+});
+
+it("Modal Tab 焦点在内容范围内循环", async () => {
+  render(
+    <Modal open title="焦点测试" footer={null}>
+      <button>第一个</button>
+      <button>最后一个</button>
+    </Modal>,
+  );
+  const dialog = screen.getByRole("dialog", { name: "焦点测试" });
+  const close = screen.getByRole("button", { name: "关闭" });
+  const last = screen.getByRole("button", { name: "最后一个" });
+  await waitFor(() => expect(close).toHaveFocus());
+  last.focus();
+  fireEvent.keyDown(dialog, { key: "Tab" });
+  expect(close).toHaveFocus();
+  fireEvent.keyDown(dialog, { key: "Tab", shiftKey: true });
+  expect(last).toHaveFocus();
+});
+
 it("没有 Theme 宿主时也锁定并恢复页面滚动", async () => {
   const view = render(
     <Modal open title="页面锁定">

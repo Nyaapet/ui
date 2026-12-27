@@ -105,6 +105,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}
           href={off ? undefined : href}
           aria-disabled={off || undefined}
+          tabIndex={off ? -1 : props.tabIndex}
           className={cls}
           onClick={
             off
@@ -225,6 +226,7 @@ export function Avatar({
   src,
   children,
   size = "middle",
+  className = "",
   style,
   ...props
 }: AvatarProps) {
@@ -235,7 +237,7 @@ export function Avatar({
   return (
     <span
       {...props}
-      className="ny-ui-avatar"
+      className={`ny-ui-avatar ${className}`}
       style={{ width, height: width, ...style }}
     >
       {src ? <img src={src} alt="" /> : (icon ?? children)}
@@ -267,6 +269,7 @@ export function Badge({
   children,
   title,
   size,
+  className = "",
   ...props
 }: Omit<ComponentPropsWithRef<"span">, "title"> & {
   count?: ReactNode;
@@ -277,7 +280,12 @@ export function Badge({
 }) {
   if (!children && !text && !status && !count) return null;
   return (
-    <span {...props} className="ny-ui-badge" data-size={size} title={title}>
+    <span
+      {...props}
+      className={`ny-ui-badge ${className}`}
+      data-size={size}
+      title={title}
+    >
       {children}
       {status && <i data-status={status} />} {text}
       {count !== undefined && count !== 0 && (
