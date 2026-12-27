@@ -145,3 +145,12 @@ test("FilePicker 示例展示带图标的文件操作按钮", async () => {
   const button = await screen.findByRole("button", { name: "选择文件" });
   expect(button.querySelector("svg")).not.toBeNull();
 });
+
+test("Button 页面展示超长文案样例", async () => {
+  history.replaceState(null, "", "#button");
+  render(<App />);
+
+  expect(await screen.findByTestId("button-long-label")).toHaveTextContent(
+    "这是一个用于验证窄屏换行和触控区域的超长按钮文案示例",
+  );
+});

@@ -106,7 +106,8 @@
     transition:
       background-color 0.14s,
       box-shadow 0.14s,
-      border-color 0.14s;
+      border-color 0.14s,
+      transform 0.14s;
     margin: 0;
   }
   .ny-button,
@@ -130,10 +131,16 @@
     font: inherit;
   }
   .ny-button {
+    min-height: max(var(--ny-height), 44px);
+    min-width: min(44px, 100%);
+    max-width: 100%;
+    touch-action: manipulation;
     font-weight: 500;
     box-shadow: var(--ny-shadow);
     padding-inline: 14px;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
   }
   .ny-button[data-variant="primary"] {
     background: var(--ny-fill);
@@ -152,6 +159,7 @@
   }
   .ny-button:enabled:active {
     filter: brightness(0.9);
+    transform: translateY(1px);
   }
   .ny-button:focus-visible,
   .ny-select:focus-visible,
