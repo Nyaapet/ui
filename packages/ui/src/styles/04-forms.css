@@ -134,6 +134,10 @@ textarea.ny-ui-input {
   position: relative;
 }
 .ny-ui-input-affix-wrapper > .ny-ui-input {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
   padding-inline: 0;
   min-height: calc(var(--ny-ui-control-height) - 2px);
   border: none;
@@ -544,8 +548,17 @@ textarea.ny-ui-input {
 }
 .ny-ui-select-dropdown,
 .ny-ui-picker-dropdown {
-  position: absolute;
   z-index: 1200;
+  box-sizing: border-box;
+  max-width: calc(100vw - 12px);
+  border: 1px solid var(--ny-ui-color-border-secondary);
+  border-radius: var(--ny-ui-border-radius-group);
+  background: var(--ny-ui-color-bg-raised);
+  color: var(--ny-ui-color-text);
+  box-shadow: var(--ny-ui-shadow-overlay);
+  font-family: var(--ny-ui-font-family);
+  font-size: var(--ny-ui-font-size);
+  line-height: 1.45;
 }
 .ny-ui-select-dropdown,
 .ny-ui-picker-panel-container {
@@ -885,11 +898,17 @@ textarea.ny-ui-input {
   display: flex;
 }
 .ny-ui-picker-panel {
+  width: min(280px, calc(100vw - 32px));
   padding: 5px;
 }
 .ny-ui-picker-panel table {
+  width: 100%;
   border-collapse: collapse;
   text-align: center;
+}
+.ny-ui-picker-panel th,
+.ny-ui-picker-panel td {
+  padding: 0;
 }
 .ny-ui-picker-panel th {
   font-size: var(--ny-ui-font-size-sm);
@@ -915,9 +934,16 @@ textarea.ny-ui-input {
   cursor: pointer;
 }
 .ny-ui-picker-cell {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
   padding: 2px;
   color: var(--ny-ui-color-picker-outside);
   cursor: pointer;
+  display: block;
+  width: 100%;
 }
 .ny-ui-picker-cell-inner {
   min-width: 26px;

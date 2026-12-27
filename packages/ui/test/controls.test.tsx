@@ -2,7 +2,7 @@ import { useState } from "react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { test, expect, vi } from "vitest";
-import { Button, Input, Select, Theme } from "../src/index.js";
+import { Button, Input, MultiSelect, Select, Theme } from "../src/index.js";
 import { Input as FormInput } from "../src/forms/Input.js";
 
 test("默认按钮不提交，显式提交只在可操作时生效", async () => {
@@ -57,6 +57,27 @@ test("输入法组词期间不清空，Escape 和清空按钮更新受控值并�
 test("搜索按钮使用可访问名称，即使调用方提供自定义图标", () => {
   render(<FormInput.Search enterButton={<span aria-hidden="true">⌕</span>} />);
   expect(screen.getByRole("button", { name: "搜索" })).toBeInTheDocument();
+});
+
+test("多选下拉点击外部关闭并保留已选值", async () => {
+  const user = userEvent.setup();
+  render(
+    <>
+      <Input />
+      <MultiSelect
+        aria-label="标签"
+        options={[{ value: "one", label: "一" }]}
+      />
+      <button type="button">外部</button>
+    </>,
+  );
+  const trigger = screen.getByRole("combobox", { name: "标签" });
+  await user.click(trigger);
+  expect(trigger).toHaveAttribute("aria-expanded", "true");
+  await user.click(screen.getByRole("option", { name: "一" }));
+  expect(trigger).toHaveTextContent("一");
+  await user.click(screen.getByRole("button", { name: "外部" }));
+  expect(trigger).toHaveAttribute("aria-expanded", "false");
 });
 
 test("非受控输入清空后可重置，禁用和只读不允许清空", async () => {

@@ -1,11 +1,13 @@
 import { ThemeHost } from "../theme.js";
-import RcDialog, { type DialogProps } from "@rc-component/dialog";
 import { useTranslation } from "../locale.js";
 import { X } from "lucide-react";
 import {
   createContext,
   useContext,
+  useEffect,
+  useId,
   useLayoutEffect,
+  useRef,
   type ComponentProps,
   type ComponentType,
   type CSSProperties,
@@ -14,6 +16,206 @@ import {
 import { Button } from "../display/index.js";
 
 export const OverlayLayer = createContext(990);
+type LocalDialogProps = {
+  visible?: boolean;
+  onClose?: (event?: React.SyntheticEvent) => void;
+  afterOpenChange?: (open: boolean) => void;
+  prefixCls?: string;
+  mask?: boolean;
+  maskClosable?: boolean;
+  closable?: boolean | { "aria-label"?: string; closeIcon?: ReactNode };
+  closeIcon?: ReactNode;
+  focusTrap?: boolean;
+  "aria-label"?: string;
+  rootClassName?: string;
+  className?: string;
+  classNames?: Record<string, string | undefined>;
+  styles?: Record<string, CSSProperties | undefined>;
+  style?: CSSProperties;
+  rootStyle?: CSSProperties;
+  width?: number | string;
+  height?: number | string;
+  zIndex?: number;
+  scrollLock?: boolean;
+  getContainer?: boolean | HTMLElement | (() => HTMLElement);
+  wrapClassName?: string;
+  focusTriggerAfterClose?: boolean;
+  panelRef?: React.Ref<HTMLDivElement>;
+  destroyOnHidden?: boolean;
+  title?: ReactNode;
+  footer?: ReactNode;
+  keyboard?: boolean;
+  children?: ReactNode;
+};
+function LocalDialog({
+  visible,
+  onClose,
+  afterOpenChange,
+  prefixCls = "ny-ui-modal",
+  mask = true,
+  maskClosable = true,
+  closable = true,
+  closeIcon,
+  focusTrap = !!mask,
+  rootClassName,
+  className,
+  classNames,
+  styles,
+  style,
+  rootStyle,
+  width,
+  height,
+  zIndex,
+  title,
+  footer,
+  keyboard = true,
+  children,
+  "aria-label": ariaLabel,
+}: LocalDialogProps) {
+  const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const mounted = useRef(!!visible);
+  if (visible) mounted.current = true;
+  useEffect(() => {
+    afterOpenChange?.(!!visible);
+  }, [afterOpenChange, visible]);
+  useLayoutEffect(() => {
+    if (!visible || !focusTrap) return;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const focusables = () =>
+      Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])',
+        ),
+      );
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Tab") return;
+      const items = focusables();
+      if (!items.length) return;
+      const first = items[0]!;
+      const last = items[items.length - 1]!;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    dialog.addEventListener("keydown", onKeyDown);
+    requestAnimationFrame(() => {
+      if (!dialog.contains(document.activeElement)) focusables()[0]?.focus();
+    });
+    return () => dialog.removeEventListener("keydown", onKeyDown);
+  }, [focusTrap, visible]);
+  if (!visible && !mounted.current) return null;
+  const close = typeof closable === "object" ? closable : {};
+  const mergedWrapperStyle = { ...styles?.wrapper, ...style };
+  const {
+    width: wrapperWidth,
+    height: wrapperHeight,
+    ...wrapperLayoutStyle
+  } = mergedWrapperStyle;
+  const panelStyle = {
+    width: width ?? wrapperWidth,
+    height: height ?? wrapperHeight,
+    ...styles?.container,
+  };
+  return (
+    <div
+      hidden={!visible}
+      className={[prefixCls, rootClassName, classNames?.root]
+        .filter(Boolean)
+        .join(" ")}
+      style={{ zIndex, ...rootStyle }}
+    >
+      {mask && (
+        <div
+          className={`${prefixCls}-mask ${classNames?.mask ?? ""}`}
+          style={styles?.mask}
+          onClick={(event) => {
+            if (maskClosable && event.target === event.currentTarget)
+              onClose?.(event);
+          }}
+        />
+      )}
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-label={
+          ariaLabel ?? (typeof title === "string" ? title : undefined)
+        }
+        aria-labelledby={
+          title != null && typeof title !== "string" ? titleId : undefined
+        }
+        aria-modal={mask || undefined}
+        tabIndex={-1}
+        className={[`${prefixCls}-wrap`, className, classNames?.wrapper]
+          .filter(Boolean)
+          .join(" ")}
+        style={wrapperLayoutStyle}
+        onKeyDown={(event) => {
+          if (keyboard && event.key === "Escape") {
+            event.preventDefault();
+            onClose?.(event);
+          }
+        }}
+      >
+        <section
+          className={[`${prefixCls}-container`, classNames?.container]
+            .filter(Boolean)
+            .join(" ")}
+          style={panelStyle}
+        >
+          {(title != null || closable !== false) && (
+            <header
+              className={[`${prefixCls}-header`, classNames?.header]
+                .filter(Boolean)
+                .join(" ")}
+              style={styles?.header}
+            >
+              <div
+                id={titleId}
+                className={`${prefixCls}-title ${classNames?.title ?? ""}`}
+                style={styles?.title}
+              >
+                {title}
+              </div>
+              {closable !== false && (
+                <button
+                  type="button"
+                  className={`${prefixCls}-close ${classNames?.close ?? ""}`}
+                  aria-label={close["aria-label"] ?? "关闭"}
+                  onClick={(event) => onClose?.(event)}
+                >
+                  {close.closeIcon ?? closeIcon}
+                </button>
+              )}
+            </header>
+          )}
+          <div
+            className={`${prefixCls}-body ${classNames?.body ?? ""}`}
+            style={styles?.body}
+          >
+            {children}
+          </div>
+          {footer != null && (
+            <footer
+              className={`${prefixCls}-footer ${classNames?.footer ?? ""}`}
+              style={styles?.footer}
+            >
+              {footer}
+            </footer>
+          )}
+        </section>
+      </div>
+    </div>
+  );
+}
+type DialogProps = LocalDialogProps & {
+  afterClose?: () => void;
+};
 type ActionButtonProps = ComponentProps<typeof Button>;
 type ModalFooter =
   | ReactNode
@@ -178,7 +380,7 @@ export function Modal({
         : footer;
   return (
     <OverlayLayer.Provider value={layer}>
-      <RcDialog
+      <LocalDialog
         getContainer={host ?? undefined}
         {...props}
         scrollLock={!!mask && props.scrollLock !== false}
@@ -221,7 +423,7 @@ export function Modal({
         }
       >
         {children}
-      </RcDialog>
+      </LocalDialog>
     </OverlayLayer.Provider>
   );
 }
@@ -327,12 +529,19 @@ export function Drawer({
   return (
     <DrawerContent.Provider value={{ heading: header, body: children, footer }}>
       <OverlayLayer.Provider value={layer}>
-        <RcDialog
+        <LocalDialog
           getContainer={host ?? undefined}
           visible={open}
           onClose={onClose}
           afterOpenChange={afterOpenChange}
           prefixCls="ny-ui-drawer"
+          aria-label={
+            typeof heading === "string"
+              ? [heading, typeof titleNote === "string" ? titleNote : ""]
+                  .filter(Boolean)
+                  .join(" ")
+              : label
+          }
           zIndex={layer}
           mask={!!mask}
           maskClosable={
@@ -383,7 +592,7 @@ export function Drawer({
           footer={footer == null ? null : <DrawerSlotContent slot="footer" />}
         >
           <DrawerSlotContent slot="body" />
-        </RcDialog>
+        </LocalDialog>
       </OverlayLayer.Provider>
     </DrawerContent.Provider>
   );

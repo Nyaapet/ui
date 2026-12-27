@@ -2,7 +2,12 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, expect, it, vi } from "vitest";
 import { Modal } from "../../src/overlays/dialog.js";
-import { Dropdown, Popover, Tooltip } from "../../src/overlays/floating.js";
+import {
+  Dropdown,
+  Menu,
+  Popover,
+  Tooltip,
+} from "../../src/overlays/floating.js";
 import { Typography } from "../../src/display/typography.js";
 
 afterEach(() => {
@@ -105,4 +110,43 @@ it("三种浮层都使用库样式命名空间并挂在局部主题内", async (
     expect(container).not.toBeNull();
     expect(host.contains(container)).toBe(true);
   }
+});
+
+it("Menu submenu 支持进入、返回和跳过禁用项", async () => {
+  render(
+    <Menu
+      items={[
+        {
+          key: "more",
+          label: "更多",
+          children: [
+            { key: "disabled", label: "禁用", disabled: true },
+            { key: "child", label: "子项" },
+          ],
+        },
+      ]}
+    />,
+  );
+  const parent = screen.getByRole("menuitem", { name: "更多" });
+  parent.focus();
+  fireEvent.keyDown(parent, { key: "ArrowRight" });
+  const child = await screen.findByRole("menuitem", { name: "子项" });
+  await waitFor(() => expect(child).toHaveFocus());
+  fireEvent.keyDown(child, { key: "ArrowLeft" });
+  await waitFor(() => expect(parent).toHaveFocus());
+});
+
+it("hover 浮层从触发器移入内容后保持打开", async () => {
+  render(
+    <Tooltip title="提示内容">
+      <button>触发提示</button>
+    </Tooltip>,
+  );
+  const trigger = screen.getByRole("button", { name: "触发提示" });
+  fireEvent.mouseEnter(trigger);
+  const content = await screen.findByRole("tooltip");
+  fireEvent.mouseLeave(trigger);
+  fireEvent.mouseEnter(content);
+  await new Promise((resolve) => setTimeout(resolve, 180));
+  expect(content).toBeVisible();
 });

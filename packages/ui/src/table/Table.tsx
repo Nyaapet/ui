@@ -1,15 +1,13 @@
-import RcTable, {
-  type ColumnType as RcColumnType,
-  type Reference,
-  type TableProps as RcTableProps,
-} from "@rc-component/table";
 import { useTranslation } from "../locale.js";
 import {
-  useSyncExternalStore,
+  Fragment,
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
   type ComponentProps,
+  type ComponentPropsWithoutRef,
+  type CSSProperties,
   type Key,
   type ReactNode,
   type Ref,
@@ -19,13 +17,27 @@ import { EmptyState } from "../primitives/empty-state.js";
 import { Pagination, type PaginationProps } from "./Pagination.js";
 
 type Breakpoint = "xs" | "sm" | "md" | "lg" | "xl" | "xxl";
-
-interface Column<T> extends RcColumnType<T> {
+type CellProps = {
+  className?: string;
+  style?: CSSProperties;
+  [key: string]: unknown;
+};
+export interface TableColumn<T> {
+  key?: Key;
+  title?: ReactNode;
+  dataIndex?: keyof T | string | readonly (string | number)[];
+  width?: number | string;
+  align?: "left" | "center" | "right";
+  fixed?: boolean | "left" | "right" | "start" | "end";
+  className?: string;
   responsive?: Breakpoint[];
   sorter?: (left: T, right: T) => number;
+  render?: (value: unknown, record: T, index: number) => ReactNode;
+  onHeaderCell?: (column: TableColumn<T>) => CellProps;
+  onCell?: (record: T, index: number) => CellProps;
 }
-export type TableColumnsType<T> = Column<T>[];
-export type TableRef = Reference;
+export type TableColumnsType<T> = TableColumn<T>[];
+export type TableRef = HTMLTableElement;
 
 interface RowSelection<T> {
   selectedRowKeys?: Key[];
@@ -35,22 +47,43 @@ interface RowSelection<T> {
   getTitleCheckboxProps?: () => ComponentProps<typeof Checkbox>;
   onChange?: (keys: Key[], rows: T[], info: { type: "all" | "single" }) => void;
 }
-
+interface Expandable<T> {
+  expandedRowKeys?: Key[];
+  defaultExpandedRowKeys?: Key[];
+  defaultExpandAllRows?: boolean;
+  expandedRowRender?: (record: T, index: number) => ReactNode;
+  rowExpandable?: (record: T) => boolean;
+  onExpand?: (expanded: boolean, record: T) => void;
+  onExpandedRowsChange?: (keys: Key[]) => void;
+  expandRowByClick?: boolean;
+  expandIcon?: (props: {
+    expanded: boolean;
+    expandable: boolean;
+    onExpand: (record: T, event: React.MouseEvent<HTMLElement>) => void;
+    record: T;
+  }) => ReactNode;
+}
 export interface TableProps<T extends object> extends Omit<
-  RcTableProps<T>,
-  "columns" | "data"
+  ComponentPropsWithoutRef<"div">,
+  "title"
 > {
   ref?: Ref<TableRef>;
   columns?: TableColumnsType<T>;
   dataSource?: readonly T[];
+  rowKey?: string | ((record: T) => Key);
   pagination?: false | PaginationProps;
   rowSelection?: RowSelection<T>;
   loading?: boolean;
-  /** 已有结果重新读取时保留空态及其可聚焦操作。 */
   refreshing?: boolean;
   locale?: { emptyText?: ReactNode };
   size?: "small" | "middle" | "large";
   bordered?: boolean;
+  expandable?: Expandable<T>;
+  onRow?: (record: T, index: number) => ComponentPropsWithoutRef<"tr">;
+  title?: () => ReactNode;
+  footer?: () => ReactNode;
+  showHeader?: boolean;
+  caption?: ReactNode;
 }
 
 const breakpoints: Record<Breakpoint, string> = {
@@ -62,6 +95,26 @@ const breakpoints: Record<Breakpoint, string> = {
   xxl: "(min-width: 1600px)",
 };
 const noRows: never[] = [];
+
+function valueAt<T>(record: T, dataIndex: TableColumn<T>["dataIndex"]) {
+  if (dataIndex == null) return undefined;
+  const path = Array.isArray(dataIndex) ? dataIndex : [dataIndex];
+  return path.reduce<unknown>((value, part) => {
+    if (value == null) return undefined;
+    return (value as Record<string | number, unknown>)[part];
+  }, record);
+}
+function keyFor<T>(
+  record: T,
+  rowKey: string | ((record: T) => Key),
+  index: number,
+): Key {
+  const value =
+    typeof rowKey === "function"
+      ? rowKey(record)
+      : (record as Record<string, unknown>)[rowKey];
+  return (value as Key | undefined) ?? index;
+}
 
 export function Table<T extends object>({
   ref,
@@ -77,27 +130,34 @@ export function Table<T extends object>({
   bordered,
   expandable,
   className,
+  title,
+  footer,
+  caption,
+  showHeader = true,
+  onRow,
   ...props
 }: TableProps<T>) {
   const { t } = useTranslation();
+  const tableRef = useRef<HTMLTableElement>(null);
+  if (typeof ref === "function") ref(tableRef.current);
+  else if (ref) ref.current = tableRef.current;
   const [pageState, setPage] = useState(1);
   const [sizeState, setPageSize] = useState(10);
   const [sort, setSort] = useState<{ key: Key; descending: boolean }>();
   const [selectionState, setSelection] = useState<Key[]>([]);
-  const selectedKeys = rowSelection?.selectedRowKeys ?? selectionState;
+  const [expandedState, setExpanded] = useState<Key[]>(() =>
+    expandable?.defaultExpandAllRows
+      ? dataSource.map((record, index) => keyFor(record, rowKey, index))
+      : (expandable?.defaultExpandedRowKeys ?? []),
+  );
   const records = useRef(new Map<Key, T>());
+  const selectedKeys = rowSelection?.selectedRowKeys ?? selectionState;
+  const expandedKeys = expandable?.expandedRowKeys ?? expandedState;
   const config = pagination || {};
   const total = config.total ?? dataSource.length;
-  const pageSize = config.pageSize ?? sizeState;
-  const current = Math.min(
-    config.current ?? pageState,
-    Math.max(1, Math.ceil(total / pageSize)),
-  );
-  const keyOf = (row: T): Key =>
-    typeof rowKey === "function"
-      ? rowKey(row)
-      : (row[rowKey as keyof T] as Key);
-
+  const pageSize = Math.max(1, config.pageSize ?? sizeState);
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  const current = Math.min(config.current ?? pageState, pageCount);
   const observed = columns
     .flatMap((column) => column.responsive ?? [])
     .sort()
@@ -113,12 +173,13 @@ export function Table<T extends object>({
           }));
     return {
       subscribe(notify: () => void) {
-        for (const { query } of queries)
-          query.addEventListener("change", notify);
-        return () => {
-          for (const { query } of queries)
-            query.removeEventListener("change", notify);
-        };
+        queries.forEach(({ query }) =>
+          query.addEventListener("change", notify),
+        );
+        return () =>
+          queries.forEach(({ query }) =>
+            query.removeEventListener("change", notify),
+          );
       },
       snapshot: () =>
         queries
@@ -132,110 +193,75 @@ export function Table<T extends object>({
     media.snapshot,
     () => "",
   ).split(",");
-
-  const activeSort = columns.find(
+  const visibleColumns = columns.filter(
+    (column) =>
+      !column.responsive ||
+      column.responsive.some((name) => activeBreakpoints.includes(name)),
+  );
+  const activeSort = visibleColumns.find(
     (column, index) =>
       (column.key ?? String(column.dataIndex ?? index)) === sort?.key,
   )?.sorter;
   const sorted =
     activeSort && sort
       ? [...dataSource].sort(
-          (a, b) => (sort.descending ? -1 : 1) * activeSort(a, b),
+          (left, right) => (sort.descending ? -1 : 1) * activeSort(left, right),
         )
       : dataSource;
-  // A server-paginated response already contains just the requested page.
   const pageRows =
     pagination !== false && total <= sorted.length
       ? sorted.slice((current - 1) * pageSize, current * pageSize)
       : sorted;
-  const viewColumns = columns.flatMap((column, index): RcColumnType<T>[] => {
-    if (
-      column.responsive &&
-      !column.responsive.some((name) => activeBreakpoints.includes(name))
-    )
-      return [];
-    if (!column.sorter) return [column];
-    const key = column.key ?? String(column.dataIndex ?? index);
-    return [
-      {
-        ...column,
-        title: (
-          <button
-            className="ny-ui-table-sort"
-            type="button"
-            aria-pressed={sort?.key === key}
-            onClick={() => {
-              setSort((previous) =>
-                previous?.key !== key
-                  ? { key, descending: false }
-                  : previous.descending
-                    ? undefined
-                    : { key, descending: true },
-              );
-            }}
-          >
-            {column.title}
-            <span aria-hidden="true" className="ny-ui-table-sort-mark" />
-          </button>
-        ),
-        onHeaderCell: (c) => ({
-          ...column.onHeaderCell?.(c),
-          "aria-sort":
-            sort?.key !== key
-              ? "none"
-              : sort.descending
-                ? "descending"
-                : "ascending",
-        }),
-      },
-    ];
-  });
+  const keyOf = (record: T, index: number) => keyFor(record, rowKey, index);
+  const rowColumns = visibleColumns.map((column, index) => ({
+    ...column,
+    key: column.key ?? String(column.dataIndex ?? index),
+  }));
 
+  const toggleSelection = (
+    rows: readonly T[],
+    checked: boolean,
+    type: "all" | "single",
+  ) => {
+    if (!rowSelection) return;
+    const nextKeys = new Set(selectedKeys);
+    rows.forEach((row, index) => {
+      const key = keyOf(row, index);
+      if (checked) nextKeys.add(key);
+      else nextKeys.delete(key);
+    });
+    const byKey = new Map(
+      rowSelection.preserveSelectedRowKeys ? records.current : [],
+    );
+    dataSource.forEach((row, index) => byKey.set(keyOf(row, index), row));
+    const nextRows = [...nextKeys]
+      .map((key) => byKey.get(key))
+      .filter((row): row is T => row !== undefined);
+    const next = rowSelection.preserveSelectedRowKeys
+      ? [...nextKeys]
+      : nextRows.map((row, index) => keyOf(row, index));
+    records.current = new Map(
+      nextRows.map((row, index) => [keyOf(row, index), row]),
+    );
+    setSelection(next);
+    rowSelection.onChange?.(next, nextRows, { type });
+  };
+
+  const columnsWithSelection = [...rowColumns];
   if (rowSelection) {
     const selectable = pageRows.filter(
-      (row) => !rowSelection.getCheckboxProps?.(row).disabled,
+      (row, index) =>
+        !rowSelection.getCheckboxProps?.(row).disabled &&
+        keyOf(row, index) !== undefined,
     );
-    const checkedCount = selectable.filter((row) =>
-      selectedKeys.includes(keyOf(row)),
+    const checkedCount = selectable.filter((row, index) =>
+      selectedKeys.includes(keyOf(row, index)),
     ).length;
-    const toggle = (
-      rows: readonly T[],
-      checked: boolean,
-      type: "all" | "single",
-    ) => {
-      const nextKeys = new Set(selectedKeys);
-      for (const row of rows) {
-        const key = keyOf(row);
-        if (checked) nextKeys.add(key);
-        else nextKeys.delete(key);
-      }
-      const byKey = new Map(
-        rowSelection.preserveSelectedRowKeys ? records.current : [],
-      );
-      for (const row of dataSource) byKey.set(keyOf(row), row);
-      const kept = new Map(
-        Array.from(nextKeys).flatMap((key) =>
-          byKey.has(key) ? [[key, byKey.get(key)!] as const] : [],
-        ),
-      );
-      const next = rowSelection.preserveSelectedRowKeys
-        ? [...nextKeys]
-        : [...kept.keys()];
-      records.current = kept;
-      setSelection(next);
-      rowSelection.onChange?.(next, [...kept.values()], { type });
-    };
     const titleProps = rowSelection.getTitleCheckboxProps?.();
-    viewColumns.unshift({
+    columnsWithSelection.unshift({
       key: "row-selection",
-      className: "ny-ui-table-selection-cell",
       width: 40,
       align: "center",
-      fixed:
-        rowSelection.fixed ??
-        Boolean(
-          viewColumns[0]?.fixed === "left" || viewColumns[0]?.fixed === "start",
-        ),
       title: (
         <Checkbox
           aria-label={t("controls.selectPage")}
@@ -243,65 +269,209 @@ export function Table<T extends object>({
           checked={checkedCount > 0 && checkedCount === selectable.length}
           indeterminate={checkedCount > 0 && checkedCount < selectable.length}
           disabled={titleProps?.disabled || !selectable.length}
-          onChange={(e) => toggle(selectable, e.target.checked, "all")}
+          onChange={(event) =>
+            toggleSelection(selectable, event.target.checked, "all")
+          }
         />
       ),
-      render: (_, row) => (
+      render: (_value, record, index) => (
         <Checkbox
-          aria-label={t("controls.selectRow", { id: keyOf(row) })}
-          {...rowSelection.getCheckboxProps?.(row)}
-          checked={selectedKeys.includes(keyOf(row))}
-          onChange={(e) => toggle([row], e.target.checked, "single")}
+          aria-label={t("controls.selectRow", { id: keyOf(record, index) })}
+          {...rowSelection.getCheckboxProps?.(record)}
+          checked={selectedKeys.includes(keyOf(record, index))}
+          onChange={(event) =>
+            toggleSelection([record], event.target.checked, "single")
+          }
         />
       ),
     });
   }
+  const toggleExpanded = (
+    record: T,
+    index: number,
+    event?: React.MouseEvent<HTMLElement>,
+  ) => {
+    event?.stopPropagation();
+    if (!expandable) return;
+    const key = keyOf(record, index);
+    const expanded = expandedKeys.includes(key);
+    const next = expanded
+      ? expandedKeys.filter((item) => item !== key)
+      : [...expandedKeys, key];
+    if (expandable.expandedRowKeys === undefined) setExpanded(next);
+    expandable.onExpand?.(!expanded, record);
+    expandable.onExpandedRowsChange?.(next);
+  };
   return (
     <div
+      {...props}
       className={["ny-ui-table-wrapper", className].filter(Boolean).join(" ")}
       aria-busy={!!loading || !!refreshing}
     >
-      <RcTable<T>
-        {...props}
-        ref={ref}
-        prefixCls="ny-ui-table"
-        className={`ny-ui-table-${size}${bordered ? " ny-ui-table-bordered" : ""}`}
-        rowKey={rowKey}
-        data={pageRows}
-        columns={viewColumns}
-        emptyText={
-          loading ? null : locale?.emptyText == null ||
-            typeof locale.emptyText === "string" ? (
-            <EmptyState description={locale?.emptyText ?? t("status.noData")} />
-          ) : (
-            locale.emptyText
-          )
-        }
-        expandable={
-          expandable && {
-            ...expandable,
-            expandIcon:
-              expandable.expandIcon ??
-              (({ expanded, expandable: canExpand, onExpand, record }) =>
-                canExpand ? (
+      {title?.()}
+      <table
+        ref={tableRef}
+        className={`ny-ui-table ny-ui-table-${size}${bordered ? " ny-ui-table-bordered" : ""}`}
+      >
+        {caption != null && <caption>{caption}</caption>}
+        {showHeader && (
+          <thead>
+            <tr>
+              {columnsWithSelection.map((column, index) => {
+                const key = column.key ?? index;
+                const sortable = Boolean(column.sorter);
+                const sortKey = column.key ?? String(column.dataIndex ?? index);
+                const headerProps = column.onHeaderCell?.(column) ?? {};
+                const header = sortable ? (
                   <button
+                    className="ny-ui-table-sort"
                     type="button"
-                    className="ny-ui-table-row-expand-icon"
-                    aria-label={t(
-                      expanded ? "controls.collapseRow" : "controls.expandRow",
-                    )}
-                    aria-expanded={expanded}
-                    onClick={(e) => {
-                      onExpand(record, e);
-                      e.stopPropagation();
+                    aria-pressed={sort?.key === sortKey}
+                    onClick={() =>
+                      setSort((previous) =>
+                        previous?.key !== sortKey
+                          ? { key: sortKey, descending: false }
+                          : previous.descending
+                            ? undefined
+                            : { key: sortKey, descending: true },
+                      )
+                    }
+                  >
+                    {column.title}
+                    <span
+                      aria-hidden="true"
+                      className="ny-ui-table-sort-mark"
+                    />
+                  </button>
+                ) : (
+                  column.title
+                );
+                return (
+                  <th
+                    key={key}
+                    {...(headerProps as React.ThHTMLAttributes<HTMLTableCellElement>)}
+                    scope="col"
+                    className={[column.className, headerProps.className]
+                      .filter(Boolean)
+                      .join(" ")}
+                    style={{
+                      width: column.width,
+                      textAlign: column.align,
+                      ...headerProps.style,
+                    }}
+                    aria-sort={
+                      sortable
+                        ? sort?.key !== sortKey
+                          ? "none"
+                          : sort.descending
+                            ? "descending"
+                            : "ascending"
+                        : undefined
+                    }
+                  >
+                    {header}
+                  </th>
+                );
+              })}
+            </tr>
+          </thead>
+        )}
+        <tbody>
+          {!pageRows.length && !loading ? (
+            <tr>
+              <td colSpan={columnsWithSelection.length}>
+                <EmptyState
+                  description={locale?.emptyText ?? t("status.noData")}
+                />
+              </td>
+            </tr>
+          ) : (
+            pageRows.map((record, rowIndex) => {
+              const key = keyOf(record, rowIndex);
+              const expandableRow = Boolean(
+                expandable?.expandedRowRender &&
+                (expandable.rowExpandable?.(record) ?? true),
+              );
+              const expanded = expandedKeys.includes(key);
+              const rowProps = onRow?.(record, rowIndex) ?? {};
+              return (
+                <Fragment key={String(key)}>
+                  <tr
+                    key={String(key)}
+                    {...rowProps}
+                    onClick={(event) => {
+                      rowProps.onClick?.(event);
+                      if (expandable?.expandRowByClick && expandableRow)
+                        toggleExpanded(record, rowIndex, event);
                     }}
                   >
-                    {expanded ? "−" : "+"}
-                  </button>
-                ) : null),
-          }
-        }
-      />
+                    {expandable && (
+                      <td className="ny-ui-table-expand-icon-cell">
+                        {expandableRow &&
+                          (expandable.expandIcon?.({
+                            expanded,
+                            expandable: expandableRow,
+                            onExpand: (item, event) =>
+                              toggleExpanded(item, rowIndex, event),
+                            record,
+                          }) ?? (
+                            <button
+                              type="button"
+                              className="ny-ui-table-row-expand-icon"
+                              aria-label={t(
+                                expanded
+                                  ? "controls.collapseRow"
+                                  : "controls.expandRow",
+                              )}
+                              aria-expanded={expanded}
+                              onClick={(event) =>
+                                toggleExpanded(record, rowIndex, event)
+                              }
+                            >
+                              {expanded ? "−" : "+"}
+                            </button>
+                          ))}
+                      </td>
+                    )}
+                    {columnsWithSelection.map((column, columnIndex) => {
+                      const value = valueAt(record, column.dataIndex);
+                      const cellProps = column.onCell?.(record, rowIndex) ?? {};
+                      return (
+                        <td
+                          key={String(column.key ?? columnIndex)}
+                          {...(cellProps as React.TdHTMLAttributes<HTMLTableCellElement>)}
+                          className={[column.className, cellProps.className]
+                            .filter(Boolean)
+                            .join(" ")}
+                          style={{
+                            textAlign: column.align,
+                            ...cellProps.style,
+                          }}
+                        >
+                          {column.render
+                            ? column.render(value, record, rowIndex)
+                            : String(value ?? "")}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                  {expanded && expandable?.expandedRowRender && (
+                    <tr key={`${String(key)}-expanded`}>
+                      <td
+                        colSpan={
+                          columnsWithSelection.length + (expandable ? 1 : 0)
+                        }
+                      >
+                        {expandable.expandedRowRender(record, rowIndex)}
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              );
+            })
+          )}
+        </tbody>
+      </table>
       {(loading || refreshing) && (
         <div className="ny-ui-table-loading" role="status">
           {t("status.loading")}
@@ -322,6 +492,7 @@ export function Table<T extends object>({
           }}
         />
       )}
+      {footer?.()}
     </div>
   );
 }

@@ -14,6 +14,7 @@ export default function Example() {
         id={{ start, end }}
         placeholder={["开始日期", "结束日期"]}
         format="YYYY/MM/DD"
+        disabledDate={(date) => date.day() === 0}
       />
     </div>
   );
