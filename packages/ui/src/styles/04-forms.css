@@ -799,6 +799,12 @@ textarea.ny-ui-input {
   font: var(--ny-ui-font-size) / var(--ny-ui-line-height)
     var(--ny-ui-font-family);
 }
+.ny-ui-color-picker-preview {
+  min-height: 48px;
+  border: 1px solid var(--ny-ui-color-border-secondary);
+  border-radius: var(--ny-ui-border-radius-inner);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 5%);
+}
 .ny-ui-color-picker-hex,
 .ny-ui-color-picker-channel {
   display: grid;

@@ -374,6 +374,15 @@ it("颜色弹层支持 HEX 和 RGB，非法输入不写入，Esc 关闭后返回
   expect(opened.mock.calls.map(([open]) => open)).toEqual([true, false]);
 });
 
+it("颜色弹层展示当前颜色预览", async () => {
+  const user = userEvent.setup();
+  render(<ColorPicker aria-label="主题色" value="#2053ff" />);
+  await user.click(screen.getByRole("button", { name: "主题色" }));
+  expect(
+    await screen.findByRole("img", { name: "主题色 #2053ff" }),
+  ).toBeVisible();
+});
+
 it("ColorPicker 的显示文本跟随规范化后的颜色值", () => {
   render(
     <ColorPicker
