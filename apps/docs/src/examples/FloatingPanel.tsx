@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button, FloatingPanel, TextInput } from "@nyaapet/ui";
 export default function Example() {
-  const [open, set] = useState(false);
+  const [open, set] = useState(true);
   return (
     <>
       <Button type="button" onClick={() => set(true)}>

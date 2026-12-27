@@ -16,6 +16,7 @@ interface PickerColor {
 }
 interface ColorProps {
   value?: string;
+  defaultOpen?: boolean;
   disabled?: boolean;
   format?: "hex";
   disabledAlpha?: boolean;
@@ -31,6 +32,7 @@ function validHex(value: string) {
 }
 export function ColorPicker({
   value = "#000000",
+  defaultOpen = false,
   disabled,
   showText,
   onOpenChange,
@@ -38,7 +40,7 @@ export function ColorPicker({
   "aria-label": label,
 }: ColorProps) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [hexDraft, setHexDraft] = useState(value);
   const [invalid, setInvalid] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);

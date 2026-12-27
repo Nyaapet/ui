@@ -383,6 +383,11 @@ it("颜色弹层展示当前颜色预览", async () => {
   ).toBeVisible();
 });
 
+it("ColorPicker 支持默认打开面板，便于首屏展示控件状态", async () => {
+  render(<ColorPicker aria-label="主题色" defaultOpen />);
+  expect(await screen.findByRole("dialog", { name: "主题色" })).toBeVisible();
+});
+
 it("ColorPicker 的显示文本跟随规范化后的颜色值", () => {
   render(
     <ColorPicker

@@ -6,6 +6,7 @@ export default function Example() {
   return (
     <ColorPicker
       aria-label="标记颜色"
+      defaultOpen
       value={value}
       onChange={(color) => setValue(color.toHexString())}
       showText={(color) => color.toHexString().toUpperCase()}
