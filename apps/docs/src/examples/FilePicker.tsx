@@ -10,7 +10,11 @@ export default function Example() {
         aria-label="选择文档"
         onFiles={([file]) => set(file?.name ?? "")}
       />
-      <Button type="button" onClick={() => input.current?.click()}>
+      <Button
+        type="button"
+        variant="primary"
+        onClick={() => input.current?.click()}
+      >
         选择文件
       </Button>
       {name && <span role="status">{name}</span>}

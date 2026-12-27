@@ -261,6 +261,14 @@
   border-radius: var(--ny-ui-border-radius-lg);
   text-align: center;
 }
+.ny-ui-file-drop[data-dragging="true"] {
+  border-color: var(--ny-ui-color-primary);
+  background: var(--ny-ui-color-primary-bg);
+  box-shadow: inset 0 0 0 1px var(--ny-ui-color-primary-border);
+}
+.ny-ui-file-drop[aria-disabled="true"] {
+  opacity: 0.6;
+}
 .ny-ui-missing-picture {
   font-size: var(--ny-ui-font-size-sm);
   color: var(--ny-ui-color-text-secondary);

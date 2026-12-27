@@ -247,8 +247,9 @@
   gap: var(--ny-ui-space-1);
   min-height: 56px;
   padding: var(--ny-ui-space-2) var(--ny-ui-space-3);
-  color: var(--ny-ui-color-text-light-solid);
-  background: var(--ny-ui-color-primary);
+  color: var(--ny-ui-color-text);
+  background: var(--ny-ui-color-bg-raised);
+  border-bottom: 1px solid var(--ny-ui-color-border-secondary);
 }
 .ny-ui-floating-panel-header .ny-ui-btn {
   flex-shrink: 0;
@@ -256,12 +257,8 @@
 }
 .ny-ui-floating-panel-header
   .ny-ui-btn:is(:hover, :focus-visible):not(:disabled) {
-  color: var(--ny-ui-color-text-light-solid);
-  background: color-mix(
-    in srgb,
-    var(--ny-ui-color-text-light-solid) 12%,
-    transparent
-  );
+  color: var(--ny-ui-color-text);
+  background: var(--ny-ui-color-fill-secondary);
 }
 .ny-ui-floating-panel-header .ny-ui-btn:focus-visible {
   outline: 2px solid currentColor;

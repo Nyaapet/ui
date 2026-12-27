@@ -107,6 +107,12 @@ export function ColorPicker({
           undefined
         }
       >
+        <div
+          className="ny-ui-color-picker-preview"
+          role="img"
+          aria-label={`${title} ${hex}`}
+          style={{ backgroundColor: hex }}
+        />
         <div className="ny-ui-color-picker-hex">
           <label htmlFor={inputId}>HEX</label>
           <Input
