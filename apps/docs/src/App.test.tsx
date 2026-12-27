@@ -132,3 +132,16 @@ test("FloatingPanel 示例默认展示可见浮窗", async () => {
   render(<App />);
   expect(await screen.findByRole("dialog", { name: "临时笔记" })).toBeVisible();
 });
+
+test("FileDropZone 示例展示可见文件操作提示", async () => {
+  history.replaceState(null, "", "#filedropzone");
+  render(<App />);
+  expect(await screen.findByText("拖放文件或粘贴到这里")).toBeInTheDocument();
+});
+
+test("FilePicker 示例展示带图标的文件操作按钮", async () => {
+  history.replaceState(null, "", "#filepicker");
+  render(<App />);
+  const button = await screen.findByRole("button", { name: "选择文件" });
+  expect(button.querySelector("svg")).not.toBeNull();
+});
