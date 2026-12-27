@@ -269,6 +269,17 @@
 .ny-ui-file-drop[aria-disabled="true"] {
   opacity: 0.6;
 }
+.ny-file-drop-prompt {
+  display: grid;
+  justify-items: center;
+  gap: var(--ny-ui-space-2);
+  margin-block-end: var(--ny-ui-space-3);
+  color: var(--ny-ui-color-text-secondary);
+  font-size: var(--ny-ui-font-size-sm);
+}
+.ny-file-drop-prompt svg {
+  color: var(--ny-ui-color-primary-ink);
+}
 .ny-ui-missing-picture {
   font-size: var(--ny-ui-font-size-sm);
   color: var(--ny-ui-color-text-secondary);

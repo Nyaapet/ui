@@ -773,6 +773,9 @@ code {
   color: var(--brand);
   font-size: 13px;
 }
+.ny-file-picker-trigger {
+  gap: 8px;
+}
 @media (max-width: 510px) {
   .preview-tools {
     gap: 10px;

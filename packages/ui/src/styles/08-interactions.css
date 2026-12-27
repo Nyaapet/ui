@@ -250,6 +250,8 @@
   color: var(--ny-ui-color-text);
   background: var(--ny-ui-color-bg-raised);
   border-bottom: 1px solid var(--ny-ui-color-border-secondary);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%);
+  backdrop-filter: blur(18px) saturate(140%);
 }
 .ny-ui-floating-panel-header .ny-ui-btn {
   flex-shrink: 0;
