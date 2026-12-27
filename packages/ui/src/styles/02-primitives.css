@@ -677,3 +677,81 @@
   display: grid;
   gap: 16px;
 }
+
+.ny-shadcn-tabs-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--ny-ui-color-border-secondary);
+}
+.ny-shadcn-tabs-trigger {
+  min-height: 44px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ny-ui-color-text-secondary);
+  padding: 8px 12px;
+}
+.ny-shadcn-tabs-trigger[data-state="active"] {
+  border-color: var(--ny-ui-color-primary);
+  color: var(--ny-ui-color-primary-ink);
+}
+.ny-shadcn-tabs-content {
+  margin-top: 12px;
+  outline: 0;
+}
+.ny-shadcn-select-trigger {
+  display: inline-flex;
+  min-height: 44px;
+  min-width: 160px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--ny-ui-color-border);
+  border-radius: var(--ny-ui-border-radius);
+  background: var(--ny-ui-color-bg-raised);
+  color: var(--ny-ui-color-text);
+  padding: 8px 12px;
+}
+.ny-shadcn-select-content {
+  z-index: 2000;
+  min-width: 160px;
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--ny-ui-color-border);
+  border-radius: var(--ny-ui-border-radius);
+  background: var(--ny-ui-color-bg-raised);
+  padding: 4px;
+  box-shadow: var(--ny-ui-shadow-overlay);
+}
+.ny-shadcn-select-item {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  border-radius: var(--ny-ui-border-radius-sm);
+  padding: 6px 8px;
+  color: var(--ny-ui-color-text);
+}
+.ny-shadcn-select-item[data-highlighted] {
+  background: var(--ny-ui-color-fill-secondary);
+}
+.ny-shadcn-select-item [data-radix-select-item-indicator] {
+  margin-inline-start: auto;
+}
+.ny-shadcn-select-label {
+  padding: 6px 8px;
+  color: var(--ny-ui-color-text-secondary);
+  font-size: var(--ny-ui-font-size-compact);
+}
+.ny-shadcn-select-separator {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--ny-ui-color-border-secondary);
+}
+.ny-shadcn-select-scroll-button {
+  display: flex;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
+  color: var(--ny-ui-color-text-secondary);
+}

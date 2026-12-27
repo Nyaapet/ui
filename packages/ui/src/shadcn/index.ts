@@ -206,3 +206,21 @@ export {
 export { Drawer } from "../overlays/dialog.js";
 export { RadioGroup, RadioGroupItem } from "../primitives/radio-group.js";
 export { Typography } from "../display/typography.js";
+export {
+  Tabs as ShadcnTabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+} from "./tabs.js";
+export {
+  Select as ShadcnSelect,
+  SelectGroup,
+  SelectValue,
+  SelectTrigger,
+  SelectContent,
+  SelectLabel,
+  SelectItem,
+  SelectSeparator,
+  SelectScrollUpButton,
+  SelectScrollDownButton,
+} from "./select.js";
