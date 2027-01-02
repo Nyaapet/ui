@@ -50,6 +50,26 @@
       "browser": "./dist/components/ui/index.js",
       "import": "./dist/components/ui/index.js"
     },
+    "./components/button": {
+      "types": "./dist/components/ui/button.d.ts",
+      "browser": "./dist/components/ui/button.js",
+      "import": "./dist/components/ui/button.js"
+    },
+    "./components/input": {
+      "types": "./dist/components/ui/input.d.ts",
+      "browser": "./dist/components/ui/input.js",
+      "import": "./dist/components/ui/input.js"
+    },
+    "./components/empty-state": {
+      "types": "./dist/components/ui/empty-state.d.ts",
+      "browser": "./dist/components/ui/empty-state.js",
+      "import": "./dist/components/ui/empty-state.js"
+    },
+    "./components/dropdown-menu": {
+      "types": "./dist/components/ui/dropdown-menu.d.ts",
+      "browser": "./dist/components/ui/dropdown-menu.js",
+      "import": "./dist/components/ui/dropdown-menu.js"
+    },
     "./lib/cn": {
       "types": "./dist/lib/cn.d.ts",
       "browser": "./dist/lib/cn.js",
