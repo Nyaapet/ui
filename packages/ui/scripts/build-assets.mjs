@@ -1,6 +1,6 @@
 import { rollup } from "rollup";
-import { readFile, readdir, writeFile } from "node:fs/promises";
-import { isAbsolute } from "node:path";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { dirname, isAbsolute, relative, resolve } from "node:path";
 
 // Node 入口按每个依赖的 __esModule 标志解析 CommonJS 的默认导出。
 // 浏览器保留 tsc 输出的独立 ESM 文件，方便使用方按需打包。
@@ -38,3 +38,20 @@ await writeFile(
   base + "\n@layer nyaapet {\n" + extra.join("\n") + "\n}\n",
 );
 await writeFile("dist/styles.css.d.ts", "export {};\n");
+
+async function copyComponentStyles(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const source = resolve(directory, entry.name);
+    if (entry.isDirectory()) {
+      await copyComponentStyles(source);
+      continue;
+    }
+    if (!entry.name.endsWith(".css") || source === resolve("src/styles.css"))
+      continue;
+    const target = resolve("dist", relative("src", source));
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, await readFile(source));
+  }
+}
+
+await copyComponentStyles(resolve("src"));
