@@ -4,7 +4,7 @@ import {
   isValidElement,
   type ComponentPropsWithRef,
   type CSSProperties,
-  type ReactNode
+  type ReactNode,
 } from "react";
 import { EmptyState } from "../../components/ui/empty-state";
 import { Spin } from "./controls";
@@ -85,7 +85,7 @@ export function Empty({
 export function Skeleton({
   paragraph,
   title = true,
-  active
+  active,
 }: {
   paragraph?: boolean | { rows?: number };
   title?: boolean;
@@ -103,7 +103,7 @@ export function Skeleton({
       {paragraph !== false &&
         Array.from(
           { length: typeof paragraph === "object" ? (paragraph.rows ?? 3) : 3 },
-          (_, i) => <i key={i} />
+          (_, i) => <i key={i} />,
         )}
     </div>
   );
@@ -112,7 +112,7 @@ export function Result({
   status,
   title,
   subTitle,
-  extra
+  extra,
 }: {
   status?: string | number;
   title?: ReactNode;
@@ -130,7 +130,7 @@ export function Result({
 export function Breadcrumb({
   items,
   className = "",
-  "aria-label": label
+  "aria-label": label,
 }: {
   items: { title?: ReactNode; href?: string }[];
   className?: string;
@@ -160,7 +160,7 @@ export function Statistic({
   title,
   value,
   suffix,
-  styles
+  styles,
 }: {
   title?: ReactNode;
   value?: string | number;
@@ -197,7 +197,7 @@ export function Descriptions({
   size,
   bordered,
   layout,
-  className = ""
+  className = "",
 }: {
   items?: DescriptionItem[];
   children?: ReactNode;
@@ -212,7 +212,7 @@ export function Descriptions({
     Children.toArray(children).flatMap((c) =>
       isValidElement<DescriptionItem>(c)
         ? [{ ...c.props, key: c.key ?? undefined }]
-        : []
+        : [],
     );
   const cols = typeof column === "number" ? column : (column.xs ?? 1);
   return (
@@ -225,7 +225,7 @@ export function Descriptions({
         {
           "--ui-columns": cols,
           "--ui-columns-sm": typeof column === "object" ? column.sm : undefined,
-          "--ui-columns-md": typeof column === "object" ? column.md : undefined
+          "--ui-columns-md": typeof column === "object" ? column.md : undefined,
         } as CSSProperties
       }
     >
@@ -236,7 +236,7 @@ export function Descriptions({
           style={{
             gridColumn: item.span
               ? `span ${Math.min(typeof item.span === "number" ? item.span : cols, cols)}`
-              : undefined
+              : undefined,
           }}
         >
           <dt className="ui-descriptions-item-label">{item.label}</dt>
@@ -251,7 +251,7 @@ export function List<T>({
   dataSource = [],
   renderItem,
   size,
-  loading
+  loading,
 }: {
   dataSource?: T[];
   renderItem: (item: T, index: number) => ReactNode;
@@ -274,7 +274,7 @@ export function List<T>({
 }
 List.Item = function ListItem({
   children,
-  actions
+  actions,
 }: {
   children?: ReactNode;
   actions?: ReactNode[];

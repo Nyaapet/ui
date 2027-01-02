@@ -4,7 +4,7 @@ import { useInterfaceTranslation } from "../i18n/react";
 import {
   Popover,
   PopoverTrigger,
-  PopoverContent
+  PopoverContent,
 } from "../../components/ui/popover";
 import { Slider } from "../../components/ui/slider";
 import { Button } from "../display/controls";
@@ -35,7 +35,7 @@ export function ColorPicker({
   showText,
   onOpenChange,
   onChange,
-  "aria-label": label
+  "aria-label": label,
 }: ColorProps) {
   const { t } = useInterfaceTranslation();
   const [open, setOpen] = useState(false);
@@ -46,7 +46,7 @@ export function ColorPicker({
   const off = useFieldDisabled(disabled);
   const hex = validHex(value) ?? "#000000";
   const channels = [1, 3, 5].map((start) =>
-    parseInt(hex.slice(start, start + 2), 16)
+    parseInt(hex.slice(start, start + 2), 16),
   );
   const title = label ?? t("controls.color");
   useEffect(() => {
@@ -151,10 +151,10 @@ export function ColorPicker({
               disabled={off}
               onValueChange={([next]) => {
                 const rgb = channels.map((item, at) =>
-                  at === index ? next! : item
+                  at === index ? next! : item,
                 );
                 change(
-                  `#${rgb.map((item) => item.toString(16).padStart(2, "0")).join("")}`
+                  `#${rgb.map((item) => item.toString(16).padStart(2, "0")).join("")}`,
                 );
               }}
             />

@@ -16,7 +16,7 @@ export function useCommandList<T extends string | number>({
   label,
   open,
   onSelect,
-  onClose
+  onClose,
 }: {
   items: readonly Command<T>[];
   label: string;
@@ -108,6 +108,6 @@ export function useCommandList<T extends string | number>({
           </Button>
         ))}
       </div>
-    )
+    ),
   };
 }

@@ -4,7 +4,7 @@ export {
   Input,
   InputNumber,
   type InputNumberProps,
-  type TextAreaRef
+  type TextAreaRef,
 } from "./Input";
 export { Select, type SelectProps, AutoComplete, Cascader } from "./Select";
 export {
@@ -13,6 +13,6 @@ export {
   Segmented,
   Switch,
   Slider,
-  ColorPicker
+  ColorPicker,
 } from "./Choice";
 export { DatePicker } from "./DatePicker";

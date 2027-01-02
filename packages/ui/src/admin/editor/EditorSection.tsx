@@ -51,7 +51,7 @@ export function EditorSectionTitle({
   extra,
   toggleLabel = label,
   actionText = collapsed ? "展开" : "收起",
-  actionLabel = actionText + label
+  actionLabel = actionText + label,
 }: Omit<EditorSectionProps, "children">) {
   const titleRef = useRef<HTMLElement>(null);
   return (
@@ -68,7 +68,7 @@ export function EditorSectionTitle({
           return;
         if (
           target.closest(
-            'button, a, input, select, textarea, label, [role="button"], [role="switch"], [role="checkbox"], [contenteditable="true"]'
+            'button, a, input, select, textarea, label, [role="button"], [role="switch"], [role="checkbox"], [contenteditable="true"]',
           )
         )
           return;
@@ -121,7 +121,7 @@ export function EditorSectionTitle({
 
 export function EditorSectionBody({
   collapsed,
-  children
+  children,
 }: {
   collapsed: boolean;
   children: ReactNode;

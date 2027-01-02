@@ -4,7 +4,7 @@ import * as PopoverPrimitive from "@radix-ui/react-popover";
 import {
   forwardRef,
   type ComponentPropsWithoutRef,
-  type ComponentRef
+  type ComponentRef,
 } from "react";
 import { cn } from "../../lib/cn";
 
@@ -26,7 +26,7 @@ const PopoverContent = forwardRef<
 >(
   (
     { className, container, sideOffset = 12, collisionPadding = 12, ...props },
-    ref
+    ref,
   ) => (
     <PopoverPrimitive.Portal container={container}>
       <PopoverPrimitive.Content
@@ -35,12 +35,12 @@ const PopoverContent = forwardRef<
         collisionPadding={collisionPadding}
         className={cn(
           "tsz-popover z-50 w-[330px] max-w-[calc(100vw-24px)] max-h-[var(--radix-popover-content-available-height)] overflow-y-auto overscroll-contain rounded-2xl border border-border/70 bg-surface p-5 text-foreground shadow-float outline-hidden",
-          className
+          className,
         )}
         {...props}
       />
     </PopoverPrimitive.Portal>
-  )
+  ),
 );
 PopoverContent.displayName = PopoverPrimitive.Content.displayName;
 
@@ -50,5 +50,5 @@ export {
   PopoverAnchor,
   PopoverArrow,
   PopoverContent,
-  PopoverClose
+  PopoverClose,
 };

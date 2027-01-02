@@ -7,7 +7,7 @@ import Fields, {
   type FieldProps,
   type FormInstance,
   type FormProps as StoreFormProps,
-  type Meta
+  type Meta,
 } from "@rc-component/form";
 import {
   cloneElement,
@@ -17,7 +17,7 @@ import {
   useId,
   type CSSProperties,
   type ReactElement,
-  type ReactNode
+  type ReactNode,
 } from "react";
 import { AdminControls, useAdminDisabled } from "../context";
 import { useInterfaceTranslation } from "../i18n/react";
@@ -66,7 +66,7 @@ function FormRoot<Values>({
         wrapperCol,
         labelAlign,
         colon,
-        layout
+        layout,
       }}
     >
       <AdminControls componentDisabled={disabled}>
@@ -75,7 +75,7 @@ function FormRoot<Values>({
           validateMessages={{
             required: t("controls.required"),
             whitespace: t("controls.whitespace"),
-            ...validateMessages
+            ...validateMessages,
           }}
           name={name}
           className={`ui-form ui-form-${layout} ${className}`}
@@ -97,7 +97,7 @@ function columnStyle(col?: Column): CSSProperties | undefined {
     flex:
       flex ??
       (col.span === undefined ? undefined : `0 0 ${(col.span / 24) * 100}%`),
-    marginInlineStart: col.offset ? `${(col.offset / 24) * 100}%` : undefined
+    marginInlineStart: col.offset ? `${(col.offset / 24) * 100}%` : undefined,
   };
 }
 
@@ -156,7 +156,7 @@ function Item({
       required ??
       field.rules?.some(
         (rule) =>
-          typeof rule === "object" && "required" in rule && rule.required
+          typeof rule === "object" && "required" in rule && rule.required,
       );
     const description =
       help ?? (errors.length ? <ErrorList errors={errors} /> : null);
@@ -172,7 +172,7 @@ function Item({
           "button",
           "output",
           "progress",
-          "meter"
+          "meter",
         ].includes(input.type);
       if (htmlFor ? nativeControl : label || meta) bind.id = inputId;
       if (invalid) bind["aria-invalid"] = true;
@@ -180,7 +180,7 @@ function Item({
       const desc = [
         input.props["aria-describedby"],
         description && `${inputId}-help`,
-        extra && `${inputId}-extra`
+        extra && `${inputId}-extra`,
       ]
         .filter(Boolean)
         .join(" ");
@@ -212,7 +212,7 @@ function Item({
               className="ui-form-item-label"
               style={{
                 ...columnStyle(labelCol ?? defaults.labelCol),
-                textAlign: labelAlign ?? defaults.labelAlign
+                textAlign: labelAlign ?? defaults.labelAlign,
               }}
             >
               <label
@@ -263,7 +263,7 @@ function Item({
       {...field}
       messageVariables={{
         label: typeof label === "string" ? label : String(field.name),
-        ...field.messageVariables
+        ...field.messageVariables,
       }}
     >
       {content}
@@ -290,5 +290,5 @@ export const Form = Object.assign(FormRoot, {
   ErrorList,
   useForm,
   useFormInstance,
-  useWatch
+  useWatch,
 });

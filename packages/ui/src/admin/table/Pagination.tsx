@@ -27,7 +27,7 @@ export function Pagination({
     "zh-Hans": zhCN,
     "zh-Hant": zhTW,
     "en-GB": enGB,
-    "en-US": enUS
+    "en-US": enUS,
   }[resolveInterfaceLocale(i18n.language)];
   return (
     <RcPagination
@@ -80,7 +80,7 @@ export function Pagination({
         options,
         disabled,
         onSizeChange,
-        className: selectClass
+        className: selectClass,
       }) => (
         <Select
           id={sizeChangerId}

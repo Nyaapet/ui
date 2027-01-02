@@ -7,7 +7,7 @@ import "./review.css";
 
 export function ReviewLayout({
   directory,
-  children
+  children,
 }: {
   directory?: ReactNode;
   children: ReactNode;
@@ -40,7 +40,7 @@ export function ReviewDirectory({
   search,
   onSearch,
   onSelect,
-  labels = {}
+  labels = {},
 }: {
   title: string;
   total: number;
@@ -128,7 +128,7 @@ export function ReviewFilters({
   onToggle,
   filters,
   wide = true,
-  children
+  children,
 }: {
   title: string;
   collapsed: boolean;

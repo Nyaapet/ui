@@ -13,7 +13,7 @@ export function NavItem({
   disabled,
   onClick,
   label,
-  tooltip
+  tooltip,
 }: {
   title: ReactNode;
   description?: ReactNode;
@@ -57,7 +57,7 @@ export function ItemPager({
   next = "下一项",
   previousLabel,
   nextLabel,
-  className = ""
+  className = "",
 }: {
   /** 从 1 开始。0 表示筛选后没有选中项。*/
   current: number;

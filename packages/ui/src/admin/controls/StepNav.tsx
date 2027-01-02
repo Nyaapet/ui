@@ -11,7 +11,7 @@ export function StepNav<K extends string>({
   completedLabel = "已完成",
   onChange,
   classNames,
-  variant = "segmented"
+  variant = "segmented",
 }: {
   label: string;
   items: readonly {

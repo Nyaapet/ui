@@ -11,7 +11,7 @@ it("后台输入框只用表单控件的圆角和高度，避免词库加载的�
       <Input type="search" aria-label="词条" className="tsz-words" />
       <Input type="search" aria-label="词义" />
       <InputNumber aria-label="数量" />
-    </>
+    </>,
   );
 
   expect(screen.getByLabelText("词条")).toHaveClass("tsz-words");
@@ -33,13 +33,13 @@ it("用 shadcn 输入框保留清空行为并返回焦点", () => {
       value="初始值"
       onChange={onChange}
       onClear={onClear}
-    />
+    />,
   );
 
   fireEvent.click(screen.getByRole("button", { name: "清除" }));
 
   expect(onChange).toHaveBeenCalledWith(
-    expect.objectContaining({ target: expect.objectContaining({ value: "" }) })
+    expect.objectContaining({ target: expect.objectContaining({ value: "" }) }),
   );
   expect(onClear).toHaveBeenCalledOnce();
   expect(screen.getByLabelText("名称")).toHaveFocus();
@@ -70,7 +70,7 @@ it("搜索框只在启用自定义清除按钮时隐藏原生清除入口", () =
   const onSearch = vi.fn();
   const { rerender } = render(<Input.Search defaultValue="词条" />);
   expect(screen.getByRole("searchbox")).not.toHaveAttribute(
-    "data-ui-clearable"
+    "data-ui-clearable",
   );
   rerender(<Input.Search defaultValue="词条" allowClear onSearch={onSearch} />);
   const input = screen.getByRole("searchbox");
@@ -89,7 +89,7 @@ it("密码显隐保留可访问名称和输入类型", () => {
   expect(input).toHaveAttribute("type", "text");
   expect(screen.getByRole("button", { name: "隐藏密码" })).toHaveAttribute(
     "aria-pressed",
-    "true"
+    "true",
   );
 });
 
@@ -100,13 +100,13 @@ it("密码输入框的自动填充样式绑定共享控件类名", () => {
     process.cwd().endsWith("/packages/ui")
       ? "src/admin/forms/forms.css"
       : "packages/ui/src/admin/forms/forms.css",
-    "utf8"
+    "utf8",
   );
   const tokensCss = readFileSync(
     process.cwd().endsWith("/packages/ui")
       ? "src/admin/tokens.css"
       : "packages/ui/src/admin/tokens.css",
-    "utf8"
+    "utf8",
   );
 
   expect(input).toHaveClass("ui-input");
@@ -117,30 +117,34 @@ it("密码输入框的自动填充样式绑定共享控件类名", () => {
   expect(formsCss).toContain("box-shadow: var(--ui-shadow-autofill);");
   expect(formsCss).toContain("box-shadow: var(--ui-shadow-autofill-focus);");
   expect(formsCss).toContain(
-    ".ui-input-affix-wrapper > .ui-input:-webkit-autofill:focus"
+    ".ui-input-affix-wrapper > .ui-input:-webkit-autofill:focus",
   );
   expect(formsCss).toContain(
-    "-webkit-text-fill-color: var(--ui-color-text-disabled);"
+    "-webkit-text-fill-color: var(--ui-color-text-disabled);",
   );
   expect(formsCss).toContain("box-shadow: var(--ui-shadow-autofill-disabled);");
   expect(tokensCss).toMatch(
-    /--ui-shadow-autofill-disabled:\s*0 0 0 1000px\s+var\(--ui-color-bg-disabled\)\s+inset;/
+    /--ui-shadow-autofill-disabled:\s*0 0 0 1000px\s+var\(--ui-color-bg-disabled\)\s+inset;/,
   );
   expect(tokensCss).toMatch(
-    /--ui-shadow-autofill-focus:\s*var\(--ui-shadow-autofill\),\s*var\(--ui-shadow-focus\);/
+    /--ui-shadow-autofill-focus:\s*var\(--ui-shadow-autofill\),\s*var\(--ui-shadow-focus\);/,
   );
 });
 
 it("搜索输入支持回车和搜索按钮", () => {
   const onSearch = vi.fn();
   render(
-    <Input.Search aria-label="搜索" defaultValue="关键词" onSearch={onSearch} />
+    <Input.Search
+      aria-label="搜索"
+      defaultValue="关键词"
+      onSearch={onSearch}
+    />,
   );
   const input = screen.getByLabelText("搜索");
 
   fireEvent.keyDown(input, {
     key: "Enter",
-    nativeEvent: { isComposing: false }
+    nativeEvent: { isComposing: false },
   });
   fireEvent.click(screen.getByRole("button", { name: "搜索" }));
 
@@ -173,7 +177,7 @@ it("文本域 ref 保留 focus 和 resizableTextArea 兼容入口", () => {
   render(<Input.TextArea ref={ref} aria-label="说明" defaultValue="内容" />);
 
   expect(ref.current?.resizableTextArea.textArea).toBe(
-    screen.getByLabelText("说明")
+    screen.getByLabelText("说明"),
   );
   ref.current?.focus();
   expect(screen.getByLabelText("说明")).toHaveFocus();
@@ -190,11 +194,11 @@ it("数字输入支持范围、精度和键盘步进", () => {
       precision={0}
       defaultValue={15}
       onChange={onChange}
-    />
+    />,
   );
 
   fireEvent.keyDown(screen.getByRole("spinbutton", { name: "提醒间隔" }), {
-    key: "ArrowUp"
+    key: "ArrowUp",
   });
 
   expect(onChange).toHaveBeenCalledWith(20);
@@ -202,19 +206,19 @@ it("数字输入支持范围、精度和键盘步进", () => {
 
 it("文本域超过 autoSize 最大行数后允许内部滚动", () => {
   const { rerender } = render(
-    <Input.TextArea autoSize={{ minRows: 2, maxRows: 2 }} value="一行" />
+    <Input.TextArea autoSize={{ minRows: 2, maxRows: 2 }} value="一行" />,
   );
   const textarea = screen.getByRole("textbox");
   Object.defineProperty(textarea, "scrollHeight", {
     configurable: true,
-    value: 200
+    value: 200,
   });
 
   rerender(
     <Input.TextArea
       autoSize={{ minRows: 2, maxRows: 2 }}
       value={"第一行\n第二行\n第三行\n第四行"}
-    />
+    />,
   );
 
   expect(textarea).toHaveStyle({ overflowY: "auto" });

@@ -7,7 +7,7 @@ import {
   useState,
   type ButtonHTMLAttributes,
   type PointerEvent,
-  type ReactNode
+  type ReactNode,
 } from "react";
 
 import { createPortal } from "react-dom";
@@ -16,7 +16,7 @@ import {
   ChevronUpIcon,
   GripHorizontalIcon,
   GripVerticalIcon,
-  XIcon
+  XIcon,
 } from "lucide-react";
 import { Button } from "../display";
 import { OverlayLayer } from "../overlays";
@@ -58,7 +58,7 @@ export function FloatingPanel({
   const scrollTop = useRef(0);
   const [collapsed, setCollapsed] = useState(false);
   const [scrollState, setScrollState] = useState<"top" | "middle" | "bottom">(
-    "top"
+    "top",
   );
   const [horizontalEdge, setHorizontalEdge] = useState<"left" | "right">();
   const point = useRef<Point | undefined>(undefined);
@@ -101,7 +101,7 @@ export function FloatingPanel({
       const height = viewport?.height ?? window.innerHeight;
       node.style.setProperty(
         "--v3-content-window-viewport-height",
-        `${height}px`
+        `${height}px`,
       );
       // 窄屏展开态由 CSS 全屏定位，不需要额外的拖回控件。
       if (
@@ -121,8 +121,8 @@ export function FloatingPanel({
             left,
             Math.min(
               point.current?.x ?? left + (width - GAP * 2 - rect.width) / 2,
-              left + width - GAP * 2 - rect.width
-            )
+              left + width - GAP * 2 - rect.width,
+            ),
           ),
           y: Math.max(
             top,
@@ -132,19 +132,19 @@ export function FloatingPanel({
                   ? point.current.y
                   : top + Math.max(0, (height - GAP * 2 - rect.height) / 2)
                 : (point.current?.y ?? top + 32),
-              top + height - GAP * 2 - rect.height
-            )
-          )
+              top + height - GAP * 2 - rect.height,
+            ),
+          ),
         };
       const current = {
         x: Math.max(
           left - GAP - rect.width + VISIBLE_EDGE,
-          Math.min(requested.x, left - GAP + width - VISIBLE_EDGE)
+          Math.min(requested.x, left - GAP + width - VISIBLE_EDGE),
         ),
         y: Math.max(
           hasFooter ? top - GAP - rect.height + VISIBLE_EDGE : top - GAP,
-          Math.min(requested.y, top - GAP + height - VISIBLE_EDGE)
-        )
+          Math.min(requested.y, top - GAP + height - VISIBLE_EDGE),
+        ),
       };
       point.current = current;
       node.style.left = `${current.x}px`;
@@ -154,19 +154,19 @@ export function FloatingPanel({
           ? "left"
           : current.x + rect.width > left - GAP + width
             ? "right"
-            : undefined
+            : undefined,
       );
       const visibleTop = Math.max(0, top - GAP - current.y);
       const visibleBottom = Math.min(
         rect.height,
-        top - GAP + height - current.y
+        top - GAP + height - current.y,
       );
       node.style.setProperty(
         "--v3-content-window-edge-top",
-        `${(visibleTop + visibleBottom - 32) / 2}px`
+        `${(visibleTop + visibleBottom - 32) / 2}px`,
       );
     },
-    [centered, hasFooter]
+    [centered, hasFooter],
   );
 
   useLayoutEffect(() => {
@@ -224,7 +224,7 @@ export function FloatingPanel({
       drag.current = {
         id: event.pointerId,
         start: { x: event.clientX, y: event.clientY },
-        origin: point.current
+        origin: point.current,
       };
       event.currentTarget.setPointerCapture(event.pointerId);
     },
@@ -234,7 +234,7 @@ export function FloatingPanel({
       event.preventDefault();
       place({
         x: active.origin.x + event.clientX - active.start.x,
-        y: active.origin.y + event.clientY - active.start.y
+        y: active.origin.y + event.clientY - active.start.y,
       });
     },
     onPointerUp: finishDrag,
@@ -247,16 +247,16 @@ export function FloatingPanel({
         ArrowLeft: { x: -step, y: 0 },
         ArrowRight: { x: step, y: 0 },
         ArrowUp: { x: 0, y: -step },
-        ArrowDown: { x: 0, y: step }
+        ArrowDown: { x: 0, y: step },
       };
       const move = moves[event.key];
       if (!move || !point.current) return;
       event.preventDefault();
       place({
         x: point.current.x + move.x,
-        y: point.current.y + move.y
+        y: point.current.y + move.y,
       });
-    }
+    },
   };
 
   return createPortal(
@@ -352,6 +352,6 @@ export function FloatingPanel({
         </button>
       </section>
     </OverlayLayer.Provider>,
-    document.body
+    document.body,
   );
 }

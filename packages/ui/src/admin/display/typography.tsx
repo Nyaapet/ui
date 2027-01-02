@@ -8,7 +8,7 @@ import {
   type ComponentPropsWithoutRef,
   type ElementType,
   type Ref,
-  type ReactNode
+  type ReactNode,
 } from "react";
 
 import { copyText } from "../../lib/clipboard";
@@ -56,7 +56,7 @@ function TextBlock({
   const textRef = useRef<HTMLSpanElement>(null);
   useImperativeHandle(forwardedRef, () => ref.current!, [Component]);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">(
-      "idle"
+      "idle",
     ),
     [editing, setEditing] = useState(false),
     [draft, setDraft] = useState("");
@@ -70,7 +70,7 @@ function TextBlock({
     if (!el || !onEllipsis) return;
     const measure = () =>
       onEllipsis(
-        el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight
+        el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight,
       );
     measure();
     const ro = new ResizeObserver(measure);
@@ -103,7 +103,7 @@ function TextBlock({
         display: "-webkit-box",
         WebkitLineClamp: rows,
         WebkitBoxOrient: "vertical" as const,
-        whiteSpace: "normal"
+        whiteSpace: "normal",
       }
     : undefined;
   return (
@@ -114,7 +114,7 @@ function TextBlock({
       className={`ui-typography ${type ? `ui-typography-${type}` : ""} ${separateActions ? "ui-typography-with-actions" : ellipsis ? "ui-typography-ellipsis" : ""} ${className}`}
       style={{
         ...(!separateActions && clamp),
-        ...style
+        ...style,
       }}
     >
       {editing ? (
@@ -155,7 +155,7 @@ function TextBlock({
               editable.text ??
                 (typeof children === "string"
                   ? children
-                  : (ref.current?.textContent ?? ""))
+                  : (ref.current?.textContent ?? "")),
             );
             setEditing(true);
           }}
@@ -176,7 +176,7 @@ function TextBlock({
               value ??
                 textRef.current?.textContent ??
                 ref.current?.textContent ??
-                ""
+                "",
             );
             setCopyState(ok ? "copied" : "failed");
           }}
@@ -208,7 +208,7 @@ export const Typography = {
       as={`h${level}`}
       className={`ui-typography-h${level} ${props.className ?? ""}`}
     />
-  )
+  ),
 };
 
 interface CopyableTextProps {
@@ -228,7 +228,7 @@ export function CopyableText({
   value,
   ellipsis,
   tooltips,
-  placeholder = "-"
+  placeholder = "-",
 }: CopyableTextProps) {
   if (!value) return <>{placeholder}</>;
   const maxWidth = typeof ellipsis === "number" ? ellipsis : undefined;

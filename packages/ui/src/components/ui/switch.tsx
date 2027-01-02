@@ -4,7 +4,7 @@ import * as SwitchPrimitive from "@radix-ui/react-switch";
 import {
   forwardRef,
   type ComponentPropsWithoutRef,
-  type ComponentRef
+  type ComponentRef,
 } from "react";
 import { cn } from "../../lib/cn";
 import "./switch.css";

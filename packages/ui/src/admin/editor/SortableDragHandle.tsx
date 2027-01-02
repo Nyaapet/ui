@@ -16,7 +16,7 @@ export function SortableDragHandle({
   singleItemTitle,
   sorting,
   index,
-  dragImageSelector
+  dragImageSelector,
 }: {
   help?: string;
   label: string;

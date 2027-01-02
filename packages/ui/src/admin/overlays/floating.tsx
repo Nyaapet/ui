@@ -2,15 +2,15 @@ import Trigger, {
   type ActionType,
   type AlignType,
   type TriggerRef,
-  type BuildInPlacements
+  type BuildInPlacements,
 } from "@rc-component/trigger";
 import { useInterfaceTranslation } from "../i18n/react";
 import RcMenu, {
-  type MenuProps as HeadlessMenuProps
+  type MenuProps as HeadlessMenuProps,
 } from "@rc-component/menu";
 import {
   placements as menuPlacements,
-  placementsRtl as menuPlacementsRtl
+  placementsRtl as menuPlacementsRtl,
 } from "@rc-component/menu/es/placements";
 import {
   cloneElement,
@@ -24,7 +24,7 @@ import {
   type CSSProperties,
   type Key,
   type ReactElement,
-  type ReactNode
+  type ReactNode,
 } from "react";
 import { OverlayLayer } from "./dialog";
 import { useAdminDisabled } from "../context";
@@ -49,13 +49,13 @@ for (const [name, points] of [
   ["topLeft", ["bl", "tl"]],
   ["topRight", ["br", "tr"]],
   ["bottomLeft", ["tl", "bl"]],
-  ["bottomRight", ["tr", "br"]]
+  ["bottomRight", ["tr", "br"]],
 ] as const)
   placements[name] = {
     points: [...points],
     // 间距计入浮层 padding，贴边平移时不再额外移出视口。
     offset: [0, 0],
-    overflow: { adjustX: true, adjustY: true, shiftX: 8, shiftY: 8 }
+    overflow: { adjustX: true, adjustY: true, shiftX: 8, shiftY: 8 },
   };
 
 // A menu or interactive popup inside a modal must stay inside its focus boundary.
@@ -100,7 +100,7 @@ function Surface({
   overlayStyle,
   zIndex,
   styles,
-  classNames
+  classNames,
 }: SurfaceProps) {
   const { t } = useInterfaceTranslation();
   const parent = useContext(OverlayLayer);
@@ -155,10 +155,10 @@ function Surface({
     const menu = triggerRef.current?.popupElement;
     const target =
       menu?.querySelector<HTMLElement>(
-        '[role="menuitemradio"][aria-checked="true"]:not([aria-disabled="true"])'
+        '[role="menuitemradio"][aria-checked="true"]:not([aria-disabled="true"])',
       ) ??
       menu?.querySelector<HTMLElement>(
-        ':is([role="menuitem"], [role="menuitemradio"]):not([aria-disabled="true"])'
+        ':is([role="menuitem"], [role="menuitemradio"]):not([aria-disabled="true"])',
       );
     target?.focus();
   };
@@ -192,10 +192,10 @@ function Surface({
                     keyboardMenu.current = true;
                     setOpen(true);
                   }
-                }
+                },
               }
-            : {})
-        }
+            : {}),
+        },
   );
   return (
     <Trigger
@@ -221,7 +221,7 @@ function Surface({
       popupStyle={{ ...overlayStyle, ...styles?.root }}
       popupClassName={[
         classNames?.root,
-        kind === "popconfirm" ? "ui-popconfirm" : ""
+        kind === "popconfirm" ? "ui-popconfirm" : "",
       ]
         .filter(Boolean)
         .join(" ")}
@@ -361,7 +361,7 @@ export function Popconfirm({
         () => {
           lock.current = false;
           setPending(false);
-        }
+        },
       );
     } else setOpen(false);
   };
@@ -443,7 +443,7 @@ function menuItems(items: MenuProps["items"]): HeadlessMenuProps["items"] {
       label,
       disabled: item.disabled,
       onClick: item.onClick,
-      className: item.danger ? "ui-menu-danger" : undefined
+      className: item.danger ? "ui-menu-danger" : undefined,
     };
     if (item.type === "group")
       return { ...common, type: "group", children: menuItems(item.children) };
@@ -451,7 +451,7 @@ function menuItems(items: MenuProps["items"]): HeadlessMenuProps["items"] {
       return {
         ...common,
         key: String(item.key),
-        children: menuItems(item.children) ?? []
+        children: menuItems(item.children) ?? [],
       };
     if (item.radioChecked !== undefined) {
       return {
@@ -463,7 +463,7 @@ function menuItems(items: MenuProps["items"]): HeadlessMenuProps["items"] {
           if (event.key !== " ") return;
           event.preventDefault();
           if (!event.repeat) event.currentTarget.click();
-        }
+        },
       };
     }
     return common;
@@ -482,9 +482,9 @@ export function Menu({
       name,
       {
         ...placement,
-        overflow: { ...placement.overflow, shiftX: true, shiftY: true }
-      }
-    ])
+        overflow: { ...placement.overflow, shiftX: true, shiftY: true },
+      },
+    ]),
   );
   return (
     <RcMenu

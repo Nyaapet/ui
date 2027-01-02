@@ -13,7 +13,7 @@ import {
   SortableTabs,
   useSortableRows,
   ComparisonReader,
-  ReviewDirectory
+  ReviewDirectory,
 } from "./index";
 
 it("步骤栏只对可达的其他步骤发出切换", () => {
@@ -26,10 +26,10 @@ it("步骤栏只对可达的其他步骤发出切换", () => {
       items={[
         { key: "start", title: "开始", completed: true },
         { key: "edit", title: "编辑" },
-        { key: "finish", title: "发布", disabled: true }
+        { key: "finish", title: "发布", disabled: true },
       ]}
       onChange={change}
-    />
+    />,
   );
   fireEvent.click(screen.getByText("编辑"));
   fireEvent.click(screen.getByRole("button", { name: "发布" }));
@@ -55,7 +55,7 @@ it("折叠时保留未提交输入，键盘与按钮都可以切换", () => {
   render(<Example />);
   fireEvent.change(screen.getByRole("textbox"), { target: { value: "草稿" } });
   fireEvent.keyDown(screen.getByText("内容").closest('[role="button"]')!, {
-    key: "Enter"
+    key: "Enter",
   });
   expect(screen.queryByRole("textbox")).toBeNull();
   fireEvent.click(screen.getByText("展开"));
@@ -68,13 +68,13 @@ it("排序手柄的方向键只改变顺序，不切换标签", () => {
     const items = ["一", "二"].map((key) => ({
       key,
       label: key,
-      children: key + "内容"
+      children: key + "内容",
     }));
     const sorting = useSortableRows({
       items,
       scopeId: "test",
       dragType: "application/x-sort",
-      onChange: (next) => order(next.map((t) => t.key))
+      onChange: (next) => order(next.map((t) => t.key)),
     });
     return (
       <SortableTabs
@@ -87,7 +87,7 @@ it("排序手柄的方向键只改变顺序，不切换标签", () => {
   }
   render(<Example />);
   fireEvent.keyDown(screen.getByRole("button", { name: "拖动一" }), {
-    key: "ArrowDown"
+    key: "ArrowDown",
   });
   expect(order).toHaveBeenCalledWith(["二", "一"]);
   expect(change).not.toHaveBeenCalled();
@@ -100,13 +100,13 @@ it("对照时保留选中项，返回后方向键仍循环切换", () => {
         id,
         title: id,
         excerpt: id + "摘要",
-        detail: id + "详情"
+        detail: id + "详情",
       }))}
       comparison="临时内容"
-    />
+    />,
   );
   fireEvent.keyDown(screen.getByRole("tab", { name: /甲/ }), {
-    key: "ArrowUp"
+    key: "ArrowUp",
   });
   expect(screen.getByRole("tabpanel")).toHaveTextContent("乙详情");
   fireEvent.click(screen.getByText("对照"));
@@ -122,7 +122,7 @@ it("核对目录空结果禁用翻页，恢复后按条目 id 选择", () => {
     search: "",
     onSearch: vi.fn(),
     onSelect: choose,
-    activeId: "a"
+    activeId: "a",
   };
   const view = render(<ReviewDirectory {...props} items={[]} />);
   expect(screen.getByText("下一项").closest("button")).toBeDisabled();
@@ -131,9 +131,9 @@ it("核对目录空结果禁用翻页，恢复后按条目 id 选择", () => {
       {...props}
       items={[
         { id: "a", index: 1, title: "甲" },
-        { id: "b", index: 5, title: "乙" }
+        { id: "b", index: 5, title: "乙" },
       ]}
-    />
+    />,
   );
   fireEvent.click(screen.getByText("下一项"));
   expect(choose).toHaveBeenCalledWith("b");
@@ -145,8 +145,8 @@ it("目录排序可撤销，撤销保留后来修改的内容，筛选中不允�
       Array.from("一二三四五六七八", (id, index) => ({
         id,
         title: id,
-        index: index + 1
-      }))
+        index: index + 1,
+      })),
     );
     return (
       <>
@@ -161,8 +161,8 @@ it("目录排序可撤销，撤销保留后来修改的内容，筛选中不允�
           onClick={() =>
             setItems((old) =>
               old.map((row) =>
-                row.id === "一" ? { ...row, title: "新标题" } : row
-              )
+                row.id === "一" ? { ...row, title: "新标题" } : row,
+              ),
             )
           }
         >
@@ -201,11 +201,11 @@ it("常显筛选按原顺序保留字段，操作区仍由外层表单控制", (
           <option>全部</option>
         </select>
       </SearchFilters>
-    </form>
+    </form>,
   );
   expect(screen.getAllByRole("button")).toHaveLength(1);
   fireEvent.change(screen.getByRole("textbox", { name: "关键词" }), {
-    target: { value: "draft" }
+    target: { value: "draft" },
   });
   fireEvent.click(screen.getByRole("button", { name: "查询" }));
   expect(submit).toHaveBeenCalledExactlyOnceWith("draft");
@@ -229,7 +229,7 @@ it("高级筛选收起后保留输入，切换不触发表单提交", () => {
   render(<Example />);
   fireEvent.click(screen.getByText("更多筛选"));
   fireEvent.change(screen.getByRole("textbox"), {
-    target: { value: "待核对" }
+    target: { value: "待核对" },
   });
   fireEvent.click(screen.getByText("收起筛选"));
   expect(screen.queryByRole("textbox")).toBeNull();
@@ -282,7 +282,7 @@ it("独立工作区在表单末尾为吸底栏预留实测高度", () => {
       <EditorLayout heading="编辑" steps={null}>
         <input aria-label="最后一项" />
         <EditorActions>保存</EditorActions>
-      </EditorLayout>
+      </EditorLayout>,
     );
     const main = screen.getByRole("main");
     expect(main.lastElementChild).toHaveStyle({ height: "82px" });
@@ -297,17 +297,17 @@ it("独立工作区在表单末尾为吸底栏预留实测高度", () => {
 it("排序标签只传列表与 onReorder 即可使用，保留调用方的自定义字段", () => {
   const items = [
     { key: "enabled", label: "开启", code: 12 },
-    { key: "paused", label: "暂停", code: 37 }
+    { key: "paused", label: "暂停", code: 37 },
   ];
   const changed = vi.fn();
   render(
     <SortableTabs
       items={items}
       onReorder={(rows) => changed(rows.map((row) => row.code))}
-    />
+    />,
   );
   fireEvent.keyDown(screen.getByRole("button", { name: "拖动开启" }), {
-    key: "ArrowDown"
+    key: "ArrowDown",
   });
   expect(changed).toHaveBeenCalledExactlyOnceWith([37, 12]);
 });
@@ -325,7 +325,7 @@ it("分区标题与操作区独立，操作其他按钮不触发折叠", () => {
       extra={<button onClick={act}>复制</button>}
     >
       正文
-    </EditorSection>
+    </EditorSection>,
   );
   const title = screen.getByRole("button", { name: "内容" });
   fireEvent.click(screen.getByRole("button", { name: "复制" }));
@@ -348,10 +348,10 @@ it("通用编辑器吸底操作只覆盖正文，侧栏不需要业务类名", (
     render(
       <EditorLayout heading="编辑" steps={null} sidebar={<aside>目录</aside>}>
         <EditorActions>保存修改</EditorActions>
-      </EditorLayout>
+      </EditorLayout>,
     );
     expect(
-      screen.getByText("保存修改").closest(".v3-step-actions")
+      screen.getByText("保存修改").closest(".v3-step-actions"),
     ).toHaveStyle({ left: "251px", width: "530px" });
   } finally {
     rect.mockRestore();

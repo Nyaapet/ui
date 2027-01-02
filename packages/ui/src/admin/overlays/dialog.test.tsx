@@ -14,10 +14,10 @@ it("抽屉在标题旁展示作用范围，完成与关闭共用一次退出回�
       onClose={close}
     >
       内容
-    </Drawer>
+    </Drawer>,
   );
   expect(
-    screen.getByRole("dialog", { name: "语法结构 名词 · 英式英语" })
+    screen.getByRole("dialog", { name: "语法结构 名词 · 英式英语" }),
   ).toBeVisible();
   expect(screen.queryByRole("button", { name: "关闭" })).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "完成" }));
@@ -39,7 +39,7 @@ it("自定义操作可接管抽屉退出，取消不会触发完成或底部保�
       footer={<button onClick={save}>保存</button>}
     >
       <input aria-label="名称" />
-    </Drawer>
+    </Drawer>,
   );
   expect(screen.queryByRole("button", { name: "关闭" })).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "取消" }));
@@ -61,29 +61,29 @@ it.each(["modal", "drawer"] as const)(
         <Drawer open title="详情" onClose={close}>
           内容
         </Drawer>
-      )
+      ),
     );
     const button = screen.getByRole("button", { name: "关闭" });
     fireEvent.click(button);
     expect(close).toHaveBeenCalledOnce();
-  }
+  },
 );
 it("弹窗保留调用方提供的关闭名称及隐藏关闭按钮设置", () => {
   const view = render(
     <Modal open title="详情" closable={{ "aria-label": "关闭词条详情" }}>
       内容
-    </Modal>
+    </Modal>,
   );
   expect(
-    screen.getByRole("button", { name: "关闭词条详情" })
+    screen.getByRole("button", { name: "关闭词条详情" }),
   ).toBeInTheDocument();
   view.rerender(
     <Modal open title="详情" closable={false}>
       内容
-    </Modal>
+    </Modal>,
   );
   expect(
-    screen.queryByRole("button", { name: /关闭/ })
+    screen.queryByRole("button", { name: /关闭/ }),
   ).not.toBeInTheDocument();
 });
 
@@ -138,7 +138,7 @@ it("直接卸载嵌套弹层时逐级回焦，不影响原列表的滚动位置"
   render(
     <StrictMode>
       <Example />
-    </StrictMode>
+    </StrictMode>,
   );
   const click = (b: HTMLElement) => {
     b.focus();
@@ -185,5 +185,5 @@ it.each(["指定焦点", "关闭回焦", "无蒙层", "触发器卸载"] as cons
     if (mode === "指定焦点") screen.getByText("目标").focus();
     await Promise.resolve();
     expect(restore).not.toHaveBeenCalled();
-  }
+  },
 );

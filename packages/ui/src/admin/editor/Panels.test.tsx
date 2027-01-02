@@ -6,13 +6,13 @@ it("完成清单分项独立展开，收起时保留编辑内容", () => {
     <ProgressChecklist
       items={[
         { key: "a", label: "草稿", details: <input aria-label="标题" /> },
-        { key: "b", label: "审核", completed: true, details: "已核对" }
+        { key: "b", label: "审核", completed: true, details: "已核对" },
       ]}
-    />
+    />,
   );
   fireEvent.click(screen.getByText("草稿"));
   fireEvent.change(screen.getByLabelText("标题"), {
-    target: { value: "保留" }
+    target: { value: "保留" },
   });
   fireEvent.click(screen.getByText("审核"));
   fireEvent.click(screen.getByText("草稿"));
@@ -26,7 +26,7 @@ it("浮窗可用键盘移动、折叠保留输入、Esc 关闭", () => {
   render(
     <FloatingPanel title="检查" onClose={close}>
       <input aria-label="备注" />
-    </FloatingPanel>
+    </FloatingPanel>,
   );
   const dialog = screen.getByRole("dialog", { name: "检查" });
   const handle = screen.getByRole("button", { name: "拖动检查" });
@@ -46,13 +46,13 @@ it("浮窗滚动后收起再展开保留位置，并标记滚动边界", () => {
   render(
     <FloatingPanel title="滚动" onClose={vi.fn()}>
       <div>长内容</div>
-    </FloatingPanel>
+    </FloatingPanel>,
   );
   const body = document.querySelector<HTMLElement>(".v3-content-window-body")!;
   Object.defineProperties(body, {
     clientHeight: { configurable: true, value: 300 },
     scrollHeight: { configurable: true, value: 900 },
-    scrollTop: { configurable: true, writable: true, value: 120 }
+    scrollTop: { configurable: true, writable: true, value: 120 },
   });
   fireEvent.scroll(body);
   expect(body.dataset.scrollState).toBe("middle");
@@ -70,9 +70,9 @@ it("清单无明细时不伪装为可展开按钮，数字零可作为明细", (
     <ProgressChecklist
       items={[
         { key: "constructor", label: "无明细" },
-        { key: "zero", label: "统计", details: 0 }
+        { key: "zero", label: "统计", details: 0 },
       ]}
-    />
+    />,
   );
   expect(screen.queryByRole("button", { name: "无明细" })).toBeNull();
   expect(screen.queryByText("0")).toBeNull();
@@ -87,13 +87,13 @@ it("无底栏浮窗向上移动后仍可拖动标题栏", () => {
     render(
       <FloatingPanel title="笔记" onClose={vi.fn()}>
         内容
-      </FloatingPanel>
+      </FloatingPanel>,
     );
     const handle = screen.getByRole("button", { name: "拖动笔记" });
     for (let i = 0; i < 23; i++)
       fireEvent.keyDown(handle, { key: "ArrowUp", shiftKey: true });
     expect(
-      parseFloat(screen.getByRole("dialog").style.top)
+      parseFloat(screen.getByRole("dialog").style.top),
     ).toBeGreaterThanOrEqual(0);
   } finally {
     rect.mockRestore();

@@ -4,7 +4,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  type ReactNode
+  type ReactNode,
 } from "react";
 import { ChevronRight, FileText, List } from "lucide-react";
 import { Button, Card } from "../display";
@@ -23,7 +23,7 @@ export function ComparisonReader({
   title,
   summary,
   comparison,
-  labels = {}
+  labels = {},
 }: {
   items: readonly ComparisonItem[];
   title: string;
@@ -42,7 +42,7 @@ export function ComparisonReader({
   const tabs = useRef<Array<HTMLButtonElement | null>>([]);
   const index = Math.max(
     0,
-    matches.findIndex((m) => m.id === selected)
+    matches.findIndex((m) => m.id === selected),
   );
   const current = matches[index];
   // 只调整目录自己的滚动位置，避免把整个编辑页面带走。
@@ -110,7 +110,7 @@ export function ComparisonReader({
                       ArrowDown: i + 1,
                       ArrowUp: i - 1,
                       Home: 0,
-                      End: matches.length - 1
+                      End: matches.length - 1,
                     }[e.key];
                     if (to === undefined) return;
                     e.preventDefault();

@@ -8,7 +8,7 @@ import {
   Radio,
   Segmented,
   Slider,
-  Switch
+  Switch,
 } from "./Choice";
 import { AdminControls } from "../context";
 import { Modal } from "../overlays/dialog";
@@ -28,7 +28,7 @@ it("保留布尔、数字值与受控回显，同一选项不会重复通知", (
   expect(change.mock.lastCall![0].target).toEqual({
     value: 0,
     checked: true,
-    name: "source"
+    name: "source",
   });
   expect(screen.getByRole("radio", { name: "否" })).toBeChecked();
   rerender(view(0));
@@ -63,18 +63,18 @@ it("键盘在组内切换并跳过禁用项，原生表单提交所选值且 Ent
   expect(screen.getByRole("radio", { name: "Azure IPA" })).toHaveFocus();
   await user.keyboard("{ArrowRight>}");
   await waitFor(() =>
-    expect(screen.getByRole("radio", { name: "词形拼写" })).toBeChecked()
+    expect(screen.getByRole("radio", { name: "词形拼写" })).toBeChecked(),
   );
   expect(screen.getByRole("radio", { name: "词形拼写" })).toHaveFocus();
   await user.keyboard("{/ArrowRight}");
   expect(
-    new FormData(screen.getByRole("form") as HTMLFormElement).get("source")
+    new FormData(screen.getByRole("form") as HTMLFormElement).get("source"),
   ).toBe("spelling");
   await user.keyboard("{Enter}");
   expect(submit).not.toHaveBeenCalled();
   await user.keyboard("{ArrowRight>}");
   await waitFor(() =>
-    expect(screen.getByRole("radio", { name: "Azure IPA" })).toBeChecked()
+    expect(screen.getByRole("radio", { name: "Azure IPA" })).toBeChecked(),
   );
   await user.keyboard("{/ArrowRight}");
 });
@@ -96,7 +96,7 @@ it("按钮组外框与独立 Radio 标签均可点击，并继承表单禁用状
   fireEvent.click(
     screen
       .getByRole("radio", { name: "美式" })
-      .closest(".ui-radio-button-wrapper")!
+      .closest(".ui-radio-button-wrapper")!,
   );
   expect(screen.getByRole("radio", { name: "美式" })).toBeChecked();
   fireEvent.click(screen.getByText("独立单选"));
@@ -108,7 +108,7 @@ it("按钮组外框与独立 Radio 标签均可点击，并继承表单禁用状
   fireEvent.click(
     screen
       .getByRole("radio", { name: "英式" })
-      .closest(".ui-radio-button-wrapper")!
+      .closest(".ui-radio-button-wrapper")!,
   );
   expect(change).toHaveBeenCalledTimes(2);
 });
@@ -211,10 +211,10 @@ it("复选框支持半选、键盘及原生表单值，每次切换只通知一�
   expect(change.mock.calls[0]![0].target).toEqual({
     checked: true,
     value: 0,
-    name: "setting"
+    name: "setting",
   });
   expect(
-    new FormData(screen.getByRole("form") as HTMLFormElement).get("setting")
+    new FormData(screen.getByRole("form") as HTMLFormElement).get("setting"),
   ).toBe("0");
   expect(submit).not.toHaveBeenCalled();
   await user.click(screen.getByText("保存设置"));
@@ -279,7 +279,7 @@ it("开关通过键盘切换并保留表单值，请求中禁止重复切换", a
   expect(control).toBeChecked();
   expect(change).toHaveBeenLastCalledWith(true);
   expect(
-    new FormData(screen.getByRole("form") as HTMLFormElement).get("notify")
+    new FormData(screen.getByRole("form") as HTMLFormElement).get("notify"),
   ).toBe("on");
   rerender(<Example loading />);
   expect(control).toBeDisabled();
@@ -300,7 +300,7 @@ it("分段选择用方向键跳过禁用项，回调与表单值保持原有类�
           options={[
             { value: 0, label: "左" },
             { value: 1, label: "中", disabled: true },
-            { value: 2, label: "右" }
+            { value: 2, label: "右" },
           ]}
           onChange={(next) => {
             change(next);
@@ -315,11 +315,11 @@ it("分段选择用方向键跳过禁用项，回调与表单值保持原有类�
   expect(screen.getByRole("radio", { name: "左" })).toHaveFocus();
   await user.keyboard("{ArrowRight}");
   await waitFor(() =>
-    expect(screen.getByRole("radio", { name: "右" })).toBeChecked()
+    expect(screen.getByRole("radio", { name: "右" })).toBeChecked(),
   );
   expect(change).toHaveBeenLastCalledWith(2);
   expect(
-    new FormData(screen.getByRole("form") as HTMLFormElement).get("position")
+    new FormData(screen.getByRole("form") as HTMLFormElement).get("position"),
   ).toBe("2");
   await user.click(screen.getByRole("radio", { name: "右" }));
   expect(change).toHaveBeenCalledOnce();
@@ -354,19 +354,19 @@ it("颜色弹层支持 HEX 和 RGB，非法输入不写入，Esc 关闭后返回
   expect(change).toHaveBeenLastCalledWith("#ff0011");
   expect(screen.getByRole("slider", { name: "主题色 R" })).toHaveAttribute(
     "aria-valuenow",
-    "255"
+    "255",
   );
   fireEvent.change(input, { target: { value: "#xx" } });
   fireEvent.blur(input);
   expect(screen.getByRole("alert")).toBeVisible();
   expect(change).toHaveBeenCalledOnce();
   fireEvent.keyDown(screen.getByRole("slider", { name: "主题色 R" }), {
-    key: "ArrowLeft"
+    key: "ArrowLeft",
   });
   expect(change).toHaveBeenLastCalledWith("#fe0011");
   await user.keyboard("{Escape}");
   await waitFor(() =>
-    expect(screen.queryByRole("dialog", { name: "主题色" })).toBeNull()
+    expect(screen.queryByRole("dialog", { name: "主题色" })).toBeNull(),
   );
   expect(trigger).toHaveFocus();
   expect(cancelModal).not.toHaveBeenCalled();

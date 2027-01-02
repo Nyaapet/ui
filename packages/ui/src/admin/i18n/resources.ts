@@ -11,7 +11,7 @@ const zhHans = {
     copy: "复制",
     copied: "已复制",
     copyFailed: "复制失败，点击重试",
-    editVoice: "语音编辑"
+    editVoice: "语音编辑",
   },
   status: { loading: "加载中…", noData: "暂无数据", notEntered: "未填写" },
   controls: {
@@ -47,12 +47,12 @@ const zhHans = {
     zoomIn: "放大",
     imagePreview: "图片预览",
     required: "请填写${label}",
-    whitespace: "${label}不能只包含空格"
+    whitespace: "${label}不能只包含空格",
   },
   pagination: {
     page: "第 {{page}} 页",
-    item_count_other: "共 {{count}} 项"
-  }
+    item_count_other: "共 {{count}} 项",
+  },
 };
 
 const zhHant = {
@@ -68,7 +68,7 @@ const zhHant = {
     copy: "複製",
     copied: "已複製",
     copyFailed: "複製失敗，點擊重試",
-    editVoice: "語音編輯"
+    editVoice: "語音編輯",
   },
   status: { loading: "載入中…", noData: "暫無資料", notEntered: "未填寫" },
   controls: {
@@ -104,12 +104,12 @@ const zhHant = {
     zoomIn: "放大",
     imagePreview: "圖片預覽",
     required: "請填寫${label}",
-    whitespace: "${label}不能只包含空格"
+    whitespace: "${label}不能只包含空格",
   },
   pagination: {
     page: "第 {{page}} 頁",
-    item_count_other: "共 {{count}} 項"
-  }
+    item_count_other: "共 {{count}} 項",
+  },
 };
 
 const en = {
@@ -125,7 +125,7 @@ const en = {
     copy: "Copy",
     copied: "Copied",
     copyFailed: "Copy failed. Try again.",
-    editVoice: "Edit voice"
+    editVoice: "Edit voice",
   },
   status: { loading: "Loading…", noData: "No data", notEntered: "Not entered" },
   controls: {
@@ -161,13 +161,13 @@ const en = {
     zoomIn: "Zoom in",
     imagePreview: "Image preview",
     required: "Enter ${label}",
-    whitespace: "${label} cannot contain only spaces"
+    whitespace: "${label} cannot contain only spaces",
   },
   pagination: {
     page: "Page {{page}}",
     item_count_one: "{{count}} item",
-    item_count_other: "{{count}} items"
-  }
+    item_count_other: "{{count}} items",
+  },
 };
 
 /** 英美共用基础英文，地区资源只放实际差异；实例初始化时复制，避免跨请求修改。 */
@@ -176,5 +176,5 @@ export const interfaceResources = {
   "zh-Hant": { common: zhHant },
   en: { common: en },
   "en-GB": { common: {} },
-  "en-US": { common: {} }
+  "en-US": { common: {} },
 };

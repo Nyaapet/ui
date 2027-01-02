@@ -6,7 +6,7 @@ import * as SliderPrimitive from "@radix-ui/react-slider";
 import {
   forwardRef,
   type ComponentPropsWithoutRef,
-  type ComponentRef
+  type ComponentRef,
 } from "react";
 import { cn } from "../../lib/cn";
 import "./slider.css";

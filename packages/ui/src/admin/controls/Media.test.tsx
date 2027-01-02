@@ -6,15 +6,15 @@ import {
   ImageStrip,
   AudioPlayButton,
   HighlightedText,
-  createHighlightPattern
+  createHighlightPattern,
 } from "./index";
 
 it("搜索高亮全部匹配，输入按字面值处理", () => {
   const { container } = render(
-    <HighlightedText query="C++">{"C++ 和 c++ 不是 C"}</HighlightedText>
+    <HighlightedText query="C++">{"C++ 和 c++ 不是 C"}</HighlightedText>,
   );
   expect(
-    Array.from(container.querySelectorAll("mark"), (n) => n.textContent)
+    Array.from(container.querySelectorAll("mark"), (n) => n.textContent),
   ).toEqual(["C++", "c++"]);
   expect(createHighlightPattern("[")?.test("a[b")).toBe(true);
 });
@@ -64,10 +64,10 @@ it("缩略图用稳定标识移除，缺图不提供预览", () => {
     <ImageStrip
       items={[
         { id: "one", name: "甲", src: "data:image/png;base64,AA==" },
-        { id: "two", name: "乙" }
+        { id: "two", name: "乙" },
       ]}
       onRemove={remove}
-    />
+    />,
   );
   expect(screen.queryByRole("button", { name: "预览乙" })).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "移除甲" }));
@@ -79,11 +79,11 @@ it("正则无需捕获组，多个捕获组也不重复原文或改变 lastIndex
   const pattern = /(o)(ne)/gi;
   pattern.lastIndex = 3;
   const view = render(
-    <HighlightedText query={/one/i}>{source}</HighlightedText>
+    <HighlightedText query={/one/i}>{source}</HighlightedText>,
   );
   expect(view.container.textContent).toBe(source);
   expect(
-    Array.from(view.container.querySelectorAll("mark"), (el) => el.textContent)
+    Array.from(view.container.querySelectorAll("mark"), (el) => el.textContent),
   ).toEqual(["one", "ONE"]);
   view.rerender(<HighlightedText query={pattern}>{source}</HighlightedText>);
   expect(view.container.textContent).toBe(source);

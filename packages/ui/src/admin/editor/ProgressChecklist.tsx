@@ -8,7 +8,7 @@ export function ProgressChecklist({
   items,
   currentKey,
   showCompletionIcon = true,
-  labels
+  labels,
 }: {
   items: readonly {
     key: string;
@@ -65,7 +65,7 @@ export function ProgressChecklist({
                   ? undefined
                   : () =>
                       setExpanded((current) =>
-                        new Map(current).set(row.key, !current.get(row.key))
+                        new Map(current).set(row.key, !current.get(row.key)),
                       )
               }
               title={row.statusDescription}

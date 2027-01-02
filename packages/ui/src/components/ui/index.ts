@@ -7,7 +7,7 @@ export {
   CardFooter,
   CardTitle,
   CardDescription,
-  CardContent
+  CardContent,
 } from "./card";
 export { Input } from "./input";
 export { EmptyState } from "./empty-state";
@@ -24,7 +24,7 @@ export {
   PopoverAnchor,
   PopoverArrow,
   PopoverContent,
-  PopoverClose
+  PopoverClose,
 } from "./popover";
 export {
   DropdownMenu,
@@ -32,12 +32,12 @@ export {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator
+  DropdownMenuSeparator,
 } from "./dropdown-menu";
 export {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue
+  SelectValue,
 } from "./select";

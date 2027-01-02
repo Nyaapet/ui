@@ -47,7 +47,7 @@ export function DisclosurePanel({
   id,
   className = "",
   innerClassName,
-  unmountOnClose = false
+  unmountOnClose = false,
 }: {
   open: boolean;
   children: ReactNode;

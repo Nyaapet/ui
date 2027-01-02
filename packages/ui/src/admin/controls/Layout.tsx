@@ -7,7 +7,7 @@ export function SplitPane({
   children,
   className = "",
   align = "stretch",
-  sideWidth
+  sideWidth,
 }: {
   aside?: ReactNode;
   side?: "start" | "end";
@@ -95,7 +95,7 @@ export function SettingRow({
   htmlFor,
   children,
   action,
-  className = ""
+  className = "",
 }: {
   title: ReactNode;
   description?: ReactNode;

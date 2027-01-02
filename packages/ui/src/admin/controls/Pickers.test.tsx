@@ -6,7 +6,7 @@ import { CheckList, CheckListPicker, ChoiceBar } from "./Pickers";
 
 const options = [
   { value: 1, label: "设计" },
-  { value: 2, label: "研发" }
+  { value: 2, label: "研发" },
 ];
 
 it("复选弹层按受控值显示标签、半选和全选，清空后显示占位内容", async () => {
@@ -49,7 +49,7 @@ it("选项缺失时保留原有值并锁定选择，避免覆盖不可用项", (
       value={[1, 3]}
       onChange={onChange}
       unavailableText="已下线"
-    />
+    />,
   );
   const trigger = screen.getByRole("button", { name: "范围" });
   expect(trigger).toHaveAccessibleDescription("设计, 已下线");
@@ -68,18 +68,18 @@ it("计数按钮保留零值和原始选项类型，禁用项不会触发回调"
       options={[
         { value: 0, label: "全部" },
         { value: 1, label: "待办", count: 2 },
-        { value: 2, label: "归档", count: 0, disabled: true }
+        { value: 2, label: "归档", count: 0, disabled: true },
       ]}
-    />
+    />,
   );
   expect(
-    screen.getByRole("button", { name: "全部", pressed: true })
+    screen.getByRole("button", { name: "全部", pressed: true }),
   ).toBeEnabled();
   fireEvent.click(
-    screen.getByRole("button", { name: "归档 · 0", pressed: false })
+    screen.getByRole("button", { name: "归档 · 0", pressed: false }),
   );
   fireEvent.click(
-    screen.getByRole("button", { name: "待办 · 2", pressed: false })
+    screen.getByRole("button", { name: "待办 · 2", pressed: false }),
   );
   expect(onChange).toHaveBeenCalledExactlyOnceWith(1);
 });
@@ -94,7 +94,7 @@ it("复选弹层和计数按钮都遵守父级禁用态", () => {
         value={[]}
         onChange={vi.fn()}
       />
-    </AdminControls>
+    </AdminControls>,
   );
   expect(screen.getByRole("button", { name: "设计" })).toBeDisabled();
   expect(screen.getByRole("button", { name: "团队" })).toBeDisabled();

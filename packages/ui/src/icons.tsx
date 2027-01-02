@@ -45,9 +45,9 @@ export const Check = createIcon("Check", <path d="M4 12.2 9.55 18 20 5.7" />);
 export const Minus = createIcon("Minus", <path d="M3.6 12h16.8" />);
 export const ChevronDown = createIcon(
   "ChevronDown",
-  <path d="M4.6 8.4 12 15.8l7.4-7.4" />
+  <path d="M4.6 8.4 12 15.8l7.4-7.4" />,
 );
 export const CircleIcon = createIcon(
   "CircleIcon",
-  <circle cx="12" cy="12" r="9.8" />
+  <circle cx="12" cy="12" r="9.8" />,
 );

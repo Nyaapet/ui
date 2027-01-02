@@ -48,7 +48,7 @@ it("失败提示保留业务原因，重试一次只触发一次回调", () => {
       description="连接中断"
       retryLabel="重新读取"
       onRetry={retry}
-    />
+    />,
   );
   expect(screen.getByRole("alert")).toHaveTextContent("连接中断");
   fireEvent.click(screen.getByRole("button", { name: "重新读取" }));

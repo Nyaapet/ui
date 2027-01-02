@@ -5,7 +5,7 @@ import {
   Info,
   LoaderCircle,
   TriangleAlert,
-  X
+  X,
 } from "lucide-react";
 import {
   createContext,
@@ -17,7 +17,7 @@ import {
   useRef,
   useState,
   type Key,
-  type ReactNode
+  type ReactNode,
 } from "react";
 import { createPortal, flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
@@ -29,7 +29,7 @@ const messageIcons = {
   error: CircleX,
   warning: TriangleAlert,
   info: Info,
-  loading: LoaderCircle
+  loading: LoaderCircle,
 } satisfies Record<NoticeKind, typeof Info>;
 interface NoticeConfig {
   key?: Key;
@@ -89,7 +89,7 @@ let sequence = 0;
 
 function MessageNotice({
   notice,
-  onClose
+  onClose,
 }: {
   notice: Notice;
   onClose: () => void;
@@ -146,7 +146,7 @@ function MessageNotice({
 function ConfirmationDialog({
   state,
   close,
-  remove
+  remove,
 }: {
   state: DialogState;
   close: () => void;
@@ -196,7 +196,7 @@ function ConfirmationDialog({
       afterOpenChange={(isOpen) => {
         if (isOpen && autoFocusButton) {
           const buttons = panel.current?.querySelectorAll<HTMLButtonElement>(
-            ".ui-modal-footer button"
+            ".ui-modal-footer button",
           );
           (autoFocusButton === "cancel"
             ? buttons?.[0]
@@ -238,7 +238,7 @@ function ConfirmationDialog({
       okButtonProps={{ ...okButtonProps, loading: busy }}
       cancelButtonProps={{
         ...cancelButtonProps,
-        disabled: busy || cancelButtonProps?.disabled
+        disabled: busy || cancelButtonProps?.disabled,
       }}
       afterClose={() => {
         remove();
@@ -252,7 +252,7 @@ function ConfirmationDialog({
 
 export function App({
   children,
-  message: defaults
+  message: defaults,
 }: {
   children?: ReactNode;
   message?: { duration?: number };
@@ -263,9 +263,9 @@ export function App({
   const closeDialog = useCallback(
     (id: number) =>
       setDialogs((list) =>
-        list.map((d) => (d.id === id ? { ...d, open: false } : d))
+        list.map((d) => (d.id === id ? { ...d, open: false } : d)),
       ),
-    []
+    [],
   );
   const api = useMemo<Feedback>(() => {
     const push = (notification: boolean, config: NoticeConfig) => {
@@ -273,13 +273,13 @@ export function App({
         duration: notification ? undefined : duration,
         ...config,
         notification,
-        id: config.key ?? ++sequence
+        id: config.key ?? ++sequence,
       };
       setNotices((list) => [
         ...list.filter(
-          (n) => n.notification !== notification || n.id !== notice.id
+          (n) => n.notification !== notification || n.id !== notice.id,
         ),
-        notice
+        notice,
       ]);
     };
     const destroy = (notification: boolean, key?: Key) =>
@@ -287,8 +287,8 @@ export function App({
         list.filter(
           (n) =>
             n.notification !== notification ||
-            (key !== undefined && n.id !== key)
-        )
+            (key !== undefined && n.id !== key),
+        ),
       );
     const show = (info: boolean, config: Confirmation) => {
       const id = ++sequence;
@@ -298,9 +298,9 @@ export function App({
         update: (changes: Partial<Confirmation>) =>
           setDialogs((list) =>
             list.map((d) =>
-              d.id === id ? { ...d, config: { ...d.config, ...changes } } : d
-            )
-          )
+              d.id === id ? { ...d, config: { ...d.config, ...changes } } : d,
+            ),
+          ),
       };
     };
     const notify =
@@ -314,13 +314,13 @@ export function App({
         info: notify("info"),
         loading: notify("loading"),
         open: (c) => push(false, c),
-        destroy: (key) => destroy(false, key)
+        destroy: (key) => destroy(false, key),
       },
       notification: {
         success: (c) => push(true, { type: "success", ...c }),
-        destroy: (key) => destroy(true, key)
+        destroy: (key) => destroy(true, key),
       },
-      modal: { confirm: (c) => show(false, c), error: (c) => show(true, c) }
+      modal: { confirm: (c) => show(false, c), error: (c) => show(true, c) },
     };
   }, [closeDialog, duration]);
   useLayoutEffect(() => {
@@ -366,7 +366,7 @@ export function App({
               </div>
             ))}
           </>,
-          document.body
+          document.body,
         )}
     </Context.Provider>
   );
@@ -404,9 +404,9 @@ function useMessage(): [MessageApi, ReactNode] {
       info: (...args) => sink.current?.info(...args),
       loading: (...args) => sink.current?.loading(...args),
       destroy: (key) => sink.current?.destroy(key),
-      open: (config) => sink.current?.open(config)
+      open: (config) => sink.current?.open(config),
     }),
-    []
+    [],
   );
   return current
     ? [current.message, null]
@@ -414,7 +414,7 @@ function useMessage(): [MessageApi, ReactNode] {
         local,
         <App key="feedback">
           <BindMessages sink={sink} />
-        </App>
+        </App>,
       ];
 }
 
@@ -428,18 +428,18 @@ export const message: MessageApi & {
   info: (...args) => staticApi().message.info(...args),
   loading: (...args) => staticApi().message.loading(...args),
   open: (config) => staticApi().message.open(config),
-  destroy: (key) => mounted.at(-1)?.message.destroy(key)
+  destroy: (key) => mounted.at(-1)?.message.destroy(key),
 };
 const fallback: Feedback = {
   message,
   modal: {
     confirm: (c) => staticApi().modal.confirm(c),
-    error: (c) => staticApi().modal.error(c)
+    error: (c) => staticApi().modal.error(c),
   },
   notification: {
     success: (c) => staticApi().notification.success(c),
-    destroy: (key) => mounted.at(-1)?.notification.destroy(key)
-  }
+    destroy: (key) => mounted.at(-1)?.notification.destroy(key),
+  },
 };
 App.useApp = function useApp() {
   return useContext(Context) ?? fallback;

@@ -14,7 +14,7 @@ export function FormField({
   label,
   children,
   hint,
-  error
+  error,
 }: FormFieldProps) {
   const message = error || hint;
 

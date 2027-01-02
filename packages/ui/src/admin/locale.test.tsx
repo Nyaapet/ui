@@ -20,7 +20,7 @@ it("切换每页条数时保留分页回调", async () => {
       observe() {}
       unobserve() {}
       disconnect() {}
-    }
+    },
   );
   const changed = vi.fn();
   render(
@@ -32,13 +32,13 @@ it("切换每页条数时保留分页回调", async () => {
         showSizeChanger
         onChange={changed}
       />
-    </InterfaceI18nProvider>
+    </InterfaceI18nProvider>,
   );
   fireEvent.mouseDown(screen.getByRole("combobox", { name: "每页条数" }));
   fireEvent.click(
     await screen.findByText("50 条/页", {
-      selector: ".ui-select-item-option-content"
-    })
+      selector: ".ui-select-item-option-content",
+    }),
   );
   expect(changed).toHaveBeenCalledWith(1, 50);
 });
@@ -89,12 +89,12 @@ it("切换语言更新控件和门户标签，保留输入、日期值与分页�
   );
   const view = render(content("en-GB"));
   expect(
-    screen.getByRole("button", { name: "Show password" })
+    screen.getByRole("button", { name: "Show password" }),
   ).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Clear" })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Page 2" })).toHaveAttribute(
     "aria-current",
-    "page"
+    "page",
   );
   expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
   view.rerender(content("zh-Hant"));
@@ -127,7 +127,7 @@ it("默认空状态随四语更新，调用方提供的原文和显式空描述�
     ["zh-Hans", "暂无数据"],
     ["zh-Hant", "暫無資料"],
     ["en-GB", "No data"],
-    ["en-US", "No data"]
+    ["en-US", "No data"],
   ] as const) {
     view.rerender(content(locale));
     expect(list).toHaveTextContent(label);

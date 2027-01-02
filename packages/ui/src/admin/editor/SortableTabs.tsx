@@ -5,7 +5,7 @@ import {
   useSortableRows,
   sortableRowClass,
   sortableTabOffset,
-  type SortableRowsController
+  type SortableRowsController,
 } from "./sortableRows";
 import { SortableDragHandle } from "./SortableDragHandle";
 import "./tabs.css";
@@ -38,7 +38,7 @@ type SortOptions<T> =
   | { sorting?: never; onReorder: (next: T[]) => void };
 
 export function SortableTabs<T extends SortableTab>(
-  props: TabProps<T> & SortOptions<T>
+  props: TabProps<T> & SortOptions<T>,
 ) {
   if (props.sorting) return <TabList {...props} sorting={props.sorting} />;
   return <ReorderableTabs {...props} onReorder={props.onReorder} />;
@@ -54,7 +54,7 @@ function ReorderableTabs<T extends SortableTab>({
     getKey: (item) => item.key,
     scopeId,
     dragType: "application/x-tsz-tab",
-    onChange: onReorder
+    onChange: onReorder,
   });
   return <TabList {...props} sorting={sorting} />;
 }
@@ -70,7 +70,7 @@ function TabList({
   dragLabel = (label) => "拖动" + label,
   dragHelp,
   singleItemTitle,
-  className
+  className,
 }: TabProps<SortableTab> & { sorting: SortableRowsController }) {
   const canDrop = !useAdminDisabled() && sorting.canReorder;
   if (!items.length)
@@ -103,9 +103,9 @@ function TabList({
             badges,
             fallbackControl,
             actions,
-            children
+            children,
           },
-          index
+          index,
         ) => ({
           key,
           disabled,
@@ -117,7 +117,7 @@ function TabList({
               className={sortableRowClass(
                 "word-pos-tab-handle",
                 sorting,
-                index
+                index,
               )}
               data-pos-id={id}
               onDragLeave={sorting.handleDragLeave}
@@ -136,7 +136,7 @@ function TabList({
                 className="word-pos-tab-content"
                 data-tab-surface={variant === "pill" ? "" : undefined}
                 style={{
-                  transform: `translateX(${sortableTabOffset(sorting, index)}px)`
+                  transform: `translateX(${sortableTabOffset(sorting, index)}px)`,
                 }}
               >
                 <SortableDragHandle
@@ -168,8 +168,8 @@ function TabList({
                 )}
               </span>
             </span>
-          )
-        })
+          ),
+        }),
       )}
     />
   );

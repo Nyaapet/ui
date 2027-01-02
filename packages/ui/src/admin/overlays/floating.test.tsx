@@ -19,7 +19,7 @@ it("弹窗内用键盘打开菜单，Escape 先关闭菜单并还原焦点，再
       observe() {}
       unobserve() {}
       disconnect() {}
-    }
+    },
   );
   function Host() {
     const [open, setOpen] = useState(true);
@@ -60,12 +60,12 @@ it("文字节点能作为浮层的实际锚点", async () => {
       observe() {}
       unobserve() {}
       disconnect() {}
-    }
+    },
   );
   render(
     <Popover trigger="click" content="完整英文名称">
       <Typography.Paragraph>英文名称</Typography.Paragraph>
-    </Popover>
+    </Popover>,
   );
   fireEvent.click(screen.getByText("英文名称"));
   expect(await screen.findByText("完整英文名称")).toBeVisible();
@@ -79,15 +79,15 @@ it("键盘打开单选菜单时聚焦已选项，空格确认并关闭", async (
       menu={{
         items: [
           { key: "a", label: "选项 A", radioChecked: false, onClick: pick },
-          { key: "b", label: "选项 B", radioChecked: true }
-        ]
+          { key: "b", label: "选项 B", radioChecked: true },
+        ],
       }}
     >
       <button>选择</button>
-    </Dropdown>
+    </Dropdown>,
   );
   fireEvent.keyDown(screen.getByRole("button", { name: "选择" }), {
-    key: "ArrowDown"
+    key: "ArrowDown",
   });
   const selected = await screen.findByRole("menuitemradio", { checked: true });
   await waitFor(() => expect(selected).toHaveFocus());
@@ -107,7 +107,7 @@ it.each([false, true])(
         menu={{ items: [{ key: "one", label: "选项", radioChecked: true }] }}
       >
         <button>切换外观</button>
-      </Dropdown>
+      </Dropdown>,
     );
     const trigger = screen.getByRole("button", { name: "切换外观" });
     fireEvent.keyDown(trigger, { key: "ArrowDown" });
@@ -116,5 +116,5 @@ it.each([false, true])(
     expect(fireEvent.keyDown(current, { key: "Tab", shiftKey })).toBe(true);
     expect(trigger).toHaveFocus();
     await waitFor(() => expect(screen.queryByRole("menuitemradio")).toBeNull());
-  }
+  },
 );

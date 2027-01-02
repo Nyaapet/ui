@@ -10,7 +10,7 @@ export function FilterChip({
   disabled,
   children,
   icon,
-  title
+  title,
 }: {
   pressed: boolean;
   onPressedChange: (pressed: boolean) => void;
@@ -39,7 +39,7 @@ export function RemovableTag({
   onRemove,
   removeLabel,
   disabled,
-  variant = "tinted"
+  variant = "tinted",
 }: {
   label: string;
   onRemove: () => void;

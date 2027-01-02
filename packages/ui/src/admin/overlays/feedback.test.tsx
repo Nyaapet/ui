@@ -4,7 +4,7 @@ import {
   render,
   screen,
   waitFor,
-  within
+  within,
 } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { App } from "./feedback";
@@ -15,7 +15,7 @@ describe("后台 Toast", () => {
     ["error", "alert", "lucide-circle-x"],
     ["warning", "status", "lucide-triangle-alert"],
     ["info", "status", "lucide-info"],
-    ["loading", "status", "lucide-loader-circle"]
+    ["loading", "status", "lucide-loader-circle"],
   ] as const)("为 %s 提示渲染状态图标", (type, role, icon) => {
     function Action() {
       const { message } = App.useApp();
@@ -24,7 +24,7 @@ describe("后台 Toast", () => {
     render(
       <App>
         <Action />
-      </App>
+      </App>,
     );
     fireEvent.click(screen.getByRole("button", { name: "显示" }));
     const notice = screen.getByRole(role);
@@ -43,7 +43,7 @@ describe("后台确认弹窗", () => {
         () =>
           new Promise<void>((_, fail) => {
             reject = fail;
-          })
+          }),
       )
       .mockResolvedValueOnce(undefined);
     function Action() {
@@ -57,7 +57,7 @@ describe("后台确认弹窗", () => {
     render(
       <App>
         <Action />
-      </App>
+      </App>,
     );
     fireEvent.click(screen.getByRole("button", { name: "检查" }));
     const dialog = within(await screen.findByRole("dialog", { name: "发布" }));
@@ -68,7 +68,7 @@ describe("后台确认弹窗", () => {
     await act(async () => reject(new Error("离线")));
     fireEvent.click(dialog.getByRole("button", { name: "确定" }));
     await waitFor(() =>
-      expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     );
     expect(submit).toHaveBeenCalledTimes(2);
   });
@@ -84,7 +84,7 @@ describe("后台确认弹窗", () => {
         <button
           onClick={() =>
             void pending.then(() =>
-              notification.success({ title: "旧账号信息" })
+              notification.success({ title: "旧账号信息" }),
             )
           }
         >
@@ -95,13 +95,13 @@ describe("后台确认弹窗", () => {
     const view = render(
       <App key="first">
         <Action />
-      </App>
+      </App>,
     );
     fireEvent.click(screen.getByRole("button", { name: "获取结果" }));
     view.rerender(
       <App key="second">
         <Action />
-      </App>
+      </App>,
     );
     await act(async () => {
       finish();

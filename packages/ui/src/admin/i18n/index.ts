@@ -22,23 +22,23 @@ export {
   INTERFACE_LOCALES,
   normalizeInterfaceLocale,
   resolveInterfaceLocale,
-  type InterfaceLocale
+  type InterfaceLocale,
 } from "./locale";
 export { formatInterfaceDateTime, formatInterfaceNumber } from "./format";
 
 /** 每次调用独立创建；服务端不得把实例提升为模块单例。 */
 export function createInterfaceI18n(
   locale?: unknown,
-  additionalResources?: InterfaceResourceBundles
+  additionalResources?: InterfaceResourceBundles,
 ): i18n {
   const instance = createInstance();
   const resources: Resource = structuredClone(interfaceResources);
   for (const [language, namespaces] of Object.entries(
-    additionalResources ?? {}
+    additionalResources ?? {},
   )) {
     resources[language] = {
       ...resources[language],
-      ...structuredClone(namespaces)
+      ...structuredClone(namespaces),
     };
   }
   // 仅加载随包资源，关闭异步初始化，保证 SSR 与客户端第一次渲染一致。
@@ -50,7 +50,7 @@ export function createInterfaceI18n(
     fallbackLng: {
       "en-GB": ["en", "zh-Hans"],
       "en-US": ["en", "zh-Hans"],
-      default: ["zh-Hans"]
+      default: ["zh-Hans"],
     },
     ns: Object.keys(resources["zh-Hans"] ?? {}),
     defaultNS: "common",
@@ -58,7 +58,7 @@ export function createInterfaceI18n(
     returnNull: false,
     returnEmptyString: false,
     interpolation: { escapeValue: false },
-    react: { useSuspense: false }
+    react: { useSuspense: false },
   });
   return instance;
 }

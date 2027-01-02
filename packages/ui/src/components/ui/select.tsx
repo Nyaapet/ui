@@ -16,7 +16,7 @@ const SelectTrigger = forwardRef<
     ref={ref}
     className={cn(
       "flex min-h-10 w-full items-center justify-between gap-2.5 rounded-full border border-border bg-surface px-4 text-left text-sm text-foreground outline-hidden focus-visible:border-primary focus-visible:ring-4 focus-visible:ring-primary/15 data-[state=open]:border-primary disabled:cursor-not-allowed disabled:opacity-60 [&>span:first-child]:truncate",
-      className
+      className,
     )}
     {...props}
   >
@@ -40,7 +40,7 @@ const SelectContent = forwardRef<
       sideOffset={6}
       className={cn(
         "z-50 w-[var(--radix-select-trigger-width)] overflow-hidden rounded-2xl border border-border/70 bg-surface p-1.5 text-foreground shadow-float",
-        className
+        className,
       )}
       {...props}
     >
@@ -58,7 +58,7 @@ const SelectItem = forwardRef<
     ref={ref}
     className={cn(
       "relative flex min-h-9 cursor-pointer items-center rounded-lg px-3 pr-9 text-sm outline-hidden select-none data-[highlighted]:bg-muted data-[state=checked]:font-medium",
-      className
+      className,
     )}
     {...props}
   >

@@ -2,7 +2,7 @@ import { ChevronDown, ChevronRight, X } from "lucide-react";
 import RcSelect, {
   type SelectProps as RcSelectProps,
   type DefaultOptionType,
-  type BaseOptionType
+  type BaseOptionType,
 } from "@rc-component/select";
 import RcCascader from "@rc-component/cascader";
 import type { PanelProps } from "@rc-component/cascader/es/Panel";
@@ -12,7 +12,7 @@ import {
   useEffect,
   type CSSProperties,
   type ReactElement,
-  type ReactNode
+  type ReactNode,
 } from "react";
 import { useFieldDisabled } from "./Form";
 import { EmptyState } from "../../components/ui/empty-state";
@@ -35,7 +35,7 @@ type MenuParts<T> = Partial<
 > & { popup?: { root?: T }; root?: T };
 export type SelectProps<
   V = unknown,
-  O extends BaseOptionType = DefaultOptionType
+  O extends BaseOptionType = DefaultOptionType,
 > = Omit<RcSelectProps<V, O>, "classNames" | "styles"> & {
   size?: "small" | "middle" | "large";
   status?: "error" | "warning" | "";
@@ -47,7 +47,7 @@ export type SelectProps<
 };
 export function Select<
   V = unknown,
-  O extends BaseOptionType = DefaultOptionType
+  O extends BaseOptionType = DefaultOptionType,
 >({
   classNames,
   styles,
@@ -81,7 +81,7 @@ export function Select<
       const list = target.closest('[role="listbox"]');
       if (!list) return;
       const options = [
-        ...list.querySelectorAll<HTMLElement>('[role="option"]')
+        ...list.querySelectorAll<HTMLElement>('[role="option"]'),
       ];
       const current = options.indexOf(target);
       if (current < 0) return;
@@ -89,7 +89,7 @@ export function Select<
         event.preventDefault();
         const popup = list.closest<HTMLElement>(".ui-select-dropdown");
         const visible = popup?.querySelectorAll<HTMLElement>(
-          ".ui-select-item-option"
+          ".ui-select-item-option",
         )[current];
         (visible ?? target).click();
         return;
@@ -108,7 +108,7 @@ export function Select<
     <RcSelect<V, O>
       popupAlign={{
         offset: [0, 0],
-        overflow: { adjustX: true, adjustY: true, shiftX: true, shiftY: true }
+        overflow: { adjustX: true, adjustY: true, shiftX: true, shiftY: true },
       }}
       {...props}
       prefixCls={prefix}
@@ -119,7 +119,7 @@ export function Select<
         fullLabel && `${prefix}-full-label`,
         status && `${prefix}-status-${status}`,
         size &&
-          `${prefix}-${size === "small" ? "sm" : size === "large" ? "lg" : "md"}`
+          `${prefix}-${size === "small" ? "sm" : size === "large" ? "lg" : "md"}`,
       ]
         .filter(Boolean)
         .join(" ")}
@@ -138,7 +138,7 @@ export function Select<
         allowClear === true
           ? {
               clearIcon: <X size="1em" aria-hidden="true" />,
-              label: t("actions.clear")
+              label: t("actions.clear"),
             }
           : allowClear && { label: t("actions.clear"), ...allowClear }
       }

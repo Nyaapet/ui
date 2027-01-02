@@ -17,7 +17,7 @@ const DropdownMenuSubTrigger = forwardRef<
     ref={ref}
     className={cn(
       "flex min-h-9 cursor-pointer select-none items-center rounded-lg px-3 py-1.5 text-sm text-foreground-muted outline-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary data-[highlighted]:bg-muted data-[highlighted]:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className
+      className,
     )}
     {...props}
   />
@@ -36,7 +36,7 @@ const DropdownMenuSubContent = forwardRef<
       collisionPadding={collisionPadding}
       className={cn(
         "z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-32 max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain rounded-2xl border border-border/70 bg-surface p-1 text-foreground shadow-float outline-hidden",
-        className
+        className,
       )}
       {...props}
     />
@@ -63,7 +63,7 @@ const DropdownMenuContent = forwardRef<
       collisionPadding={collisionPadding}
       className={cn(
         "z-50 max-h-[var(--radix-dropdown-menu-content-available-height)] min-w-32 overflow-y-auto rounded-2xl border border-border/70 bg-surface p-1 text-foreground shadow-float outline-hidden",
-        className
+        className,
       )}
       {...props}
     />
@@ -91,7 +91,7 @@ const DropdownMenuItem = forwardRef<
     }}
     className={cn(
       "flex min-h-9 cursor-pointer select-none items-center rounded-lg px-3 py-1.5 text-sm text-foreground-muted outline-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary data-[highlighted]:bg-muted data-[highlighted]:text-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
-      className
+      className,
     )}
     {...props}
   />
@@ -131,5 +131,5 @@ export {
   DropdownMenuSeparator,
   DropdownMenuSub,
   DropdownMenuSubTrigger,
-  DropdownMenuSubContent
+  DropdownMenuSubContent,
 };

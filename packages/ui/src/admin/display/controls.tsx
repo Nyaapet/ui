@@ -6,7 +6,7 @@ import {
   type ButtonHTMLAttributes,
   type ComponentPropsWithRef,
   type CSSProperties,
-  type ReactNode
+  type ReactNode,
 } from "react";
 import {
   CircleAlert,
@@ -14,7 +14,7 @@ import {
   Info,
   LoaderCircle,
   TriangleAlert,
-  X
+  X,
 } from "lucide-react";
 import { useAdminControlSize, useAdminDisabled } from "../context";
 import type { Size } from "./layout";
@@ -63,7 +63,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       children,
       ...props
     },
-    ref
+    ref,
   ) {
     const inherited = useAdminDisabled();
     size = useAdminControlSize(size) ?? "middle";
@@ -83,7 +83,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       ghost && "ui-btn-ghost",
       loading && "ui-btn-loading",
       !children && "ui-btn-icon-only",
-      className
+      className,
     ]
       .filter(Boolean)
       .join(" ");
@@ -126,7 +126,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {content}
       </button>
     );
-  }
+  },
 );
 
 type Div = ComponentPropsWithRef<"div">;
@@ -177,7 +177,7 @@ export function Alert({
     info: Info,
     success: CircleCheck,
     warning: TriangleAlert,
-    error: CircleAlert
+    error: CircleAlert,
   }[type];
   return (
     <div

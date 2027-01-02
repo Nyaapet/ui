@@ -1,5 +1,5 @@
 import RcCollapse, {
-  type CollapseProps as RcCollapseProps
+  type CollapseProps as RcCollapseProps,
 } from "@rc-component/collapse";
 import { useInterfaceTranslation } from "../i18n/react";
 import RcImage, { type ImageProps } from "@rc-component/image";
@@ -14,7 +14,7 @@ import {
   RotateCw,
   X,
   ZoomIn,
-  ZoomOut
+  ZoomOut,
 } from "lucide-react";
 import {
   Children,
@@ -26,7 +26,7 @@ import {
   useState,
   type ComponentProps,
   type ReactElement,
-  type ReactNode
+  type ReactNode,
 } from "react";
 import "@rc-component/image/assets/index.css";
 import "./disclosure.css";
@@ -59,7 +59,7 @@ export function Tabs({
       className={[
         `ui-tabs-${size}`,
         variant === "pill" && "ui-tabs-pill",
-        className
+        className,
       ]
         .filter(Boolean)
         .join(" ")}
@@ -69,7 +69,7 @@ export function Tabs({
         icon: (
           <Ellipsis size={18} role="img" aria-label={t("controls.moreTabs")} />
         ),
-        ...props.more
+        ...props.more,
       }}
     />
   );
@@ -95,7 +95,7 @@ export function Collapse({
       className={[
         `ui-collapse-${size}`,
         ghost && "ui-collapse-ghost",
-        className
+        className,
       ]
         .filter(Boolean)
         .join(" ")}
@@ -141,7 +141,7 @@ function usePreviewIcons() {
     zoomOut: (
       <ZoomOut size={20} aria-label={t("controls.zoomOut")} role="img" />
     ),
-    zoomIn: <ZoomIn size={20} aria-label={t("controls.zoomIn")} role="img" />
+    zoomIn: <ZoomIn size={20} aria-label={t("controls.zoomIn")} role="img" />,
   };
 }
 
@@ -153,7 +153,7 @@ function usePreviewActions() {
     rotateLeft: t("controls.rotateLeft"),
     rotateRight: t("controls.rotateRight"),
     zoomOut: t("controls.zoomOut"),
-    zoomIn: t("controls.zoomIn")
+    zoomIn: t("controls.zoomIn"),
   };
   return (original: ReactElement) => {
     const actions = original as ReactElement<{ children?: ReactNode }>;
@@ -164,7 +164,7 @@ function usePreviewActions() {
         if (!isValidElement<{ "aria-label"?: string }>(child)) return child;
         const label = labels[child.props["aria-label"] ?? ""];
         return label ? cloneElement(child, { "aria-label": label }) : child;
-      })
+      }),
     );
   };
 }
@@ -194,7 +194,7 @@ export function Image({ preview, alt, src, ...props }: ImageProps) {
           : {
               icons,
               actionsRender,
-              ...(typeof preview === "object" ? preview : {})
+              ...(typeof preview === "object" ? preview : {}),
             }
       }
     />
@@ -222,9 +222,9 @@ Image.PreviewGroup = function PreviewGroup({
                 actionsRender,
                 imageRender: (node, { image }) =>
                   cloneElement(node as ReactElement<{ alt?: string }>, {
-                    alt: labels.get(image.url) ?? image.alt
+                    alt: labels.get(image.url) ?? image.alt,
                   }),
-                ...(typeof preview === "object" ? preview : {})
+                ...(typeof preview === "object" ? preview : {}),
               }
         }
       />

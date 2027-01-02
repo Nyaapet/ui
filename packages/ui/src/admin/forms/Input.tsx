@@ -10,7 +10,7 @@ import {
   type InputHTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
-  type TextareaHTMLAttributes
+  type TextareaHTMLAttributes,
 } from "react";
 import { Eye, EyeOff, X } from "lucide-react";
 import { useFieldDisabled } from "./Form";
@@ -50,7 +50,7 @@ type InputProps = Omit<
 function fieldClass(
   prefix: string,
   { size, variant, status }: InputStyle,
-  className = ""
+  className = "",
 ) {
   return [
     prefix,
@@ -58,7 +58,7 @@ function fieldClass(
     size &&
       `${prefix}-${size === "small" ? "sm" : size === "large" ? "lg" : "md"}`,
     variant && `${prefix}-${variant}`,
-    status && `${prefix}-status-${status}`
+    status && `${prefix}-status-${status}`,
   ]
     .filter(Boolean)
     .join(" ");
@@ -67,13 +67,13 @@ function fieldClass(
 function clearValue<T extends HTMLInputElement | HTMLTextAreaElement>(
   input: T | null,
   onChange: ((event: ChangeEvent<T>) => void) | undefined,
-  onClear: (() => void) | undefined
+  onClear: (() => void) | undefined,
 ) {
   if (!input) return;
   input.value = "";
   onChange?.({
     target: input,
-    currentTarget: input
+    currentTarget: input,
   } as ChangeEvent<T>);
   onClear?.();
   input.focus();
@@ -81,7 +81,7 @@ function clearValue<T extends HTMLInputElement | HTMLTextAreaElement>(
 
 function ClearButton({
   onClick,
-  label
+  label,
 }: {
   onClick: () => void;
   label: string;
@@ -119,12 +119,12 @@ const TextInput = forwardRef<HTMLInputElement, InputProps>(function TextInput(
     onChange,
     ...props
   },
-  ref
+  ref,
 ) {
   const { t } = useInterfaceTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
   const [uncontrolledValue, setUncontrolledValue] = useState(
-    defaultValue === undefined ? "" : String(defaultValue)
+    defaultValue === undefined ? "" : String(defaultValue),
   );
   const resolvedSize = useAdminControlSize(size);
   const resolvedDisabled = useFieldDisabled(disabled);
@@ -135,7 +135,7 @@ const TextInput = forwardRef<HTMLInputElement, InputProps>(function TextInput(
   const inputClassName = fieldClass(
     "ui-input",
     { size: resolvedSize, status, variant },
-    className
+    className,
   );
 
   // 增减包裹层时 React 会重建输入节点，搜索和外部聚焦都要指向新节点。
@@ -182,7 +182,7 @@ const TextInput = forwardRef<HTMLInputElement, InputProps>(function TextInput(
           resolvedSize && `ui-input-affix-wrapper-${resolvedSize}`,
           status && `ui-input-affix-wrapper-status-${status}`,
           variant && `ui-input-affix-wrapper-${variant}`,
-          className
+          className,
         ]
           .filter(Boolean)
           .join(" ")}
@@ -254,12 +254,12 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>(function TextArea(
     showCount,
     ...props
   },
-  ref
+  ref,
 ) {
   const { t } = useInterfaceTranslation();
   const textAreaRef = useRef<HTMLTextAreaElement>(null);
   const [uncontrolledValue, setUncontrolledValue] = useState(
-    props.defaultValue === undefined ? "" : String(props.defaultValue)
+    props.defaultValue === undefined ? "" : String(props.defaultValue),
   );
   const resolvedDisabled = useFieldDisabled(disabled);
   const hasValue =
@@ -292,9 +292,9 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>(function TextArea(
         return { textArea: textAreaRef.current as HTMLTextAreaElement };
       },
       focus: () => textAreaRef.current?.focus(),
-      blur: () => textAreaRef.current?.blur()
+      blur: () => textAreaRef.current?.blur(),
     }),
-    []
+    [],
   );
 
   function handleChange(event: ChangeEvent<HTMLTextAreaElement>) {
@@ -310,7 +310,7 @@ const TextArea = forwardRef<TextAreaRef, TextAreaProps>(function TextArea(
       ? showCount.formatter({
           value: textValue,
           count,
-          maxLength: props.maxLength
+          maxLength: props.maxLength,
         })
       : `${count}${props.maxLength ? `/${props.maxLength}` : ""}`;
 
@@ -359,7 +359,7 @@ function Password(props: InputProps) {
           type="button"
           disabled={disabled}
           aria-label={t(
-            visible ? "controls.hidePassword" : "controls.showPassword"
+            visible ? "controls.hidePassword" : "controls.showPassword",
           )}
           aria-pressed={visible}
           onMouseDown={(event) => event.preventDefault()}
@@ -406,7 +406,11 @@ function Search({
     <span
       className={[
         "ui-input-search",
-        fieldClass("ui-input-search", { size: resolvedSize, status }, className)
+        fieldClass(
+          "ui-input-search",
+          { size: resolvedSize, status },
+          className,
+        ),
       ]
         .filter(Boolean)
         .join(" ")}
@@ -496,10 +500,10 @@ export function InputNumber<T extends NumericValue = number>({
   const resolvedSize = useAdminControlSize(size);
   const resolvedDisabled = useFieldDisabled(disabled);
   const [uncontrolledValue, setUncontrolledValue] = useState<T | null>(
-    defaultValue ?? null
+    defaultValue ?? null,
   );
   const [draftText, setDraftText] = useState(
-    defaultValue == null ? "" : String(defaultValue)
+    defaultValue == null ? "" : String(defaultValue),
   );
   const [editing, setEditing] = useState(false);
   const currentValue = value === undefined ? uncontrolledValue : value;
@@ -568,7 +572,7 @@ export function InputNumber<T extends NumericValue = number>({
       className={fieldClass(
         "ui-input-number",
         { size: resolvedSize, status },
-        className
+        className,
       )}
       style={style}
     >

@@ -5,12 +5,12 @@ import {
   SortableTableRow,
   SortableTabs,
   SortableDirectory,
-  useSortableRows
+  useSortableRows,
 } from "./index";
 
 const items = [
   { key: "a", label: "甲" },
-  { key: "b", label: "乙" }
+  { key: "b", label: "乙" },
 ];
 
 function dragData() {
@@ -20,7 +20,7 @@ function dragData() {
       return [...store.keys()];
     },
     setData: (key: string, value: string) => store.set(key, value),
-    getData: (key: string) => store.get(key) ?? ""
+    getData: (key: string) => store.get(key) ?? "",
   };
 }
 
@@ -55,7 +55,7 @@ it.each(["标签", "表格"])(
         items,
         scopeId: "scope",
         dragType: "application/x-sort",
-        onChange
+        onChange,
       });
       return (
         <AdminControls componentDisabled={disabled}>
@@ -94,7 +94,7 @@ it.each(["标签", "表格"])(
     expect(ignored).toBe(true);
     expect(grip()).toBeDisabled();
     expect(grip()).toHaveProperty("draggable", false);
-  }
+  },
 );
 
 it("父级禁用时不显示可拖动目录手柄", () => {
@@ -103,14 +103,14 @@ it("父级禁用时不显示可拖动目录手柄", () => {
       <SortableDirectory
         items={[
           { id: "1", title: "一" },
-          { id: "2", title: "二" }
+          { id: "2", title: "二" },
         ]}
         describe={(row) => row}
         title="目录"
         onSelect={vi.fn()}
         onOrder={vi.fn()}
       />
-    </AdminControls>
+    </AdminControls>,
   );
   expect(screen.queryByRole("button", { name: "拖动第 1 项" })).toBeNull();
 });
@@ -121,14 +121,14 @@ it("拖动途中外部调整了标签顺序时，旧落点不会移动另一标�
   const view = render(<SortableTabs items={next} onReorder={onReorder} />);
   const dataTransfer = dragData();
   fireEvent.dragStart(screen.getByRole("button", { name: "拖动乙" }), {
-    dataTransfer
+    dataTransfer,
   });
   expect(dataTransfer.types).toContain("application/x-tsz-tab");
   view.rerender(
     <SortableTabs
       items={[next[1]!, next[0]!, next[2]!]}
       onReorder={onReorder}
-    />
+    />,
   );
   fireEvent.drop(screen.getByText("丙"), { dataTransfer });
   expect(onReorder).not.toHaveBeenCalled();
@@ -142,7 +142,7 @@ it("外部排序控制器区分顺序变化和同一条目的内容更新", () =
       getKey: (row) => row.key,
       onChange,
       scopeId: "entries",
-      dragType: "application/x-sort"
+      dragType: "application/x-sort",
     });
     return <SortableTabs items={rows} sorting={sorting} />;
   }
@@ -150,7 +150,7 @@ it("外部排序控制器区分顺序变化和同一条目的内容更新", () =
   const drag = () => {
     const dataTransfer = dragData();
     fireEvent.dragStart(screen.getByRole("button", { name: "拖动甲" }), {
-      dataTransfer
+      dataTransfer,
     });
     return dataTransfer;
   };

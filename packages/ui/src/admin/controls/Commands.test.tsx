@@ -10,10 +10,10 @@ it("候选项循环移焦，遵守输入法组合和 Shift+Tab，Enter 选择、
       open: true,
       items: [
         { value: "a", label: "复制" },
-        { value: "b", label: "归档" }
+        { value: "b", label: "归档" },
       ],
       onSelect: pick,
-      onClose: close
+      onClose: close,
     });
     return (
       <>
@@ -26,12 +26,12 @@ it("候选项循环移焦，遵守输入法组合和 Shift+Tab，Enter 选择、
   const input = screen.getByLabelText("输入");
   expect(screen.getByRole("option", { name: "复制" })).toHaveAttribute(
     "tabindex",
-    "-1"
+    "-1",
   );
   fireEvent.keyDown(input, { key: "ArrowUp" });
   expect(screen.getByRole("option", { name: "归档" })).toHaveAttribute(
     "aria-selected",
-    "true"
+    "true",
   );
   fireEvent.keyDown(input, { key: "Enter", isComposing: true });
   fireEvent.keyDown(input, { key: "Tab", shiftKey: true });

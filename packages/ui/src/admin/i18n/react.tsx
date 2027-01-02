@@ -4,12 +4,12 @@ import { useContext, useMemo, type ReactNode } from "react";
 import {
   I18nextProvider,
   I18nContext,
-  useTranslation as useReactTranslation
+  useTranslation as useReactTranslation,
 } from "react-i18next";
 import {
   createInterfaceI18n,
   DEFAULT_INTERFACE_LOCALE,
-  type InterfaceLocale
+  type InterfaceLocale,
 } from "./index";
 import type { InterfaceResourceBundles } from "./index";
 
@@ -17,7 +17,7 @@ export { useTranslation } from "react-i18next";
 
 /** 单独使用控件时保持默认中文；缺少 Provider 时也不共享可变实例。 */
 export function useInterfaceInstance(
-  factory: () => ReturnType<typeof createInterfaceI18n> = createInterfaceI18n
+  factory: () => ReturnType<typeof createInterfaceI18n> = createInterfaceI18n,
 ) {
   const provided = useContext(I18nContext)?.i18n;
   return useMemo(() => provided ?? factory(), [provided, factory]);
@@ -30,7 +30,7 @@ export function useInterfaceTranslation() {
 export function InterfaceI18nProvider({
   children,
   locale = DEFAULT_INTERFACE_LOCALE,
-  resources
+  resources,
 }: {
   children: ReactNode;
   locale?: InterfaceLocale;
@@ -38,7 +38,7 @@ export function InterfaceI18nProvider({
 }) {
   const instance = useMemo(
     () => createInterfaceI18n(locale, resources),
-    [locale, resources]
+    [locale, resources],
   );
   // 显式绑定实例，不安装会修改 react-i18next 全局实例的 initReactI18next 插件。
   return <I18nextProvider i18n={instance}>{children}</I18nextProvider>;

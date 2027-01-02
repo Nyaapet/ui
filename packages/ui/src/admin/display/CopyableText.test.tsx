@@ -16,7 +16,7 @@ describe("CopyableText", () => {
     const original = Object.getOwnPropertyDescriptor(document, "execCommand");
     Object.defineProperty(document, "execCommand", {
       configurable: true,
-      value: copy
+      value: copy,
     });
     try {
       render(<CopyableText value={value} ellipsis={96} />);
@@ -30,7 +30,7 @@ describe("CopyableText", () => {
       });
       fireEvent.click(retry);
       expect(
-        await screen.findByRole("button", { name: "已复制" })
+        await screen.findByRole("button", { name: "已复制" }),
       ).toBeVisible();
     } finally {
       if (original) Object.defineProperty(document, "execCommand", original);
@@ -56,7 +56,7 @@ describe("CopyableText", () => {
 
   it("ellipsis 传 number：限制最大宽度并开启截断", () => {
     const { container } = render(
-      <CopyableText value="a-very-long-uuid-value" ellipsis={96} />
+      <CopyableText value="a-very-long-uuid-value" ellipsis={96} />,
     );
     // Typography.Text 以 style.max-width 承载限宽。
     const node = container.querySelector<HTMLElement>(".ui-typography");
@@ -65,7 +65,7 @@ describe("CopyableText", () => {
 
   it("ellipsis 传 true：开启截断但不限宽", () => {
     const { container } = render(
-      <CopyableText value="another-long-value" ellipsis />
+      <CopyableText value="another-long-value" ellipsis />,
     );
     const node = container.querySelector<HTMLElement>(".ui-typography");
     expect(node?.style.maxWidth).toBe("");
@@ -81,7 +81,7 @@ it("复制包装沿用共享语言标签，完整业务原值不变", async () =
     value: () => {
       copied = document.querySelector("textarea")?.value ?? "";
       return true;
-    }
+    },
   });
   try {
     const content = (locale: "zh-Hans" | "en-US") => (

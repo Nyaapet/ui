@@ -15,7 +15,7 @@ export function useAdminControlSize(size?: AdminControlSize) {
 export function AdminControls({
   componentDisabled,
   componentSize,
-  children
+  children,
 }: {
   componentDisabled?: boolean;
   componentSize?: AdminControlSize;
@@ -39,5 +39,5 @@ export const adminTokens = {
   colorBgLayout: "var(--ui-color-bg-layout)",
   colorFillAlter: "var(--ui-color-fill-alter)",
   borderRadius: "var(--ui-border-radius)",
-  borderRadiusLG: "var(--ui-border-radius-lg)"
+  borderRadiusLG: "var(--ui-border-radius-lg)",
 };

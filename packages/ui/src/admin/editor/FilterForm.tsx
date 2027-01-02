@@ -34,7 +34,7 @@ export function FilterForm<Values>({
 export function FilterActions({
   submitLabel,
   resetLabel,
-  onReset
+  onReset,
 }: {
   submitLabel: ReactNode;
   resetLabel: ReactNode;

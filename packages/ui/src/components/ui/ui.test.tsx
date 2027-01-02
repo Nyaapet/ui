@@ -16,7 +16,7 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
-  TabsContent
+  TabsContent,
 } from "./index";
 
 describe("shadcn Button", () => {
@@ -31,7 +31,7 @@ describe("shadcn Button", () => {
     render(
       <Button asChild variant="outline" size="sm">
         <a href="/go">链接按钮</a>
-      </Button>
+      </Button>,
     );
     const link = screen.getByRole("link", { name: "链接按钮" });
     expect(link).toHaveAttribute("href", "/go");
@@ -40,7 +40,7 @@ describe("shadcn Button", () => {
 
   it("非提交按钮不提交表单，禁用按钮不触发点击", async () => {
     const onSubmit = vi.fn((event: { preventDefault(): void }) =>
-      event.preventDefault()
+      event.preventDefault(),
     );
     const onClick = vi.fn();
     render(
@@ -57,7 +57,7 @@ describe("shadcn Button", () => {
         <Button type="button" variant="outline" disabled onClick={onClick}>
           获取验证码
         </Button>
-      </form>
+      </form>,
     );
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "显示密码" }));
@@ -77,7 +77,7 @@ describe("shadcn Card 家族", () => {
         </CardHeader>
         <CardContent>正文</CardContent>
         <CardFooter>页脚</CardFooter>
-      </Card>
+      </Card>,
     );
     const card = screen.getByTestId("card");
     expect(card.className).toContain("bg-card");
@@ -94,7 +94,7 @@ describe("shadcn Input / Label", () => {
       <div>
         <Label htmlFor="f">名称</Label>
         <Input id="f" placeholder="请输入" />
-      </div>
+      </div>,
     );
     expect(screen.getByText("名称")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("请输入")).toHaveAttribute("id", "f");
@@ -110,7 +110,7 @@ describe("shadcn Input / Label", () => {
         inputMode="numeric"
         aria-invalid
         disabled
-      />
+      />,
     );
     const input = screen.getByRole("textbox", { name: "验证码" });
     expect(ref.current).toBe(input);
@@ -178,7 +178,7 @@ describe("shadcn Tabs", () => {
           </TabsList>
           <TabsContent value="phone">手机内容</TabsContent>
           <TabsContent value="email">邮箱内容</TabsContent>
-        </Tabs>
+        </Tabs>,
       );
       const phone = screen.getByRole("tab", { name: "手机" });
       const email = screen.getByRole("tab", { name: "邮箱" });
@@ -192,13 +192,13 @@ describe("shadcn Tabs", () => {
       expect(onValueChange).toHaveBeenCalledExactlyOnceWith("email");
       fireEvent.click(email, { detail: 0 });
       expect(onValueChange).toHaveBeenCalledTimes(1);
-    }
+    },
   );
 
   it("受控值由父级更新，调用者取消点击时不提交切换", () => {
     const onValueChange = vi.fn();
     const onClick = vi.fn((event: { preventDefault(): void }) =>
-      event.preventDefault()
+      event.preventDefault(),
     );
     const tree = (value: string, cancel = false) => (
       <Tabs value={value} onValueChange={onValueChange} activationMode="manual">
@@ -246,7 +246,7 @@ describe("shadcn Tabs", () => {
         <TabsContent value="phone">手机内容</TabsContent>
         <TabsContent value="email">邮箱内容</TabsContent>
         <TabsContent value="disabled">不可用内容</TabsContent>
-      </Tabs>
+      </Tabs>,
     );
     const user = userEvent.setup();
     const phone = screen.getByRole("tab", { name: "手机" });
@@ -254,7 +254,7 @@ describe("shadcn Tabs", () => {
     const disabled = screen.getByRole("tab", { name: "不可用" });
     expect(ref.current).toBe(phone);
     expect(
-      screen.getByRole("tablist", { name: "注册方式" })
+      screen.getByRole("tablist", { name: "注册方式" }),
     ).toBeInTheDocument();
     for (const tab of [phone, email, disabled]) {
       const panel = document.getElementById(tab.getAttribute("aria-controls")!);

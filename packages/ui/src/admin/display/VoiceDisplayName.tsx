@@ -6,7 +6,7 @@ export function VoiceDisplayName({
   gender,
   genderLabel,
   secondary,
-  title = secondary ?? displayName
+  title = secondary ?? displayName,
 }: {
   displayName: string;
   gender?: string;

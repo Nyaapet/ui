@@ -42,7 +42,7 @@ export function SearchFilters(props: SearchFiltersProps) {
     advanced,
     expandText = "更多筛选",
     collapseText = "收起筛选",
-    advancedClassName
+    advancedClassName,
   } = props;
   const id = panelId ?? generatedId;
   return (
@@ -83,7 +83,7 @@ export function SelectionBar({
   label,
   count,
   scope,
-  children
+  children,
 }: {
   /** 贴边工具栏或内嵌在表格、抽屉中的独立选区。 */
   variant?: "edge" | "inset";

@@ -6,7 +6,7 @@ import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
   type HTMLAttributes,
-  type ReactNode
+  type ReactNode,
 } from "react";
 import { useFieldDisabled } from "./Form";
 import { Checkbox as ShadcnCheckbox } from "../../components/ui/checkbox";
@@ -14,7 +14,7 @@ import { Switch as ShadcnSwitch } from "../../components/ui/switch";
 import { Slider as ShadcnSlider } from "../../components/ui/slider";
 import {
   RadioGroup as ShadcnRadioGroup,
-  RadioGroupItem
+  RadioGroupItem,
 } from "../../components/ui/radio-group";
 
 type ChoiceValue = string | number | boolean;
@@ -89,7 +89,7 @@ function Check({
               target: { checked: next, value: value ?? "on", name: name ?? "" },
               nativeEvent: event.nativeEvent,
               stopPropagation: () => event.stopPropagation(),
-              preventDefault: () => event.preventDefault()
+              preventDefault: () => event.preventDefault(),
             });
             if (value !== undefined) group?.toggle(value, next);
           }}
@@ -231,11 +231,11 @@ function RadioInput({
           target: {
             value: value ?? "on",
             checked: true,
-            name: name ?? group?.name ?? ""
+            name: name ?? group?.name ?? "",
           },
           nativeEvent: event.nativeEvent,
           stopPropagation: () => event.stopPropagation(),
-          preventDefault: () => event.preventDefault()
+          preventDefault: () => event.preventDefault(),
         };
         onChange?.(change);
         if (group && value !== undefined) group.change(change);
@@ -304,11 +304,11 @@ function RadioGroup<V extends ChoiceValue = string>({
       target: {
         value: event.target.value as V,
         checked: event.target.checked,
-        name: name ?? id
+        name: name ?? id,
       },
       nativeEvent: event.nativeEvent,
       stopPropagation: () => event.stopPropagation(),
-      preventDefault: () => event.preventDefault()
+      preventDefault: () => event.preventDefault(),
     });
   };
   return (
@@ -318,7 +318,7 @@ function RadioGroup<V extends ChoiceValue = string>({
         value: value ?? local,
         change,
         disabled: off,
-        button: optionType === "button"
+        button: optionType === "button",
       }}
     >
       <ShadcnRadioGroup
@@ -348,7 +348,7 @@ function RadioGroup<V extends ChoiceValue = string>({
 }
 export const Radio = Object.assign(RadioInput, {
   Group: RadioGroup,
-  Button: (props: RadioProps) => <RadioInput {...props} button />
+  Button: (props: RadioProps) => <RadioInput {...props} button />,
 });
 type SegmentedProps<V extends string | number> = Omit<
   HTMLAttributes<HTMLDivElement>,
@@ -378,7 +378,7 @@ export function Segmented<V extends string | number = string>({
 }: SegmentedProps<V>) {
   const [local, setLocal] = useState(
     defaultValue ??
-      (options[0] === undefined ? undefined : unpack(options[0]).value)
+      (options[0] === undefined ? undefined : unpack(options[0]).value),
   );
   const id = useId();
   const off = useFieldDisabled(disabled);

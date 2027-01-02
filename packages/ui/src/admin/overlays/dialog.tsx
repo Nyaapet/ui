@@ -9,7 +9,7 @@ import {
   type ComponentProps,
   type ComponentType,
   type CSSProperties,
-  type ReactNode
+  type ReactNode,
 } from "react";
 import { Button } from "../display";
 import "./overlays.css";
@@ -20,7 +20,7 @@ type ModalFooter =
   | ReactNode
   | ((
       buttons: ReactNode,
-      actions: { OkBtn: ComponentType; CancelBtn: ComponentType }
+      actions: { OkBtn: ComponentType; CancelBtn: ComponentType },
     ) => ReactNode);
 type Mask = boolean | { closable?: boolean };
 export interface ModalProps extends Omit<
@@ -62,7 +62,7 @@ export function pendingModalProps(pending: boolean) {
     cancelButtonProps: { disabled: pending },
     closable: !pending,
     mask: { closable: !pending },
-    keyboard: !pending
+    keyboard: !pending,
   } satisfies ModalProps;
 }
 
@@ -71,7 +71,7 @@ export function pendingModalProps(pending: boolean) {
 function useUnmountFocus(
   open: boolean | undefined,
   enabled: boolean,
-  target?: HTMLElement | null
+  target?: HTMLElement | null,
 ) {
   useLayoutEffect(() => {
     if (!open || !enabled) return;
@@ -119,7 +119,7 @@ export function Modal({
   useUnmountFocus(
     open,
     !!mask && props.focusTriggerAfterClose !== false,
-    unmountFocusTarget
+    unmountFocusTarget,
   );
   const parent = useContext(OverlayLayer);
   const layer = zIndex ?? parent + 10;
@@ -129,13 +129,13 @@ export function Modal({
       loading: confirmLoading,
       onClick: onOk,
       children: okText === undefined ? t("actions.confirm") : okText,
-      ...okButtonProps
+      ...okButtonProps,
     },
     cancel: {
       onClick: onCancel,
       children: cancelText === undefined ? t("actions.cancel") : cancelText,
-      ...cancelButtonProps
-    }
+      ...cancelButtonProps,
+    },
   };
   const buttons = (
     <>
@@ -169,7 +169,7 @@ export function Modal({
             : {
                 "aria-label": t("actions.close"),
                 closeIcon: <X size={16} aria-hidden="true" />,
-                ...(typeof closable === "object" ? closable : {})
+                ...(typeof closable === "object" ? closable : {}),
               }
         }
         closeIcon={<X size={16} aria-hidden="true" />}
@@ -247,7 +247,7 @@ export function Drawer({
   style,
   styles,
   classNames,
-  "aria-label": label
+  "aria-label": label,
 }: DrawerProps) {
   const { t } = useInterfaceTranslation();
   useUnmountFocus(open, !!mask);
@@ -278,7 +278,7 @@ export function Drawer({
             : {
                 "aria-label": closeText || t("actions.close"),
                 closeIcon: closeText || <X size={16} aria-hidden="true" />,
-                ...(typeof closable === "object" ? closable : {})
+                ...(typeof closable === "object" ? closable : {}),
               }
         }
         rootClassName={[
@@ -286,7 +286,7 @@ export function Drawer({
           horizontal && fillHeight && "ui-drawer-fill",
           !mask && "ui-drawer-nonmodal",
           rootClassName,
-          classNames?.root
+          classNames?.root,
         ]
           .filter(Boolean)
           .join(" ")}
@@ -305,7 +305,7 @@ export function Drawer({
             .filter(Boolean)
             .join(" "),
           container: classNames?.section,
-          wrapper: undefined
+          wrapper: undefined,
         }}
         styles={{ ...styles, wrapper: undefined, container: styles?.section }}
         title={

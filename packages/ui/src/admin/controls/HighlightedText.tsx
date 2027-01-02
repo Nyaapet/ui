@@ -9,7 +9,7 @@ export function createHighlightPattern(term?: string) {
 export function HighlightedText({
   children,
   query,
-  className
+  className,
 }: {
   children: string;
   query?: string | RegExp;
@@ -20,7 +20,7 @@ export function HighlightedText({
   if (!pattern) return children;
   const matcher = new RegExp(
     pattern.source,
-    pattern.global ? pattern.flags : pattern.flags + "g"
+    pattern.global ? pattern.flags : pattern.flags + "g",
   );
   const result: ReactNode[] = [];
   let start = 0;
@@ -33,7 +33,7 @@ export function HighlightedText({
         key={match.index}
       >
         {match[0]}
-      </mark>
+      </mark>,
     );
     start = match.index + match[0].length;
   }

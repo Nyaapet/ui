@@ -25,20 +25,20 @@ it("组尺寸穿过浮层生效，保留显式覆盖、输入和上层禁用状�
   const { rerender } = render(view("small"));
   expect(screen.getByLabelText("名称")).toHaveClass("ui-input-sm");
   expect(screen.getByLabelText("数量").closest(".ui-input-number")).toHaveClass(
-    "ui-input-number-sm"
+    "ui-input-number-sm",
   );
   expect(screen.getByLabelText("类别").closest(".ui-select")).toHaveClass(
-    "ui-select-sm"
+    "ui-select-sm",
   );
   expect(screen.getByRole("button", { name: "执行" })).toHaveClass("ui-btn-sm");
   expect(screen.getByRole("button", { name: "独立尺寸" })).toHaveClass(
-    "ui-btn-lg"
+    "ui-btn-lg",
   );
   expect(screen.getByRole("button", { name: "组外操作" })).toHaveClass(
-    "ui-btn-middle"
+    "ui-btn-middle",
   );
   fireEvent.change(screen.getByLabelText("名称"), {
-    target: { value: "编辑中的值" }
+    target: { value: "编辑中的值" },
   });
   rerender(view("large", true));
   expect(screen.getByLabelText("名称")).toHaveValue("编辑中的值");
@@ -56,10 +56,10 @@ it("按需为连体控件提供整组焦点标记", () => {
     <Space.Compact focusGroup>
       <Input aria-label="账号" />
       <Button>继续</Button>
-    </Space.Compact>
+    </Space.Compact>,
   );
 
   expect(
-    document.querySelector('.ui-space-compact[data-focus-group="true"]')
+    document.querySelector('.ui-space-compact[data-focus-group="true"]'),
   ).toBe(screen.getByLabelText("账号").parentElement);
 });

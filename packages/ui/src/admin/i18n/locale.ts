@@ -3,7 +3,7 @@ export const INTERFACE_LOCALES = [
   "zh-Hans",
   "zh-Hant",
   "en-GB",
-  "en-US"
+  "en-US",
 ] as const;
 
 export type InterfaceLocale = (typeof INTERFACE_LOCALES)[number];
@@ -12,7 +12,7 @@ export const DEFAULT_INTERFACE_LOCALE: InterfaceLocale = "zh-Hans";
 
 /** 仅用于界面语言匹配，不用于内容语言、语音 locale 或 API 写入校验。 */
 export function normalizeInterfaceLocale(
-  value: unknown
+  value: unknown,
 ): InterfaceLocale | undefined {
   if (typeof value !== "string" || !value) return undefined;
   try {

@@ -5,7 +5,7 @@ import {
   useState,
   type FocusEvent,
   type KeyboardEvent,
-  type PointerEvent
+  type PointerEvent,
 } from "react";
 
 type Grip = HTMLButtonElement;
@@ -45,7 +45,7 @@ function slotAt({ slots, source, target }: Grab, distance: number) {
 export function useDirectoryDrag(
   scope: string,
   enabled: boolean,
-  move: (from: number, to: number) => void
+  move: (from: number, to: number) => void,
 ) {
   const list = useRef<HTMLOListElement>(null);
   const grab = useRef<Grab | undefined>(undefined);
@@ -115,7 +115,7 @@ export function useDirectoryDrag(
       startY: event?.clientY ?? 0,
       y: event?.clientY ?? 0,
       moving: false,
-      remainder: 0
+      remainder: 0,
     };
     grab.current = g;
     return g;
@@ -125,7 +125,7 @@ export function useDirectoryDrag(
     return Math.min(
       box.bottom,
       g.footer?.getBoundingClientRect().top ?? window.innerHeight,
-      window.innerHeight
+      window.innerHeight,
     );
   }
   function point(g: Grab) {
@@ -153,8 +153,8 @@ export function useDirectoryDrag(
       target,
       Math.max(
         min,
-        Math.min(min + bottom - box.top - row.height, dy + 0.18 * (snap - dy))
-      )
+        Math.min(min + bottom - box.top - row.height, dy + 0.18 * (snap - dy)),
+      ),
     );
   }
   function scroll(now: number) {
@@ -208,7 +208,7 @@ export function useDirectoryDrag(
         Home: 0,
         End: end,
         ArrowUp: Math.max(g.target - 1, 0),
-        ArrowDown: Math.min(g.target + 1, end)
+        ArrowDown: Math.min(g.target + 1, end),
       } as Record<string, number>
     )[e.key];
     if (to === undefined) return;
@@ -247,7 +247,7 @@ export function useDirectoryDrag(
         // Pointerdown on the next handle can precede blur on the previous one.
         if (grab.current?.handle === event.currentTarget) finish();
       },
-      onKeyDown: (e: KeyboardEvent<Grip>) => keyboard(e, index)
+      onKeyDown: (e: KeyboardEvent<Grip>) => keyboard(e, index),
     };
   }
   function offset(index: number) {

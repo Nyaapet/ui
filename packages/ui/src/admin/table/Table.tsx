@@ -1,7 +1,7 @@
 import RcTable, {
   type ColumnType as RcColumnType,
   type Reference,
-  type TableProps as RcTableProps
+  type TableProps as RcTableProps,
 } from "@rc-component/table";
 import { useInterfaceTranslation } from "../i18n/react";
 import {
@@ -12,7 +12,7 @@ import {
   type ComponentProps,
   type Key,
   type ReactNode,
-  type Ref
+  type Ref,
 } from "react";
 import { Checkbox } from "../forms/Choice";
 import { EmptyState } from "../../components/ui/empty-state";
@@ -61,7 +61,7 @@ const breakpoints: Record<Breakpoint, string> = {
   md: "(min-width: 768px)",
   lg: "(min-width: 992px)",
   xl: "(min-width: 1200px)",
-  xxl: "(min-width: 1600px)"
+  xxl: "(min-width: 1600px)",
 };
 const noRows: never[] = [];
 
@@ -94,7 +94,7 @@ export function Table<T extends object>({
   const pageSize = config.pageSize ?? sizeState;
   const current = Math.min(
     config.current ?? pageState,
-    Math.max(1, Math.ceil(total / pageSize))
+    Math.max(1, Math.ceil(total / pageSize)),
   );
   const keyOf = (row: T): Key =>
     typeof rowKey === "function"
@@ -109,9 +109,9 @@ export function Table<T extends object>({
     () =>
       Array.from(new Set(observed.split(",").filter(Boolean))).map((name) => ({
         name,
-        query: window.matchMedia(breakpoints[name as Breakpoint])
+        query: window.matchMedia(breakpoints[name as Breakpoint]),
       })),
-    [observed]
+    [observed],
   );
   const [, rerender] = useState(0);
   useEffect(() => {
@@ -125,12 +125,12 @@ export function Table<T extends object>({
 
   const activeSort = columns.find(
     (column, index) =>
-      (column.key ?? String(column.dataIndex ?? index)) === sort?.key
+      (column.key ?? String(column.dataIndex ?? index)) === sort?.key,
   )?.sorter;
   const sorted =
     activeSort && sort
       ? [...dataSource].sort(
-          (a, b) => (sort.descending ? -1 : 1) * activeSort(a, b)
+          (a, b) => (sort.descending ? -1 : 1) * activeSort(a, b),
         )
       : dataSource;
   // A server-paginated response already contains just the requested page.
@@ -143,7 +143,7 @@ export function Table<T extends object>({
       column.responsive &&
       !media.some(
         ({ name, query }) =>
-          query.matches && column.responsive!.includes(name as Breakpoint)
+          query.matches && column.responsive!.includes(name as Breakpoint),
       )
     )
       return [];
@@ -162,7 +162,7 @@ export function Table<T extends object>({
                   ? { key, descending: false }
                   : previous.descending
                     ? undefined
-                    : { key, descending: true }
+                    : { key, descending: true },
               );
             }}
           >
@@ -177,23 +177,23 @@ export function Table<T extends object>({
               ? "none"
               : sort.descending
                 ? "descending"
-                : "ascending"
-        })
-      }
+                : "ascending",
+        }),
+      },
     ];
   });
 
   if (rowSelection) {
     const selectable = pageRows.filter(
-      (row) => !rowSelection.getCheckboxProps?.(row).disabled
+      (row) => !rowSelection.getCheckboxProps?.(row).disabled,
     );
     const checkedCount = selectable.filter((row) =>
-      selectedKeys.includes(keyOf(row))
+      selectedKeys.includes(keyOf(row)),
     ).length;
     const toggle = (
       rows: readonly T[],
       checked: boolean,
-      type: "all" | "single"
+      type: "all" | "single",
     ) => {
       const nextKeys = new Set(selectedKeys);
       for (const row of rows) {
@@ -202,13 +202,13 @@ export function Table<T extends object>({
         else nextKeys.delete(key);
       }
       const byKey = new Map(
-        rowSelection.preserveSelectedRowKeys ? records.current : []
+        rowSelection.preserveSelectedRowKeys ? records.current : [],
       );
       for (const row of dataSource) byKey.set(keyOf(row), row);
       const kept = new Map(
         Array.from(nextKeys).flatMap((key) =>
-          byKey.has(key) ? [[key, byKey.get(key)!] as const] : []
-        )
+          byKey.has(key) ? [[key, byKey.get(key)!] as const] : [],
+        ),
       );
       const next = rowSelection.preserveSelectedRowKeys
         ? [...nextKeys]
@@ -226,7 +226,7 @@ export function Table<T extends object>({
       fixed:
         rowSelection.fixed ??
         Boolean(
-          viewColumns[0]?.fixed === "left" || viewColumns[0]?.fixed === "start"
+          viewColumns[0]?.fixed === "left" || viewColumns[0]?.fixed === "start",
         ),
       title: (
         <Checkbox
@@ -245,7 +245,7 @@ export function Table<T extends object>({
           checked={selectedKeys.includes(keyOf(row))}
           onChange={(e) => toggle([row], e.target.checked, "single")}
         />
-      )
+      ),
     });
   }
   return (
@@ -253,7 +253,7 @@ export function Table<T extends object>({
       className={[
         "ui-table-wrapper",
         rowAppearance === "rounded" && "ui-table-rounded-rows",
-        className
+        className,
       ]
         .filter(Boolean)
         .join(" ")}
@@ -286,7 +286,7 @@ export function Table<T extends object>({
                     type="button"
                     className="ui-table-row-expand-icon"
                     aria-label={t(
-                      expanded ? "controls.collapseRow" : "controls.expandRow"
+                      expanded ? "controls.collapseRow" : "controls.expandRow",
                     )}
                     aria-expanded={expanded}
                     onClick={(e) => {
@@ -296,7 +296,7 @@ export function Table<T extends object>({
                   >
                     {expanded ? "−" : "+"}
                   </button>
-                ) : null)
+                ) : null),
           }
         }
       />

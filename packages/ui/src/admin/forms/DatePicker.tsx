@@ -1,7 +1,7 @@
 import Picker, {
   RangePicker as Range,
   type PickerProps,
-  type RangePickerProps
+  type RangePickerProps,
 } from "@rc-component/picker";
 import generateConfig from "@rc-component/picker/es/generate/dayjs";
 import zhCN from "@rc-component/picker/es/locale/zh_CN";
@@ -21,7 +21,7 @@ import {
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
-  X
+  X,
 } from "lucide-react";
 
 const calendarProps = {
@@ -34,10 +34,10 @@ const calendarProps = {
   superNextIcon: <ChevronsRight size={14} aria-hidden="true" />,
   popupAlign: {
     offset: [0, 0],
-    overflow: { adjustX: true, adjustY: true, shiftX: true, shiftY: true }
+    overflow: { adjustX: true, adjustY: true, shiftX: true, shiftY: true },
   },
   getPopupContainer: (anchor: HTMLElement) =>
-    anchor.closest<HTMLElement>('[role="dialog"]') ?? document.body
+    anchor.closest<HTMLElement>('[role="dialog"]') ?? document.body,
 };
 function useCalendarProps() {
   const { t, i18n } = useInterfaceTranslation();
@@ -47,15 +47,15 @@ function useCalendarProps() {
       ...{ "zh-Hans": zhCN, "zh-Hant": zhTW, "en-GB": enGB, "en-US": enUS }[
         resolveInterfaceLocale(i18n.language)
       ],
-      clear: t("controls.dateClear")
+      clear: t("controls.dateClear"),
     },
     allowClear: {
       clearIcon: (
         <span aria-label={t("controls.dateClear")}>
           <X size={12} aria-hidden="true" />
         </span>
-      )
-    }
+      ),
+    },
   };
 }
 type SingleProps = Omit<
@@ -91,7 +91,7 @@ function RangePicker({ disabled, onChange, ...props }: RangeProps) {
   const calendar = useCalendarProps();
   const { t } = useInterfaceTranslation();
   const off = useFieldDisabled(
-    typeof disabled === "boolean" ? disabled : undefined
+    typeof disabled === "boolean" ? disabled : undefined,
   );
   return (
     <Range<Dayjs>

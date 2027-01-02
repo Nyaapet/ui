@@ -11,7 +11,7 @@ export function isAccent(value: unknown): value is string {
 
 function luminance(channels: number[]) {
   const [r, g, b] = channels.map((c) =>
-    c <= 10 ? c / 3294.6 : ((c / 255 + 0.055) / 1.055) ** 2.4
+    c <= 10 ? c / 3294.6 : ((c / 255 + 0.055) / 1.055) ** 2.4,
   );
   return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
 }
@@ -20,7 +20,7 @@ function luminance(channels: number[]) {
 export function accentColors(value: string, theme: Theme) {
   const hex = isAccent(value) ? value : defaultAccent;
   const rgb = [1, 3, 5].map((start) =>
-    parseInt(hex.slice(start, start + 2), 16)
+    parseInt(hex.slice(start, start + 2), 16),
   );
   function fit(min: number, max: number) {
     const initial = luminance(rgb);
@@ -32,7 +32,7 @@ export function accentColors(value: string, theme: Theme) {
     for (let i = 0; i < 12; i++) {
       const t = (low + high) / 2;
       const next = rgb.map((channel) =>
-        Math.round(channel + (target - channel) * t)
+        Math.round(channel + (target - channel) * t),
       );
       const light = luminance(next);
       if (light >= min && light <= max) {
@@ -64,12 +64,12 @@ function prefersDark() {
 /** 手动模式切回跟随时，在本次渲染就读取最新系统配色。 */
 export function useResolvedAppearance(
   mode: AppearanceMode,
-  enabled = true
+  enabled = true,
 ): Theme {
   const dark = useSyncExternalStore(
     enabled && mode === "system" ? subscribe : skipSubscription,
     prefersDark,
-    () => false
+    () => false,
   );
   return mode === "system" ? (dark ? "dark" : "light") : mode;
 }
@@ -79,7 +79,7 @@ export function useAdminAppearance({
   mode = "system",
   accent = defaultAccent,
   enabled = true,
-  host
+  host,
 }: {
   mode?: AppearanceMode;
   accent?: string;
@@ -95,7 +95,7 @@ export function useAdminAppearance({
     const attrs = { "data-dashboard-theme": theme, "data-admin-skin": "apple" };
     const variables = {
       "--admin-accent-fill": fill,
-      "--admin-accent-ink": ink
+      "--admin-accent-ink": ink,
     };
     const restore: Array<() => void> = [];
     for (const [key, value] of Object.entries(attrs)) {

@@ -3,7 +3,7 @@ import {
   useSyncExternalStore,
   type ComponentPropsWithRef,
   type CSSProperties,
-  type ReactNode
+  type ReactNode,
 } from "react";
 import { AdminControls } from "../context";
 
@@ -37,7 +37,7 @@ export function Flex({
         alignItems: align,
         justifyContent: justify,
         flexWrap: wrap === true ? "wrap" : wrap || undefined,
-        ...style
+        ...style,
       }}
     />
   );
@@ -75,7 +75,7 @@ export function Space({
           align ?? (orientation === "horizontal" ? "center" : undefined),
         flexWrap: wrap ? "wrap" : undefined,
         gap: Array.isArray(gap) ? `${gap[1]}px ${gap[0]}px` : gap,
-        ...style
+        ...style,
       }}
     >
       {Children.toArray(children).map((child, i) => (
@@ -108,7 +108,7 @@ Space.Compact = function Compact({
         style={{
           display: block ? "flex" : "inline-flex",
           width: block ? "100%" : undefined,
-          ...style
+          ...style,
         }}
       />
     </AdminControls>
@@ -156,7 +156,7 @@ export function Col({
           "--ui-md": md,
           "--ui-lg": lg,
           "--ui-xl": xl,
-          ...style
+          ...style,
         } as CSSProperties
       }
     />
@@ -172,6 +172,6 @@ export function useMediumScreen() {
   return useSyncExternalStore(
     subscribe,
     () => matchMedia(mdQuery).matches,
-    () => false
+    () => false,
   );
 }

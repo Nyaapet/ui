@@ -8,7 +8,7 @@ describe("GatedButton", () => {
     render(
       <GatedButton reason="不可操作" onClick={onClick}>
         编辑
-      </GatedButton>
+      </GatedButton>,
     );
     const btn = screen.getByRole("button", { name: /编\s?辑/ });
     expect(btn).not.toBeDisabled();
@@ -21,7 +21,7 @@ describe("GatedButton", () => {
     render(
       <GatedButton disabled reason="不可操作" onClick={onClick}>
         编辑
-      </GatedButton>
+      </GatedButton>,
     );
     expect(screen.getByRole("button", { name: /编\s?辑/ })).toBeDisabled();
     fireEvent.click(screen.getByRole("button", { name: /编\s?辑/ }));
@@ -32,7 +32,7 @@ describe("GatedButton", () => {
     const { container } = render(
       <GatedButton loading type="primary">
         保存
-      </GatedButton>
+      </GatedButton>,
     );
     expect(container.querySelector("button.ui-btn-loading")).not.toBeNull();
     expect(container.querySelector("button.ui-btn-primary")).not.toBeNull();

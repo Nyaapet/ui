@@ -4,7 +4,7 @@ export {
   Drawer,
   OverlayLayer,
   type DrawerProps,
-  type ModalProps
+  type ModalProps,
 } from "./dialog";
 export { App, message } from "./feedback";
 export {
@@ -14,5 +14,5 @@ export {
   type MenuProps,
   Popconfirm,
   Popover,
-  Tooltip
+  Tooltip,
 } from "./floating";

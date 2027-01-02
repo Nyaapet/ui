@@ -16,21 +16,21 @@ const buttonVariants = cva(
           "border border-border bg-surface text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.04)] hover:bg-muted",
         secondary: "bg-muted text-foreground hover:bg-muted/80",
         ghost: "text-foreground-muted hover:bg-muted hover:text-foreground",
-        link: "text-primary underline-offset-4 hover:underline"
+        link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
         default: "min-h-10 px-4 py-2",
         sm: "min-h-8 px-3.5 py-1.5",
         compact: "min-h-9 px-3 py-1.5 sm:min-h-8",
         lg: "min-h-11 px-5 py-2.5",
-        icon: "size-9 shrink-0 p-0"
-      }
+        icon: "size-9 shrink-0 p-0",
+      },
     },
     defaultVariants: {
       variant: "default",
-      size: "default"
-    }
-  }
+      size: "default",
+    },
+  },
 );
 
 export interface ButtonProps
@@ -51,7 +51,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       />
     );
-  }
+  },
 );
 Button.displayName = "Button";
 

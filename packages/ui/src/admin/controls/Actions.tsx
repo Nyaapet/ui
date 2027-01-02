@@ -8,7 +8,7 @@ export function UndoRedo({
   onUndo,
   onRedo,
   undoLabel = "撤销",
-  redoLabel = "重做"
+  redoLabel = "重做",
 }: {
   onUndo?: () => void;
   onRedo?: () => void;
@@ -39,7 +39,7 @@ export function UndoRedo({
 export function IndexBadge({
   children,
   label,
-  className = ""
+  className = "",
 }: {
   children: ReactNode;
   label?: string;

@@ -24,7 +24,7 @@ export function CheckList<V extends Value>({
   disabled,
   allText = "全选",
   allLabel,
-  children
+  children,
 }: CheckListProps<V> & {
   allLabel?: string;
   children?: ReactNode;
@@ -57,7 +57,7 @@ export function CheckList<V extends Value>({
             onChange(
               event.target.checked
                 ? [...value, item.value]
-                : value.filter((key) => key !== item.value)
+                : value.filter((key) => key !== item.value),
             )
           }
         >
@@ -79,7 +79,7 @@ export function CheckListPicker<V extends Value>({
   closeText = "完成",
   placeholder = "未选择",
   unavailableText = "选项不可用",
-  className = ""
+  className = "",
 }: CheckListProps<V> & {
   closeText?: string;
   placeholder?: string;
@@ -100,7 +100,7 @@ export function CheckListPicker<V extends Value>({
   }, [off]);
   const selected = value.map((key) => ({
     key,
-    name: names.get(key) ?? unavailableText
+    name: names.get(key) ?? unavailableText,
   }));
   return (
     <Popover
@@ -164,7 +164,7 @@ export function ChoiceBar<V extends Value>({
   onChange,
   disabled,
   className = "",
-  variant = "tinted"
+  variant = "tinted",
 }: {
   label: string;
   options: readonly {

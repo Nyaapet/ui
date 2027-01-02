@@ -43,7 +43,7 @@ export function FilePicker({
   accept,
   multiple,
   disabled,
-  "aria-label": label
+  "aria-label": label,
 }: {
   ref?: Ref<HTMLInputElement>;
   onFiles: (files: File[]) => void;
@@ -76,7 +76,7 @@ export function FileDropZone({
   hint,
   disabled,
   children,
-  onFiles
+  onFiles,
 }: {
   className?: string;
   hint: ReactNode;
@@ -128,7 +128,7 @@ export function ImageStrip({
   onAdd,
   selectedIds,
   disabled,
-  labels = {}
+  labels = {},
 }: {
   items: readonly Thumbnail[];
   onRemove?: (id: string) => void;
@@ -184,7 +184,7 @@ export function ImageStrip({
           <span key={id} className="studio-missing-picture">
             {name} · {labels.missing ?? "图片不可用"}
           </span>
-        )
+        ),
       )}
       {current?.src && (
         <Modal

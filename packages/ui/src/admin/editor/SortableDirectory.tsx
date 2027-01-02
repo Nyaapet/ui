@@ -5,7 +5,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  type ReactNode
+  type ReactNode,
 } from "react";
 import { CircleAlert, GripVertical, Search } from "lucide-react";
 import { Button, Card, Tag } from "../display";
@@ -16,7 +16,7 @@ import "./directory.css";
 
 export function DirectoryLayout({
   directory,
-  children
+  children,
 }: {
   directory: ReactNode;
   children: ReactNode;
@@ -31,7 +31,7 @@ export function DirectoryLayout({
 export function DirectoryBadge({
   color,
   children,
-  level
+  level,
 }: {
   color?: string;
   children: ReactNode;
@@ -78,7 +78,7 @@ const defaults: DirectoryLabels = {
   help: "按空格开始，上下键移动，再按空格放下，Esc 取消",
   drag: "拖动排序",
   noMatch: "无匹配项",
-  empty: "暂无内容"
+  empty: "暂无内容",
 };
 type Move = { from: number; to: number };
 type History = { order: string; undo: Move[]; redo: Move[] };
@@ -94,7 +94,7 @@ export function SortableDirectory<T extends { id: string }>({
   active = true,
   add,
   resetSearchKey,
-  labels: translations
+  labels: translations,
 }: {
   items: readonly T[];
   describe: (item: T) => DirectoryEntry;
@@ -139,7 +139,7 @@ export function SortableDirectory<T extends { id: string }>({
     onOrder(rows);
   }
   const drag = useDirectoryDrag(order, canSort && active, (from, to) =>
-    apply({ from, to }, "drag")
+    apply({ from, to }, "drag"),
   );
   const term = query.trim().toLowerCase();
   const rows = items.flatMap((m, index) => {
@@ -147,7 +147,7 @@ export function SortableDirectory<T extends { id: string }>({
     if (
       term &&
       ![entry.title, ...(entry.keywords ?? [])].some((text) =>
-        text?.toLowerCase().includes(term)
+        text?.toLowerCase().includes(term),
       )
     )
       return [];
@@ -167,7 +167,7 @@ export function SortableDirectory<T extends { id: string }>({
     if (!nav) return;
     if (id) {
       const handle = Array.from(
-        nav.querySelectorAll<HTMLButtonElement>("[data-grip]")
+        nav.querySelectorAll<HTMLButtonElement>("[data-grip]"),
       ).find((el) => el.dataset.grip === id);
       handle?.focus({ preventScroll: true });
     }

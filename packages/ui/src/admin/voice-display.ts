@@ -8,6 +8,6 @@ export function splitVoiceDisplayName(displayName: string): {
       displayName
         .replace(/[\u3400-\u9fff]+.*$/, "")
         .replace(/[\s（(·]+$/, "") || displayName,
-    chinese: displayName.match(/[\u3400-\u9fff][^()（）]*/)?.[0]
+    chinese: displayName.match(/[\u3400-\u9fff][^()（）]*/)?.[0],
   };
 }

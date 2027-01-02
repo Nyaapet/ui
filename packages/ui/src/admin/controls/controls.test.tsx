@@ -14,7 +14,7 @@ import {
   DisclosurePanel,
   ResultGrid,
   SettingRow,
-  SplitPane
+  SplitPane,
 } from "./index";
 import { Segmented } from "../forms";
 import { AdminControls } from "../context";
@@ -32,7 +32,7 @@ it("筛选开关与移除标签独立发出事件，不提交外围表单", () =
       <AdminControls componentDisabled>
         <RemovableTag label="只读" onRemove={remove} />
       </AdminControls>
-    </form>
+    </form>,
   );
   fireEvent.click(screen.getByRole("button", { name: "关注", pressed: true }));
   expect(toggle).toHaveBeenCalledWith(false);
@@ -49,7 +49,7 @@ it("单选分段切换保留原始值类型并跳过禁用项", () => {
       options={[1, { label: "禁用", value: 2, disabled: true }, 3]}
       defaultValue={1}
       onChange={change}
-    />
+    />,
   );
   fireEvent.click(screen.getByRole("radio", { name: "禁用" }));
   fireEvent.click(screen.getByRole("radio", { name: "3" }));
@@ -62,7 +62,7 @@ it("翻页支持循环、边界禁用和筛选后没有当前项", () => {
   fireEvent.click(screen.getByText("下一项"));
   expect(change).toHaveBeenCalledWith(2);
   view.rerender(
-    <ItemPager current={1} total={4} compact loop onChange={change} />
+    <ItemPager current={1} total={4} compact loop onChange={change} />,
   );
   fireEvent.click(screen.getByRole("button", { name: "上一项" }));
   expect(change).toHaveBeenLastCalledWith(4);
@@ -83,10 +83,10 @@ it("目录项可以单独选择，不依赖固定列表数据", () => {
       }
     >
       内容
-    </SplitPane>
+    </SplitPane>,
   );
   fireEvent.click(
-    screen.getByRole("button", { name: /个人信息/, current: "location" })
+    screen.getByRole("button", { name: /个人信息/, current: "location" }),
   );
   expect(pick).toHaveBeenCalledOnce();
 });
@@ -127,10 +127,10 @@ it("表格按调用方提供的列与行标识渲染，可嵌入独立操作", (
           title: "操作",
           render: (item) => (
             <button onClick={() => click(item.uid)}>查看</button>
-          )
-        }
+          ),
+        },
       ]}
-    />
+    />,
   );
   const table = screen.getByRole("table", { name: "成员" });
   expect(within(table).getAllByRole("columnheader")).toHaveLength(2);
@@ -145,14 +145,14 @@ it("步骤与撤销重做按钮分别受控", () => {
       <StepNav
         items={[
           { key: "a", title: "准备" },
-          { key: "b", title: "完成" }
+          { key: "b", title: "完成" },
         ]}
         label="流程"
         current="a"
         onChange={change}
       />
       <UndoRedo onUndo={undo} />
-    </>
+    </>,
   );
   fireEvent.click(screen.getByText("完成"));
   fireEvent.click(screen.getByRole("button", { name: "撤销" }));
@@ -171,7 +171,7 @@ it("设置行将可见标签与输入框关联，右侧操作不触发输入", a
       action={<button onClick={action}>检查</button>}
     >
       <input id="name" />
-    </SettingRow>
+    </SettingRow>,
   );
   await userEvent.setup().click(screen.getByText("名称"));
   expect(screen.getByRole("textbox", { name: "名称" })).toHaveFocus();
@@ -189,7 +189,7 @@ it("材料放到右侧时，键盘先进入主内容再进入材料", async () =
   render(
     <SplitPane side="end" aside={<button>查看材料</button>}>
       <button>编辑依据</button>
-    </SplitPane>
+    </SplitPane>,
   );
   await user.tab();
   expect(screen.getByRole("button", { name: "编辑依据" })).toHaveFocus();

@@ -16,7 +16,7 @@ export function moveItem<T>(items: T[], index: number, nextIndex: number) {
 /** 只在参与排序的行之间换位，使用最新草稿中的行内容。 */
 export function reorderVisibleRows<T extends { id: string }>(
   current: T[],
-  ordered: readonly T[]
+  ordered: readonly T[],
 ): T[] {
   const positions = new Map(ordered.map((row, index) => [row.id, index]));
   const sorted = current
@@ -38,7 +38,7 @@ export interface SortableRowsController {
   handleDrop: (event: DragEvent<HTMLElement>, targetIndex: number) => void;
   handleKeyDown: (
     event: KeyboardEvent<HTMLElement>,
-    sourceIndex: number
+    sourceIndex: number,
   ) => void;
 }
 
@@ -47,7 +47,7 @@ export function useSortableRows<T>({
   getKey,
   scopeId,
   dragType,
-  onChange
+  onChange,
 }: {
   items: readonly T[];
   /** 外部可刷新列表应提供稳定键，拖动过程中顺序发生变化时取消本次放置。 */
@@ -77,7 +77,7 @@ export function useSortableRows<T>({
   };
   const handleDragStart = (
     event: DragEvent<HTMLElement>,
-    sourceIndex: number
+    sourceIndex: number,
   ) => {
     if (!canReorder) {
       event.preventDefault();
@@ -86,7 +86,7 @@ export function useSortableRows<T>({
     event.dataTransfer.effectAllowed = "move";
     event.dataTransfer.setData(
       dragType,
-      JSON.stringify({ scopeId, index: sourceIndex })
+      JSON.stringify({ scopeId, index: sourceIndex }),
     );
     setDrag({ index: sourceIndex, order: getKey && items.map(getKey) });
     const tab = event.currentTarget.closest<HTMLElement>(".ui-tabs-tab");
@@ -97,7 +97,7 @@ export function useSortableRows<T>({
   };
   const handleDragOver = (
     event: DragEvent<HTMLElement>,
-    targetIndex: number
+    targetIndex: number,
   ) => {
     if (!canReorder || !event.dataTransfer.types.includes(dragType)) return;
     event.preventDefault();
@@ -135,7 +135,7 @@ export function useSortableRows<T>({
   };
   const handleKeyDown = (
     event: KeyboardEvent<HTMLElement>,
-    sourceIndex: number
+    sourceIndex: number,
   ) => {
     if (!canReorder) return;
     if (event.key === "ArrowUp" && sourceIndex > 0) {
@@ -169,13 +169,13 @@ export function useSortableRows<T>({
       setDragOverIndex(undefined);
     },
     handleDrop,
-    handleKeyDown
+    handleKeyDown,
   };
 }
 
 export function sortableTabOffset(
   sorting: SortableRowsController,
-  index: number
+  index: number,
 ) {
   const { draggingIndex, dragOverIndex, draggingTabWidth } = sorting;
   if (
@@ -196,7 +196,7 @@ export function sortableTabOffset(
 export function sortableRowClass(
   baseClass: string,
   sorting: SortableRowsController,
-  index: number
+  index: number,
 ) {
   const { draggingIndex, dragOverIndex } = sorting;
   const dragging = draggingIndex === index;

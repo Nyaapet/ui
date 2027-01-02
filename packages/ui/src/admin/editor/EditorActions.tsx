@@ -3,7 +3,7 @@ import {
   useRef,
   useState,
   type Ref,
-  type ReactNode
+  type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
 import "./EditorActions.css";
@@ -12,7 +12,7 @@ import "./steps.css";
 /** 吸底栏按最近的工作区测量，不覆盖侧栏。 */
 export function EditorShell({
   children,
-  className
+  className,
 }: {
   children: ReactNode;
   className?: string;
@@ -33,7 +33,7 @@ export function EditorLayout({
   sidebar,
   classNames,
   "data-lookup": lookup,
-  children
+  children,
 }: {
   ref?: Ref<HTMLDivElement>;
   variant?: "workspace" | "classic";
@@ -79,7 +79,7 @@ export function EditorActions({
   status,
   className,
   reserveSpace = true,
-  inline = false
+  inline = false,
 }: {
   children: ReactNode;
   status?: ReactNode;
@@ -100,19 +100,19 @@ export function EditorActions({
   useLayoutEffect(() => {
     if (inline) return;
     const shell = anchor.current?.closest<HTMLElement>(
-      "[data-editor-shell],.word-creation-shell"
+      "[data-editor-shell],.word-creation-shell",
     );
     const summary = shell?.querySelector<HTMLElement>(".word-creation-summary");
     if (!shell) return;
     const content = anchor.current?.closest<HTMLElement>(
-      "[data-editor-content]"
+      "[data-editor-content]",
     );
     const follow = () => {
       const rect = shell.getBoundingClientRect();
       if (rect.width === 0) return;
       const style = getComputedStyle(shell);
       const sidebar = shell.querySelector<HTMLElement>(
-        ".word-creation-summary"
+        ".word-creation-summary",
       );
       const main = content?.getBoundingClientRect();
       const left =
@@ -129,14 +129,14 @@ export function EditorActions({
         0,
         window.innerHeight -
           rect.bottom +
-          (parseFloat(style.borderBottomWidth) || 0)
+          (parseFloat(style.borderBottomWidth) || 0),
       );
       setBounds((current) =>
         current?.left === left &&
         current.width === width &&
         current.bottom === bottom
           ? current
-          : { left, width, bottom }
+          : { left, width, bottom },
       );
     };
     follow();
@@ -166,7 +166,7 @@ export function EditorActions({
       if (reserveSpace) setHeight(rect.height);
       root.style.setProperty(
         variable,
-        `${Math.max(0, window.innerHeight - rect.top)}px`
+        `${Math.max(0, window.innerHeight - rect.top)}px`,
       );
     };
     const observer = new ResizeObserver(update);
@@ -209,7 +209,7 @@ export function EditorActions({
             >
               {actions}
             </div>,
-            document.body
+            document.body,
           )
         : actions}
     </div>
@@ -219,7 +219,7 @@ export function EditorActions({
 /** 独立使用目录、表格或分组时提供容器查询边界。 */
 export function EditorContainer({
   children,
-  className
+  className,
 }: {
   children: ReactNode;
   className?: string;

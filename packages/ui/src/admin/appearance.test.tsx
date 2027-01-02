@@ -6,7 +6,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import {
   accentColors,
   useAdminAppearance,
-  type AppearanceMode
+  type AppearanceMode,
 } from "./appearance";
 afterEach(() => vi.unstubAllGlobals());
 function luminance(hex: string) {
@@ -28,7 +28,7 @@ it("极端色保留白字主按钮、链接和浅深色表面的可读性", () =
     "#7b2cbf",
     "#007aff",
     "#64dab1",
-    "#aaaaff"
+    "#aaaaff",
   ]) {
     for (const mode of ["dark", "light"] as const) {
       const { fill, ink } = accentColors(hex, mode);
@@ -42,7 +42,7 @@ it("极端色保留白字主按钮、链接和浅深色表面的可读性", () =
     }
   }
   expect(accentColors("invalid", "light")).toEqual(
-    accentColors("#007aff", "light")
+    accentColors("#007aff", "light"),
   );
 });
 it("系统模式响应偏好变化，强制浅色时保持手动颜色，退出恢复原宿主", () => {
@@ -54,7 +54,7 @@ it("系统模式响应偏好变化，强制浅色时保持手动颜色，退出�
   const { rerender, unmount } = renderHook(
     ({ mode, color }: { mode: AppearanceMode; color: string }) =>
       useAdminAppearance({ mode, accent: color }),
-    { initialProps: { mode: "system" as AppearanceMode, color: "#007aff" } }
+    { initialProps: { mode: "system" as AppearanceMode, color: "#007aff" } },
   );
   expect(host.dataset.dashboardTheme).toBe("light");
   act(() => {
@@ -68,7 +68,7 @@ it("系统模式响应偏好变化，强制浅色时保持手动颜色，退出�
   });
   expect(host.dataset.dashboardTheme).toBe("light");
   expect(host.style.getPropertyValue("--admin-accent-fill")).toBe(
-    accentColors("#ee8833", "light").fill
+    accentColors("#ee8833", "light").fill,
   );
   unmount();
   expect(host.dataset.dashboardTheme).toBe("dark");
@@ -82,7 +82,7 @@ it("工作台和新版词库的深色加载样式与组件库一致", () => {
   const style = document.createElement("style");
   style.textContent = readFileSync(
     resolve(import.meta.dirname, "tokens.css"),
-    "utf8"
+    "utf8",
   );
   document.head.append(style);
   try {
@@ -90,14 +90,14 @@ it("工作台和新版词库的深色加载样式与组件库一致", () => {
     style.textContent = Array.from(style.sheet!.cssRules, (rule) =>
       rule instanceof CSSLayerBlockRule
         ? Array.from(rule.cssRules, (child) => child.cssText).join("\n")
-        : rule.cssText
+        : rule.cssText,
     ).join("\n");
     const { container } = render(
       <>
         <section data-dashboard-theme="light" />
         <section data-dashboard-theme="dark" />
         <section data-dashboard-theme="dark" data-admin-skin="apple" />
-      </>
+      </>,
     );
     for (const token of [
       "--ui-color-skeleton",
@@ -105,10 +105,10 @@ it("工作台和新版词库的深色加载样式与组件库一致", () => {
       "--ui-color-bg-disabled",
       "--ui-color-info-bg",
       "--ui-color-success-bg",
-      "--ui-color-muted-option"
+      "--ui-color-muted-option",
     ]) {
       const [light, dark, apple] = Array.from(container.children, (node) =>
-        getComputedStyle(node).getPropertyValue(token).trim()
+        getComputedStyle(node).getPropertyValue(token).trim(),
       );
       expect(dark, token).toBeTruthy();
       expect(dark, token).not.toBe(light);
@@ -116,8 +116,8 @@ it("工作台和新版词库的深色加载样式与组件库一致", () => {
     }
     expect(
       getComputedStyle(container.children[0]!).getPropertyValue(
-        "--ui-color-table-fill"
-      )
+        "--ui-color-table-fill",
+      ),
     ).toMatch(/var\(--ui-color-fill-alter\)|#f8f9fb/);
   } finally {
     style.remove();
