@@ -39,7 +39,64 @@
       "node": "./dist/shadcn/index.js",
       "import": "./dist/shadcn/index.js",
       "require": "./dist/shadcn/index.js"
-    }
+    },
+    "./icons": {
+      "types": "./dist/icons.d.ts",
+      "browser": "./dist/icons.js",
+      "import": "./dist/icons.js"
+    },
+    "./components": {
+      "types": "./dist/components/ui/index.d.ts",
+      "browser": "./dist/components/ui/index.js",
+      "import": "./dist/components/ui/index.js"
+    },
+    "./lib/cn": {
+      "types": "./dist/lib/cn.d.ts",
+      "browser": "./dist/lib/cn.js",
+      "import": "./dist/lib/cn.js"
+    },
+    "./admin/appearance": {
+      "types": "./dist/admin/appearance.d.ts",
+      "browser": "./dist/admin/appearance.js",
+      "import": "./dist/admin/appearance.js"
+    },
+    "./admin/context": {
+      "types": "./dist/admin/context.d.ts",
+      "browser": "./dist/admin/context.js",
+      "import": "./dist/admin/context.js"
+    },
+    "./admin/controls": {
+      "types": "./dist/admin/controls/index.d.ts",
+      "browser": "./dist/admin/controls/index.js",
+      "import": "./dist/admin/controls/index.js"
+    },
+    "./admin/display": {
+      "types": "./dist/admin/display/index.d.ts",
+      "browser": "./dist/admin/display/index.js",
+      "import": "./dist/admin/display/index.js"
+    },
+    "./admin/editor": {
+      "types": "./dist/admin/editor/index.d.ts",
+      "browser": "./dist/admin/editor/index.js",
+      "import": "./dist/admin/editor/index.js"
+    },
+    "./admin/forms": {
+      "types": "./dist/admin/forms/index.d.ts",
+      "browser": "./dist/admin/forms/index.js",
+      "import": "./dist/admin/forms/index.js"
+    },
+    "./admin/overlays": {
+      "types": "./dist/admin/overlays/index.d.ts",
+      "browser": "./dist/admin/overlays/index.js",
+      "import": "./dist/admin/overlays/index.js"
+    },
+    "./admin/table": {
+      "types": "./dist/admin/table/index.d.ts",
+      "browser": "./dist/admin/table/index.js",
+      "import": "./dist/admin/table/index.js"
+    },
+    "./admin/tokens.css": "./dist/admin/tokens.css",
+    "./admin/styles.css": "./dist/styles.css"
   },
   "publishConfig": {
     "access": "public"
@@ -54,9 +111,9 @@
     "@radix-ui/react-checkbox": "^1.4.1",
     "@radix-ui/react-collapsible": "^1.2.8",
     "@radix-ui/react-dialog": "^1.3.8",
-    "@radix-ui/react-dropdown-menu": "^2.3.3",
+    "@radix-ui/react-dropdown-menu": "^2.2.1",
     "@radix-ui/react-hover-card": "^1.3.3",
-    "@radix-ui/react-label": "^2.1.23",
+    "@radix-ui/react-label": "^2.1.17",
     "@radix-ui/react-popover": "^1.3.1",
     "@radix-ui/react-primitive": "^2.2.5",
     "@radix-ui/react-radio-group": "^1.5.1",
@@ -64,9 +121,9 @@
     "@radix-ui/react-select": "2.4.1",
     "@radix-ui/react-separator": "^1.2.6",
     "@radix-ui/react-slider": "^1.6.1",
-    "@radix-ui/react-slot": "^1.5.6",
+    "@radix-ui/react-slot": "^1.5.0",
     "@radix-ui/react-switch": "^1.4.1",
-    "@radix-ui/react-tabs": "^1.2.8",
+    "@radix-ui/react-tabs": "^1.2.1",
     "@radix-ui/react-toast": "^1.3.8",
     "@radix-ui/react-toggle": "^1.2.7",
     "@radix-ui/react-toggle-group": "^1.2.8",
@@ -77,7 +134,24 @@
     "embla-carousel-react": "^8.6.0",
     "input-otp": "^1.5.0",
     "lucide-react": "1.52.0",
-    "recharts": "^3.11.3"
+    "recharts": "^3.11.3",
+    "@rc-component/cascader": "1.22.0",
+    "@rc-component/collapse": "1.2.0",
+    "@rc-component/dialog": "1.10.0",
+    "@rc-component/form": "1.8.6",
+    "@rc-component/image": "1.10.0",
+    "@rc-component/input": "1.3.1",
+    "@rc-component/input-number": "1.6.2",
+    "@rc-component/menu": "1.5.0",
+    "@rc-component/pagination": "1.4.0",
+    "@rc-component/picker": "1.18.0",
+    "@rc-component/select": "1.10.1",
+    "@rc-component/table": "1.11.1",
+    "@rc-component/tabs": "1.13.0",
+    "@rc-component/trigger": "3.10.1",
+    "i18next": "^27.2.11",
+    "react-i18next": "^18.0.3",
+    "tailwind-merge": "^3.7.3"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -85,6 +159,7 @@
   },
   "module": "./dist/index.js",
   "devDependencies": {
-    "rollup": "^4.71.1"
+    "rollup": "^4.71.1",
+    "@types/node": "^24.19.2"
   }
 }
