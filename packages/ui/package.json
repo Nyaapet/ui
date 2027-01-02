@@ -75,6 +75,11 @@
       "browser": "./dist/lib/cn.js",
       "import": "./dist/lib/cn.js"
     },
+    "./lib/clipboard": {
+      "types": "./dist/lib/clipboard.d.ts",
+      "browser": "./dist/lib/clipboard.js",
+      "import": "./dist/lib/clipboard.js"
+    },
     "./admin/appearance": {
       "types": "./dist/admin/appearance.d.ts",
       "browser": "./dist/admin/appearance.js",
